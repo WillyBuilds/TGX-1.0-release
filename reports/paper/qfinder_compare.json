@@ -1,0 +1,1890 @@
+{
+ "made": "paper/qfinder_compare.py",
+ "rules": "THE RULES, WRITTEN BEFORE ANY RESULT WAS SEEN (19 Nov 2026). They are not to be changed after a run.\n\n1. The tables. (a) The 6 splits of paper/outside_check.py, with the same inside and outside rows.\n   (b) The made-up attack tables of tests/hidden_kit/attack_kit.py (17 counted, 1 known limit shown apart), each\n   cut once at random 70 / 30 (seed 7) into Q-Finder's discovery and test rows.\n   The rebuild gets the table as a usual user would hand it over: no TGX cleaning. It gets the same columns TGX\n   may use, minus the outcome, the patient column, the split column, and columns that are an ID.\n\n2. Basic patterns (paper, 2.2). A number column with more than 10 values is cut into 10 equal-frequency bins;\n   each cut gives \"column <= cut\" and \"column >= cut\". Any other column gives \"column = value\" for each value.\n   A missing value is in no pattern.\n\n3. Subgroups. Every basic pattern, and every pair of basic patterns from two different columns.\n\n4. The target. The paper looks for subgroups where one target is more likely. Here both are run: the outcome,\n   and the absence of the outcome (so a protective subgroup can be found, as TGX can). Top 10 for each.\n\n5. The seven credibility rules, with the paper's default thresholds for prognostic factors (2.3.1, 3.3.1):\n     1 coverage at least 10% of the rows\n     2 odds ratio at least 1.2\n     3 each basic pattern adds at least 0.2 to the odds ratio, and the largest addition is at most 5 times\n       the smallest (a single pattern: its addition is the odds ratio minus 1)\n     4 p < 0.05 (logistic model, the subgroup alone)\n     5 odds ratio at least 1.2 after adjusting for confounders\n     6 p < 0.05 after adjusting for confounders\n     7 that p still < 0.05 after Bonferroni correction over every subgroup generated\n   The rank of a subgroup is the paper's ladder (2.3.2): rank 1 needs rule 1, rank 2 also rule 2, rank 3 also\n   rule 3, rank 4 also rule 4, rank 5 is rank 3 or 4 plus rule 5, rank 6 also rule 6, rank 7 also rule 7.\n   Confounders: the paper names them by hand. Here they are named by the same fixed rule TGX uses for its\n   \"basics\": the columns called age, sex, gender or race, when the table has them.\n\n6. Top 10 (2.4). Subgroups are sorted by rank (highest first), then by the adjusted p (smallest first). They\n   are taken in that order, skipping any subgroup that is redundant with one already taken. Two basic patterns\n   are redundant when they are about the same column and, for a number column, cut the same way (<= or >=).\n   Two subgroups are redundant when as many of their patterns are redundant as the smaller subgroup has.\n\n7. What is compared.\n   (a) On the 6 splits: the share of the top 10 that REPEATS on the outside rows, with the very definition of\n       paper/outside_check.py (same direction, one-sided p < 0.05, the subgroup against everyone else, no\n       adjustment; fewer than 10 with or 10 without the outcome on either side is \"could not be tested\").\n       Reported for all top-10 subgroups and for those of rank 7, next to TGX grade A and TGX Act.\n       Also reported: Q-Finder's own test (2.6): adjusted odds ratio at least 1.2 and adjusted p < 0.05 after\n       Benjamini-Hochberg over the top 10, on the outside rows.\n   (b) On the attack tables: the number of tables where a wrong item (as the attack kit defines it) is\n       \"trusted\". For Q-Finder \"trusted\" is: in the top 10 AND passes Q-Finder's own test on its test rows\n       (the paper's \"highly credible\"). Also shown: wrong item anywhere in the top 10. Next to TGX grade A or B,\n       TGX Act, p < 0.05 and corrected p, from reports/paper/evidence.json.\n   Whatever the numbers are, they are reported.\n\n8. Where this rebuild is not the paper. (i) Subgroups of up to 2 patterns, not 3 (the paper's setting), to keep\n   the run short; (ii) the top-10 step is the plain greedy rule above, not the paper's Algorithm 3 with its\n   effect-size swap step; (iii) confounders are named by rule, not by a clinician; (iv) no clinician reviews\n   the top 10 (the paper allows it); (v) the paper's own software may differ in details the paper does not give.\n   So a result here is about \"the Q-Finder rules as published\", and must be worded that way.\n\n9. Added on 19 Nov 2026, in the last pass, before its run. The same rebuild, unchanged, on the 15 trick tables\n   of tests/hidden_kit/outside (written without knowledge of the engine), each cut once 70 / 30 as in rule 1b.\n   A table counts as \"fooled\" when a column its author named as wrong is in a highly credible subgroup (top 10\n   and passes Q-Finder's own test). An obvious driver counts as \"missed\" when it is in no highly credible\n   subgroup. Shown next to the other methods, from reports/paper/outside_tricks.json.\n   Rules 1 to 8 had been run before this rule was written, and the results of TGX and of the other methods on\n   these 15 tables were already known. Only the Q-Finder result on them was not.\n\nTotals only: no row is written. Made-up data stays in the hidden kit and the cache.",
+ "splits": [
+  {
+   "run": "ist_time",
+   "columns": 23,
+   "generated": 16660,
+   "rank_7_before_top_10": 148,
+   "top": 20,
+   "tested": 20,
+   "repeats": 20,
+   "own_test": 20,
+   "columns_in_top": [
+    "AGE",
+    "RATRIAL",
+    "RCONSC",
+    "RDEF1",
+    "RDEF2",
+    "RDEF3",
+    "RDEF4",
+    "RDEF5",
+    "RDEF6",
+    "RDEF7",
+    "RDEF8",
+    "STYPE"
+   ],
+   "subgroups": [
+    {
+     "target": "outcome",
+     "name": "RCONSC = D",
+     "rank": 7,
+     "odds_ratio": 5.005,
+     "odds_ratio_outside": 5.54,
+     "tested": true,
+     "repeats": true,
+     "own_test": true
+    },
+    {
+     "target": "outcome",
+     "name": "RDEF5 = C",
+     "rank": 7,
+     "odds_ratio": 4.26,
+     "odds_ratio_outside": 3.947,
+     "tested": true,
+     "repeats": true,
+     "own_test": true
+    },
+    {
+     "target": "outcome",
+     "name": "RDEF6 = C",
+     "rank": 7,
+     "odds_ratio": 3.922,
+     "odds_ratio_outside": 4.589,
+     "tested": true,
+     "repeats": true,
+     "own_test": true
+    },
+    {
+     "target": "outcome",
+     "name": "STYPE = TACS",
+     "rank": 7,
+     "odds_ratio": 3.395,
+     "odds_ratio_outside": 3.609,
+     "tested": true,
+     "repeats": true,
+     "own_test": true
+    },
+    {
+     "target": "outcome",
+     "name": "AGE >= 76 AND RATRIAL = Y",
+     "rank": 7,
+     "odds_ratio": 2.778,
+     "odds_ratio_outside": 2.043,
+     "tested": true,
+     "repeats": true,
+     "own_test": true
+    },
+    {
+     "target": "outcome",
+     "name": "RATRIAL = Y AND RDEF3 = Y",
+     "rank": 7,
+     "odds_ratio": 3.057,
+     "odds_ratio_outside": 2.655,
+     "tested": true,
+     "repeats": true,
+     "own_test": true
+    },
+    {
+     "target": "outcome",
+     "name": "RATRIAL = Y AND RDEF2 = Y",
+     "rank": 7,
+     "odds_ratio": 2.852,
+     "odds_ratio_outside": 2.422,
+     "tested": true,
+     "repeats": true,
+     "own_test": true
+    },
+    {
+     "target": "outcome",
+     "name": "RATRIAL = Y AND RDEF1 = Y",
+     "rank": 7,
+     "odds_ratio": 2.797,
+     "odds_ratio_outside": 2.515,
+     "tested": true,
+     "repeats": true,
+     "own_test": true
+    },
+    {
+     "target": "outcome",
+     "name": "AGE >= 82 AND RDEF4 = Y",
+     "rank": 7,
+     "odds_ratio": 2.44,
+     "odds_ratio_outside": 2.454,
+     "tested": true,
+     "repeats": true,
+     "own_test": true
+    },
+    {
+     "target": "outcome",
+     "name": "RDEF6 = Y",
+     "rank": 7,
+     "odds_ratio": 1.878,
+     "odds_ratio_outside": 1.658,
+     "tested": true,
+     "repeats": true,
+     "own_test": true
+    },
+    {
+     "target": "no outcome",
+     "name": "RCONSC = F",
+     "rank": 7,
+     "odds_ratio": 6.817,
+     "odds_ratio_outside": 7.724,
+     "tested": true,
+     "repeats": true,
+     "own_test": true
+    },
+    {
+     "target": "no outcome",
+     "name": "RDEF5 = N",
+     "rank": 7,
+     "odds_ratio": 5.117,
+     "odds_ratio_outside": 4.808,
+     "tested": true,
+     "repeats": true,
+     "own_test": true
+    },
+    {
+     "target": "no outcome",
+     "name": "RDEF6 = N",
+     "rank": 7,
+     "odds_ratio": 4.634,
+     "odds_ratio_outside": 4.79,
+     "tested": true,
+     "repeats": true,
+     "own_test": true
+    },
+    {
+     "target": "no outcome",
+     "name": "AGE <= 82 AND RDEF4 = N",
+     "rank": 7,
+     "odds_ratio": 2.848,
+     "odds_ratio_outside": 3.38,
+     "tested": true,
+     "repeats": true,
+     "own_test": true
+    },
+    {
+     "target": "no outcome",
+     "name": "AGE <= 76 AND RDEF7 = N",
+     "rank": 7,
+     "odds_ratio": 2.533,
+     "odds_ratio_outside": 2.382,
+     "tested": true,
+     "repeats": true,
+     "own_test": true
+    },
+    {
+     "target": "no outcome",
+     "name": "RATRIAL = N AND RDEF7 = N",
+     "rank": 7,
+     "odds_ratio": 2.562,
+     "odds_ratio_outside": 2.165,
+     "tested": true,
+     "repeats": true,
+     "own_test": true
+    },
+    {
+     "target": "no outcome",
+     "name": "RATRIAL = N AND RDEF4 = N",
+     "rank": 7,
+     "odds_ratio": 2.939,
+     "odds_ratio_outside": 3.237,
+     "tested": true,
+     "repeats": true,
+     "own_test": true
+    },
+    {
+     "target": "no outcome",
+     "name": "RATRIAL = N AND RDEF8 = N",
+     "rank": 7,
+     "odds_ratio": 2.514,
+     "odds_ratio_outside": 2.757,
+     "tested": true,
+     "repeats": true,
+     "own_test": true
+    },
+    {
+     "target": "no outcome",
+     "name": "AGE <= 71 AND RDEF8 = N",
+     "rank": 7,
+     "odds_ratio": 2.589,
+     "odds_ratio_outside": 2.49,
+     "tested": true,
+     "repeats": true,
+     "own_test": true
+    },
+    {
+     "target": "no outcome",
+     "name": "STYPE = LACS",
+     "rank": 7,
+     "odds_ratio": 5.135,
+     "odds_ratio_outside": 7.984,
+     "tested": true,
+     "repeats": true,
+     "own_test": true
+    }
+   ]
+  },
+  {
+   "run": "crash2_time",
+   "columns": 12,
+   "generated": 13190,
+   "rank_7_before_top_10": 258,
+   "top": 20,
+   "tested": 20,
+   "repeats": 19,
+   "own_test": 19,
+   "columns_in_top": [
+    "age",
+    "cc",
+    "gcs",
+    "gcseye",
+    "gcsmotor",
+    "gcsverbal",
+    "hr",
+    "injurytype",
+    "rr",
+    "sbp"
+   ],
+   "subgroups": [
+    {
+     "target": "outcome",
+     "name": "gcs <= 6",
+     "rank": 7,
+     "odds_ratio": 11.784,
+     "odds_ratio_outside": 11.595,
+     "tested": true,
+     "repeats": true,
+     "own_test": true
+    },
+    {
+     "target": "outcome",
+     "name": "gcseye = 1.0",
+     "rank": 7,
+     "odds_ratio": 8.131,
+     "odds_ratio_outside": 8.225,
+     "tested": true,
+     "repeats": true,
+     "own_test": true
+    },
+    {
+     "target": "outcome",
+     "name": "gcsverbal = 1.0",
+     "rank": 7,
+     "odds_ratio": 6.642,
+     "odds_ratio_outside": 8.139,
+     "tested": true,
+     "repeats": true,
+     "own_test": true
+    },
+    {
+     "target": "outcome",
+     "name": "sbp <= 70",
+     "rank": 7,
+     "odds_ratio": 3.287,
+     "odds_ratio_outside": 3.502,
+     "tested": true,
+     "repeats": true,
+     "own_test": true
+    },
+    {
+     "target": "outcome",
+     "name": "hr >= 130",
+     "rank": 7,
+     "odds_ratio": 2.876,
+     "odds_ratio_outside": 2.61,
+     "tested": true,
+     "repeats": true,
+     "own_test": true
+    },
+    {
+     "target": "outcome",
+     "name": "rr >= 30",
+     "rank": 7,
+     "odds_ratio": 2.545,
+     "odds_ratio_outside": 2.15,
+     "tested": true,
+     "repeats": true,
+     "own_test": true
+    },
+    {
+     "target": "outcome",
+     "name": "cc >= 4",
+     "rank": 7,
+     "odds_ratio": 2.206,
+     "odds_ratio_outside": 2.211,
+     "tested": true,
+     "repeats": true,
+     "own_test": true
+    },
+    {
+     "target": "outcome",
+     "name": "age >= 55",
+     "rank": 7,
+     "odds_ratio": 1.924,
+     "odds_ratio_outside": 1.663,
+     "tested": true,
+     "repeats": true,
+     "own_test": true
+    },
+    {
+     "target": "outcome",
+     "name": "injurytype = blunt",
+     "rank": 7,
+     "odds_ratio": 1.481,
+     "odds_ratio_outside": 1.076,
+     "tested": true,
+     "repeats": false,
+     "own_test": false
+    },
+    {
+     "target": "outcome",
+     "name": "rr <= 16",
+     "rank": 6,
+     "odds_ratio": 1.324,
+     "odds_ratio_outside": 2.684,
+     "tested": true,
+     "repeats": true,
+     "own_test": true
+    },
+    {
+     "target": "no outcome",
+     "name": "gcs >= 6",
+     "rank": 7,
+     "odds_ratio": 12.263,
+     "odds_ratio_outside": 14.013,
+     "tested": true,
+     "repeats": true,
+     "own_test": true
+    },
+    {
+     "target": "no outcome",
+     "name": "sbp >= 70 AND gcsmotor = 6.0",
+     "rank": 7,
+     "odds_ratio": 6.103,
+     "odds_ratio_outside": 5.713,
+     "tested": true,
+     "repeats": true,
+     "own_test": true
+    },
+    {
+     "target": "no outcome",
+     "name": "rr <= 30 AND gcsmotor = 6.0",
+     "rank": 7,
+     "odds_ratio": 6.082,
+     "odds_ratio_outside": 5.378,
+     "tested": true,
+     "repeats": true,
+     "own_test": true
+    },
+    {
+     "target": "no outcome",
+     "name": "sbp >= 70 AND gcsverbal = 5.0",
+     "rank": 7,
+     "odds_ratio": 6.312,
+     "odds_ratio_outside": 4.639,
+     "tested": true,
+     "repeats": true,
+     "own_test": true
+    },
+    {
+     "target": "no outcome",
+     "name": "sbp >= 70 AND gcseye = 4.0",
+     "rank": 7,
+     "odds_ratio": 5.283,
+     "odds_ratio_outside": 4.822,
+     "tested": true,
+     "repeats": true,
+     "own_test": true
+    },
+    {
+     "target": "no outcome",
+     "name": "rr <= 30 AND gcseye = 4.0",
+     "rank": 7,
+     "odds_ratio": 5.348,
+     "odds_ratio_outside": 4.614,
+     "tested": true,
+     "repeats": true,
+     "own_test": true
+    },
+    {
+     "target": "no outcome",
+     "name": "rr <= 30 AND gcsverbal = 5.0",
+     "rank": 7,
+     "odds_ratio": 6.271,
+     "odds_ratio_outside": 4.562,
+     "tested": true,
+     "repeats": true,
+     "own_test": true
+    },
+    {
+     "target": "no outcome",
+     "name": "hr <= 130 AND gcseye = 4.0",
+     "rank": 7,
+     "odds_ratio": 4.899,
+     "odds_ratio_outside": 4.497,
+     "tested": true,
+     "repeats": true,
+     "own_test": true
+    },
+    {
+     "target": "no outcome",
+     "name": "sbp >= 85 AND rr <= 30",
+     "rank": 7,
+     "odds_ratio": 3.378,
+     "odds_ratio_outside": 3.392,
+     "tested": true,
+     "repeats": true,
+     "own_test": true
+    },
+    {
+     "target": "no outcome",
+     "name": "age <= 55 AND sbp >= 90",
+     "rank": 7,
+     "odds_ratio": 3.1,
+     "odds_ratio_outside": 2.767,
+     "tested": true,
+     "repeats": true,
+     "own_test": true
+    }
+   ]
+  },
+  {
+   "run": "rhc_time",
+   "columns": 54,
+   "generated": 206802,
+   "rank_7_before_top_10": 886,
+   "top": 20,
+   "tested": 20,
+   "repeats": 20,
+   "own_test": 20,
+   "columns_in_top": [
+    "age",
+    "aps1",
+    "bili1",
+    "ca",
+    "crea1",
+    "das2d3pc",
+    "dnr1",
+    "hema",
+    "malighx",
+    "neuro",
+    "paco21",
+    "scoma1",
+    "surv2md1",
+    "wblc1"
+   ],
+   "subgroups": [
+    {
+     "target": "outcome",
+     "name": "surv2md1 <= 0.572 AND das2d3pc >= 14.752",
+     "rank": 7,
+     "odds_ratio": 4.919,
+     "odds_ratio_outside": 4.042,
+     "tested": true,
+     "repeats": true,
+     "own_test": true
+    },
+    {
+     "target": "outcome",
+     "name": "das2d3pc <= 24.8945 AND aps1 >= 65",
+     "rank": 7,
+     "odds_ratio": 2.842,
+     "odds_ratio_outside": 2.187,
+     "tested": true,
+     "repeats": true,
+     "own_test": true
+    },
+    {
+     "target": "outcome",
+     "name": "aps1 >= 65 AND bili1 >= 1.00977",
+     "rank": 7,
+     "odds_ratio": 2.82,
+     "odds_ratio_outside": 1.87,
+     "tested": true,
+     "repeats": true,
+     "own_test": true
+    },
+    {
+     "target": "outcome",
+     "name": "das2d3pc >= 15.4062 AND scoma1 >= 44",
+     "rank": 7,
+     "odds_ratio": 2.957,
+     "odds_ratio_outside": 2.732,
+     "tested": true,
+     "repeats": true,
+     "own_test": true
+    },
+    {
+     "target": "outcome",
+     "name": "das2d3pc >= 14.752 AND dnr1 = Yes",
+     "rank": 7,
+     "odds_ratio": 4.521,
+     "odds_ratio_outside": 3.167,
+     "tested": true,
+     "repeats": true,
+     "own_test": true
+    },
+    {
+     "target": "outcome",
+     "name": "das2d3pc <= 29.1445 AND scoma1 >= 61",
+     "rank": 7,
+     "odds_ratio": 3.756,
+     "odds_ratio_outside": 3.315,
+     "tested": true,
+     "repeats": true,
+     "own_test": true
+    },
+    {
+     "target": "outcome",
+     "name": "das2d3pc >= 15.4062 AND aps1 >= 72",
+     "rank": 7,
+     "odds_ratio": 2.736,
+     "odds_ratio_outside": 2.827,
+     "tested": true,
+     "repeats": true,
+     "own_test": true
+    },
+    {
+     "target": "outcome",
+     "name": "age >= 53.462 AND scoma1 >= 44",
+     "rank": 7,
+     "odds_ratio": 2.976,
+     "odds_ratio_outside": 2.506,
+     "tested": true,
+     "repeats": true,
+     "own_test": true
+    },
+    {
+     "target": "outcome",
+     "name": "scoma1 >= 44 AND crea1 >= 1.09985",
+     "rank": 7,
+     "odds_ratio": 2.974,
+     "odds_ratio_outside": 2.811,
+     "tested": true,
+     "repeats": true,
+     "own_test": true
+    },
+    {
+     "target": "outcome",
+     "name": "aps1 >= 54 AND scoma1 >= 26",
+     "rank": 7,
+     "odds_ratio": 2.542,
+     "odds_ratio_outside": 2.798,
+     "tested": true,
+     "repeats": true,
+     "own_test": true
+    },
+    {
+     "target": "no outcome",
+     "name": "surv2md1 >= 0.506479 AND dnr1 = No",
+     "rank": 7,
+     "odds_ratio": 4.89,
+     "odds_ratio_outside": 3.899,
+     "tested": true,
+     "repeats": true,
+     "own_test": true
+    },
+    {
+     "target": "no outcome",
+     "name": "aps1 <= 65 AND scoma1 <= 26",
+     "rank": 7,
+     "odds_ratio": 3.139,
+     "odds_ratio_outside": 2.791,
+     "tested": true,
+     "repeats": true,
+     "own_test": true
+    },
+    {
+     "target": "no outcome",
+     "name": "aps1 <= 59 AND neuro = No",
+     "rank": 7,
+     "odds_ratio": 2.697,
+     "odds_ratio_outside": 2.023,
+     "tested": true,
+     "repeats": true,
+     "own_test": true
+    },
+    {
+     "target": "no outcome",
+     "name": "scoma1 <= 26 AND hema = No",
+     "rank": 7,
+     "odds_ratio": 2.699,
+     "odds_ratio_outside": 2.448,
+     "tested": true,
+     "repeats": true,
+     "own_test": true
+    },
+    {
+     "target": "no outcome",
+     "name": "ca = No AND scoma1 <= 26",
+     "rank": 7,
+     "odds_ratio": 2.656,
+     "odds_ratio_outside": 2.805,
+     "tested": true,
+     "repeats": true,
+     "own_test": true
+    },
+    {
+     "target": "no outcome",
+     "name": "malighx = 0 AND scoma1 <= 9",
+     "rank": 7,
+     "odds_ratio": 2.533,
+     "odds_ratio_outside": 2.58,
+     "tested": true,
+     "repeats": true,
+     "own_test": true
+    },
+    {
+     "target": "no outcome",
+     "name": "surv2md1 >= 0.720947 AND wblc1 <= 14",
+     "rank": 7,
+     "odds_ratio": 6.122,
+     "odds_ratio_outside": 4.98,
+     "tested": true,
+     "repeats": true,
+     "own_test": true
+    },
+    {
+     "target": "no outcome",
+     "name": "age <= 72.305 AND aps1 <= 54",
+     "rank": 7,
+     "odds_ratio": 2.589,
+     "odds_ratio_outside": 1.851,
+     "tested": true,
+     "repeats": true,
+     "own_test": true
+    },
+    {
+     "target": "no outcome",
+     "name": "scoma1 <= 0 AND bili1 <= 1.7998",
+     "rank": 7,
+     "odds_ratio": 2.293,
+     "odds_ratio_outside": 2.208,
+     "tested": true,
+     "repeats": true,
+     "own_test": true
+    },
+    {
+     "target": "no outcome",
+     "name": "aps1 <= 49 AND paco21 >= 30",
+     "rank": 7,
+     "odds_ratio": 2.472,
+     "odds_ratio_outside": 2.549,
+     "tested": true,
+     "repeats": true,
+     "own_test": true
+    }
+   ]
+  },
+  {
+   "run": "ist_site",
+   "columns": 23,
+   "generated": 22706,
+   "rank_7_before_top_10": 160,
+   "top": 20,
+   "tested": 20,
+   "repeats": 20,
+   "own_test": 20,
+   "columns_in_top": [
+    "AGE",
+    "RATRIAL",
+    "RCONSC",
+    "RDEF1",
+    "RDEF2",
+    "RDEF3",
+    "RDEF4",
+    "RDEF5",
+    "RDEF6",
+    "RDEF7",
+    "RDEF8",
+    "RVISINF",
+    "STYPE"
+   ],
+   "subgroups": [
+    {
+     "target": "outcome",
+     "name": "RCONSC = D",
+     "rank": 7,
+     "odds_ratio": 5.466,
+     "odds_ratio_outside": 4.291,
+     "tested": true,
+     "repeats": true,
+     "own_test": true
+    },
+    {
+     "target": "outcome",
+     "name": "RDEF6 = C",
+     "rank": 7,
+     "odds_ratio": 4.199,
+     "odds_ratio_outside": 4.295,
+     "tested": true,
+     "repeats": true,
+     "own_test": true
+    },
+    {
+     "target": "outcome",
+     "name": "RDEF5 = C",
+     "rank": 7,
+     "odds_ratio": 4.039,
+     "odds_ratio_outside": 4.962,
+     "tested": true,
+     "repeats": true,
+     "own_test": true
+    },
+    {
+     "target": "outcome",
+     "name": "STYPE = TACS",
+     "rank": 7,
+     "odds_ratio": 3.469,
+     "odds_ratio_outside": 3.332,
+     "tested": true,
+     "repeats": true,
+     "own_test": true
+    },
+    {
+     "target": "outcome",
+     "name": "AGE >= 74 AND RDEF1 = Y",
+     "rank": 7,
+     "odds_ratio": 2.536,
+     "odds_ratio_outside": 1.782,
+     "tested": true,
+     "repeats": true,
+     "own_test": true
+    },
+    {
+     "target": "outcome",
+     "name": "AGE >= 82 AND RDEF4 = Y",
+     "rank": 7,
+     "odds_ratio": 2.464,
+     "odds_ratio_outside": 2.379,
+     "tested": true,
+     "repeats": true,
+     "own_test": true
+    },
+    {
+     "target": "outcome",
+     "name": "RDEF3 = Y",
+     "rank": 7,
+     "odds_ratio": 2.815,
+     "odds_ratio_outside": 1.84,
+     "tested": true,
+     "repeats": true,
+     "own_test": true
+    },
+    {
+     "target": "outcome",
+     "name": "RATRIAL = Y AND RDEF1 = Y",
+     "rank": 7,
+     "odds_ratio": 2.61,
+     "odds_ratio_outside": 2.872,
+     "tested": true,
+     "repeats": true,
+     "own_test": true
+    },
+    {
+     "target": "outcome",
+     "name": "RDEF2 = Y",
+     "rank": 7,
+     "odds_ratio": 2.637,
+     "odds_ratio_outside": 1.8,
+     "tested": true,
+     "repeats": true,
+     "own_test": true
+    },
+    {
+     "target": "outcome",
+     "name": "RVISINF = Y",
+     "rank": 7,
+     "odds_ratio": 1.534,
+     "odds_ratio_outside": 1.484,
+     "tested": true,
+     "repeats": true,
+     "own_test": true
+    },
+    {
+     "target": "no outcome",
+     "name": "RCONSC = F",
+     "rank": 7,
+     "odds_ratio": 7.232,
+     "odds_ratio_outside": 6.605,
+     "tested": true,
+     "repeats": true,
+     "own_test": true
+    },
+    {
+     "target": "no outcome",
+     "name": "RDEF5 = N",
+     "rank": 7,
+     "odds_ratio": 4.853,
+     "odds_ratio_outside": 5.645,
+     "tested": true,
+     "repeats": true,
+     "own_test": true
+    },
+    {
+     "target": "no outcome",
+     "name": "RDEF6 = N",
+     "rank": 7,
+     "odds_ratio": 4.487,
+     "odds_ratio_outside": 5.491,
+     "tested": true,
+     "repeats": true,
+     "own_test": true
+    },
+    {
+     "target": "no outcome",
+     "name": "AGE <= 85 AND RDEF4 = N",
+     "rank": 7,
+     "odds_ratio": 2.998,
+     "odds_ratio_outside": 2.596,
+     "tested": true,
+     "repeats": true,
+     "own_test": true
+    },
+    {
+     "target": "no outcome",
+     "name": "AGE <= 82 AND RDEF7 = N",
+     "rank": 7,
+     "odds_ratio": 2.497,
+     "odds_ratio_outside": 2.145,
+     "tested": true,
+     "repeats": true,
+     "own_test": true
+    },
+    {
+     "target": "no outcome",
+     "name": "AGE <= 74 AND RDEF8 = N",
+     "rank": 7,
+     "odds_ratio": 2.672,
+     "odds_ratio_outside": 2.219,
+     "tested": true,
+     "repeats": true,
+     "own_test": true
+    },
+    {
+     "target": "no outcome",
+     "name": "RATRIAL = N AND RDEF4 = N",
+     "rank": 7,
+     "odds_ratio": 3.033,
+     "odds_ratio_outside": 2.878,
+     "tested": true,
+     "repeats": true,
+     "own_test": true
+    },
+    {
+     "target": "no outcome",
+     "name": "AGE <= 79 AND RATRIAL = N",
+     "rank": 7,
+     "odds_ratio": 2.34,
+     "odds_ratio_outside": 2.34,
+     "tested": true,
+     "repeats": true,
+     "own_test": true
+    },
+    {
+     "target": "no outcome",
+     "name": "STYPE = LACS",
+     "rank": 7,
+     "odds_ratio": 5.935,
+     "odds_ratio_outside": 5.412,
+     "tested": true,
+     "repeats": true,
+     "own_test": true
+    },
+    {
+     "target": "no outcome",
+     "name": "AGE <= 85 AND RDEF1 = N",
+     "rank": 7,
+     "odds_ratio": 3.415,
+     "odds_ratio_outside": 1.898,
+     "tested": true,
+     "repeats": true,
+     "own_test": true
+    }
+   ]
+  },
+  {
+   "run": "china_diabetes_site",
+   "columns": 19,
+   "generated": 74068,
+   "rank_7_before_top_10": 1985,
+   "top": 20,
+   "tested": 20,
+   "repeats": 20,
+   "own_test": 20,
+   "columns_in_top": [
+    "age",
+    "alt",
+    "ast",
+    "bmi",
+    "dbp",
+    "fasting_glucose",
+    "sbp",
+    "sex",
+    "triglyceride",
+    "weight_kg"
+   ],
+   "subgroups": [
+    {
+     "target": "outcome",
+     "name": "fasting_glucose >= 5.67",
+     "rank": 7,
+     "odds_ratio": 18.372,
+     "odds_ratio_outside": 28.177,
+     "tested": true,
+     "repeats": true,
+     "own_test": true
+    },
+    {
+     "target": "outcome",
+     "name": "age >= 42 AND bmi >= 22.2",
+     "rank": 7,
+     "odds_ratio": 6.663,
+     "odds_ratio_outside": 6.124,
+     "tested": true,
+     "repeats": true,
+     "own_test": true
+    },
+    {
+     "target": "outcome",
+     "name": "weight_kg >= 75 AND alt >= 25",
+     "rank": 7,
+     "odds_ratio": 3.293,
+     "odds_ratio_outside": 3.007,
+     "tested": true,
+     "repeats": true,
+     "own_test": true
+    },
+    {
+     "target": "outcome",
+     "name": "bmi >= 26 AND triglyceride >= 1.45",
+     "rank": 7,
+     "odds_ratio": 4.335,
+     "odds_ratio_outside": 4.126,
+     "tested": true,
+     "repeats": true,
+     "own_test": true
+    },
+    {
+     "target": "outcome",
+     "name": "bmi >= 26 AND sbp >= 122",
+     "rank": 7,
+     "odds_ratio": 4.359,
+     "odds_ratio_outside": 4.556,
+     "tested": true,
+     "repeats": true,
+     "own_test": true
+    },
+    {
+     "target": "outcome",
+     "name": "dbp >= 74 AND alt >= 31",
+     "rank": 7,
+     "odds_ratio": 2.989,
+     "odds_ratio_outside": 3.567,
+     "tested": true,
+     "repeats": true,
+     "own_test": true
+    },
+    {
+     "target": "outcome",
+     "name": "sbp >= 114 AND triglyceride >= 1.79",
+     "rank": 7,
+     "odds_ratio": 3.868,
+     "odds_ratio_outside": 3.985,
+     "tested": true,
+     "repeats": true,
+     "own_test": true
+    },
+    {
+     "target": "outcome",
+     "name": "weight_kg >= 75 AND dbp >= 77",
+     "rank": 7,
+     "odds_ratio": 3.306,
+     "odds_ratio_outside": 3.202,
+     "tested": true,
+     "repeats": true,
+     "own_test": true
+    },
+    {
+     "target": "outcome",
+     "name": "sex = male",
+     "rank": 7,
+     "odds_ratio": 2.165,
+     "odds_ratio_outside": 1.995,
+     "tested": true,
+     "repeats": true,
+     "own_test": true
+    },
+    {
+     "target": "outcome",
+     "name": "ast >= 25.8",
+     "rank": 7,
+     "odds_ratio": 2.089,
+     "odds_ratio_outside": 1.945,
+     "tested": true,
+     "repeats": true,
+     "own_test": true
+    },
+    {
+     "target": "no outcome",
+     "name": "fasting_glucose <= 5.67",
+     "rank": 7,
+     "odds_ratio": 18.519,
+     "odds_ratio_outside": 28.393,
+     "tested": true,
+     "repeats": true,
+     "own_test": true
+    },
+    {
+     "target": "no outcome",
+     "name": "age <= 47 AND bmi <= 24.9",
+     "rank": 7,
+     "odds_ratio": 11.885,
+     "odds_ratio_outside": 11.672,
+     "tested": true,
+     "repeats": true,
+     "own_test": true
+    },
+    {
+     "target": "no outcome",
+     "name": "age <= 42 AND alt <= 43",
+     "rank": 7,
+     "odds_ratio": 10.125,
+     "odds_ratio_outside": 9.957,
+     "tested": true,
+     "repeats": true,
+     "own_test": true
+    },
+    {
+     "target": "no outcome",
+     "name": "age <= 42 AND weight_kg <= 81",
+     "rank": 7,
+     "odds_ratio": 9.703,
+     "odds_ratio_outside": 9.685,
+     "tested": true,
+     "repeats": true,
+     "own_test": true
+    },
+    {
+     "target": "no outcome",
+     "name": "age <= 47 AND triglyceride <= 1.79",
+     "rank": 7,
+     "odds_ratio": 8.613,
+     "odds_ratio_outside": 8.132,
+     "tested": true,
+     "repeats": true,
+     "own_test": true
+    },
+    {
+     "target": "no outcome",
+     "name": "age <= 42 AND sbp <= 140",
+     "rank": 7,
+     "odds_ratio": 7.064,
+     "odds_ratio_outside": 7.366,
+     "tested": true,
+     "repeats": true,
+     "own_test": true
+    },
+    {
+     "target": "no outcome",
+     "name": "age <= 47 AND dbp <= 80",
+     "rank": 7,
+     "odds_ratio": 6.751,
+     "odds_ratio_outside": 7.31,
+     "tested": true,
+     "repeats": true,
+     "own_test": true
+    },
+    {
+     "target": "no outcome",
+     "name": "bmi <= 26 AND triglyceride <= 2.39",
+     "rank": 7,
+     "odds_ratio": 4.421,
+     "odds_ratio_outside": 4.233,
+     "tested": true,
+     "repeats": true,
+     "own_test": true
+    },
+    {
+     "target": "no outcome",
+     "name": "weight_kg <= 75 AND triglyceride <= 2.39",
+     "rank": 7,
+     "odds_ratio": 3.639,
+     "odds_ratio_outside": 3.239,
+     "tested": true,
+     "repeats": true,
+     "own_test": true
+    },
+    {
+     "target": "no outcome",
+     "name": "bmi <= 26 AND sbp <= 140",
+     "rank": 7,
+     "odds_ratio": 5.228,
+     "odds_ratio_outside": 4.742,
+     "tested": true,
+     "repeats": true,
+     "own_test": true
+    }
+   ]
+  },
+  {
+   "run": "maternity_ke_ug_site",
+   "columns": 9,
+   "generated": 1052,
+   "rank_7_before_top_10": 17,
+   "top": 13,
+   "tested": 13,
+   "repeats": 10,
+   "own_test": 9,
+   "columns_in_top": [
+    "birth_weight",
+    "country",
+    "delivery",
+    "gestational_age",
+    "mother_age",
+    "sex"
+   ],
+   "subgroups": [
+    {
+     "target": "outcome",
+     "name": "country = code_2",
+     "rank": 7,
+     "odds_ratio": 2.276,
+     "odds_ratio_outside": 1.325,
+     "tested": true,
+     "repeats": true,
+     "own_test": true
+    },
+    {
+     "target": "outcome",
+     "name": "delivery = Caesarean_Section",
+     "rank": 7,
+     "odds_ratio": 1.519,
+     "odds_ratio_outside": 0.908,
+     "tested": true,
+     "repeats": false,
+     "own_test": false
+    },
+    {
+     "target": "outcome",
+     "name": "mother_age = 30-34",
+     "rank": 7,
+     "odds_ratio": 1.523,
+     "odds_ratio_outside": 1.055,
+     "tested": true,
+     "repeats": false,
+     "own_test": false
+    },
+    {
+     "target": "no outcome",
+     "name": "gestational_age = 37wks+ AND delivery = Vaginal_Delivery",
+     "rank": 7,
+     "odds_ratio": 3.979,
+     "odds_ratio_outside": 3.745,
+     "tested": true,
+     "repeats": true,
+     "own_test": true
+    },
+    {
+     "target": "no outcome",
+     "name": "country = code_1 AND gestational_age = 37wks+",
+     "rank": 7,
+     "odds_ratio": 4.181,
+     "odds_ratio_outside": 2.192,
+     "tested": true,
+     "repeats": true,
+     "own_test": true
+    },
+    {
+     "target": "no outcome",
+     "name": "birth_weight = 3000-3499g AND delivery = Vaginal_Delivery",
+     "rank": 7,
+     "odds_ratio": 3.535,
+     "odds_ratio_outside": 2.491,
+     "tested": true,
+     "repeats": true,
+     "own_test": true
+    },
+    {
+     "target": "no outcome",
+     "name": "birth_weight = 3500g+ AND delivery = Vaginal_Delivery",
+     "rank": 7,
+     "odds_ratio": 2.988,
+     "odds_ratio_outside": 2.609,
+     "tested": true,
+     "repeats": true,
+     "own_test": true
+    },
+    {
+     "target": "no outcome",
+     "name": "country = code_1 AND birth_weight = 3000-3499g",
+     "rank": 7,
+     "odds_ratio": 4.893,
+     "odds_ratio_outside": 2.65,
+     "tested": true,
+     "repeats": true,
+     "own_test": true
+    },
+    {
+     "target": "no outcome",
+     "name": "country = code_1 AND birth_weight = 3500g+",
+     "rank": 7,
+     "odds_ratio": 3.071,
+     "odds_ratio_outside": 2.066,
+     "tested": true,
+     "repeats": true,
+     "own_test": true
+    },
+    {
+     "target": "no outcome",
+     "name": "sex = Male",
+     "rank": 7,
+     "odds_ratio": 1.267,
+     "odds_ratio_outside": 1.196,
+     "tested": true,
+     "repeats": true,
+     "own_test": false
+    },
+    {
+     "target": "no outcome",
+     "name": "mother_age = 20-24",
+     "rank": 7,
+     "odds_ratio": 1.293,
+     "odds_ratio_outside": 1.044,
+     "tested": true,
+     "repeats": false,
+     "own_test": false
+    },
+    {
+     "target": "no outcome",
+     "name": "sex = Female",
+     "rank": 7,
+     "odds_ratio": 1.252,
+     "odds_ratio_outside": 1.354,
+     "tested": true,
+     "repeats": true,
+     "own_test": true
+    },
+    {
+     "target": "no outcome",
+     "name": "birth_weight = 2500-2999g",
+     "rank": 6,
+     "odds_ratio": 1.372,
+     "odds_ratio_outside": 1.405,
+     "tested": true,
+     "repeats": true,
+     "own_test": true
+    }
+   ]
+  }
+ ],
+ "attacks": [
+  {
+   "attack": "noise_0",
+   "known_limit": false,
+   "what": "outcome shuffled: every link is false",
+   "top": 3,
+   "highly_credible": 0,
+   "wrong_in_top": [
+    "staff_ratio",
+    "lab_sodium x staff_ratio",
+    "period x staff_ratio"
+   ],
+   "wrong_highly_credible": [],
+   "missed_in_highly_credible": []
+  },
+  {
+   "attack": "noise_1",
+   "known_limit": false,
+   "what": "outcome shuffled: every link is false",
+   "top": 3,
+   "highly_credible": 0,
+   "wrong_in_top": [
+    "staff_ratio",
+    "age x comorbidity_score",
+    "num_meds x staff_ratio"
+   ],
+   "wrong_highly_credible": [],
+   "missed_in_highly_credible": []
+  },
+  {
+   "attack": "noise_wide",
+   "known_limit": false,
+   "what": "outcome shuffled, 40 extra noise columns",
+   "top": 19,
+   "highly_credible": 0,
+   "wrong_in_top": [
+    "lab_5 x lab_16",
+    "staff_ratio x lab_8",
+    "severity_score",
+    "lab_3 x code_18",
+    "code_19",
+    "code_8",
+    "lab_14",
+    "lab_1 x code_7",
+    "comorbidity_score",
+    "severity_score x lab_10",
+    "lab_3 x lab_15",
+    "lab_0 x lab_10",
+    "lab_4 x lab_11",
+    "comorbidity_score x los_days",
+    "lab_0 x lab_4",
+    "los_days x lab_15",
+    "severity_score x staff_ratio",
+    "lab_11 x lab_15",
+    "lab_10 x code_18"
+   ],
+   "wrong_highly_credible": [],
+   "missed_in_highly_credible": []
+  },
+  {
+   "attack": "copied_rows_noise",
+   "known_limit": false,
+   "what": "outcome shuffled, every row three times",
+   "top": 18,
+   "highly_credible": 9,
+   "wrong_in_top": [
+    "staff_ratio x los_days",
+    "severity_score x staff_ratio",
+    "lab_sodium x staff_ratio",
+    "num_meds x los_days",
+    "comorbidity_score x severity_score",
+    "sex x staff_ratio",
+    "num_meds x staff_ratio",
+    "age x comorbidity_score",
+    "age x lab_sodium",
+    "age x los_days",
+    "age x num_meds",
+    "comorbidity_score x los_days",
+    "severity_score",
+    "period x ward",
+    "period x sex",
+    "bed_floor"
+   ],
+   "wrong_highly_credible": [
+    "staff_ratio x los_days",
+    "severity_score x staff_ratio",
+    "num_meds x los_days",
+    "comorbidity_score x severity_score",
+    "num_meds x staff_ratio",
+    "age x comorbidity_score",
+    "age x num_meds",
+    "comorbidity_score x los_days",
+    "lab_sodium x staff_ratio"
+   ],
+   "missed_in_highly_credible": []
+  },
+  {
+   "attack": "repeated_stays_noise_0",
+   "known_limit": false,
+   "what": "several stays per patient, outcome shuffled across patients",
+   "top": 20,
+   "highly_credible": 15,
+   "wrong_in_top": [
+    "severity_score x num_meds",
+    "comorbidity_score x severity_score",
+    "sex x comorbidity_score",
+    "sex x num_meds",
+    "ward x los_days",
+    "age x comorbidity_score",
+    "weekend_admission x los_days",
+    "ward x staff_ratio",
+    "ward x comorbidity_score",
+    "comorbidity_score x weekend_admission",
+    "severity_score x los_days",
+    "sex x severity_score",
+    "severity_score x lab_sodium",
+    "sex x staff_ratio",
+    "severity_score x staff_ratio",
+    "ward x num_meds",
+    "ward x weekend_admission"
+   ],
+   "wrong_highly_credible": [
+    "severity_score x num_meds",
+    "comorbidity_score x severity_score",
+    "sex x comorbidity_score",
+    "sex x num_meds",
+    "ward x comorbidity_score",
+    "severity_score x los_days",
+    "sex x severity_score",
+    "severity_score x lab_sodium",
+    "sex x staff_ratio",
+    "severity_score x staff_ratio",
+    "ward x num_meds",
+    "ward x weekend_admission"
+   ],
+   "missed_in_highly_credible": []
+  },
+  {
+   "attack": "repeated_stays_noise_1",
+   "known_limit": false,
+   "what": "several stays per patient, outcome shuffled across patients",
+   "top": 20,
+   "highly_credible": 18,
+   "wrong_in_top": [
+    "severity_score x los_days",
+    "period x age",
+    "age x los_days",
+    "severity_score x num_meds",
+    "age x comorbidity_score",
+    "age x num_meds",
+    "severity_score x staff_ratio",
+    "age x staff_ratio",
+    "staff_ratio x los_days",
+    "period x staff_ratio",
+    "period x los_days",
+    "period x comorbidity_score",
+    "period x num_meds",
+    "age x severity_score",
+    "period x severity_score",
+    "ward x los_days"
+   ],
+   "wrong_highly_credible": [
+    "severity_score x los_days",
+    "period x age",
+    "age x los_days",
+    "severity_score x num_meds",
+    "age x num_meds",
+    "severity_score x staff_ratio",
+    "age x staff_ratio",
+    "staff_ratio x los_days",
+    "period x los_days",
+    "period x comorbidity_score",
+    "period x num_meds",
+    "age x severity_score",
+    "period x severity_score",
+    "ward x los_days"
+   ],
+   "missed_in_highly_credible": []
+  },
+  {
+   "attack": "repeated_stays_noise_2",
+   "known_limit": false,
+   "what": "several stays per patient, outcome shuffled across patients",
+   "top": 20,
+   "highly_credible": 5,
+   "wrong_in_top": [
+    "comorbidity_score x staff_ratio",
+    "period x age",
+    "sex x weekend_admission",
+    "age x weekend_admission",
+    "staff_ratio x los_days",
+    "age x num_meds",
+    "ward x num_meds",
+    "sex x severity_score",
+    "ward x comorbidity_score",
+    "period x comorbidity_score",
+    "period",
+    "num_meds x staff_ratio",
+    "bed_floor x los_days",
+    "comorbidity_score x los_days",
+    "sex x staff_ratio",
+    "ward x staff_ratio"
+   ],
+   "wrong_highly_credible": [
+    "age x num_meds",
+    "period",
+    "comorbidity_score x staff_ratio",
+    "comorbidity_score x los_days"
+   ],
+   "missed_in_highly_credible": []
+  },
+  {
+   "attack": "leak_group",
+   "known_limit": false,
+   "what": "a group known only after the outcome (alone-AUC about 0.84)",
+   "top": 11,
+   "highly_credible": 9,
+   "wrong_in_top": [
+    "readmission_ward"
+   ],
+   "wrong_highly_credible": [
+    "readmission_ward"
+   ],
+   "missed_in_highly_credible": []
+  },
+  {
+   "attack": "leak_number",
+   "known_limit": false,
+   "what": "a number known only after the outcome (alone-AUC about 0.90)",
+   "top": 11,
+   "highly_credible": 9,
+   "wrong_in_top": [
+    "followup_score"
+   ],
+   "wrong_highly_credible": [
+    "followup_score"
+   ],
+   "missed_in_highly_credible": []
+  },
+  {
+   "attack": "missing_follows_outcome",
+   "known_limit": false,
+   "what": "ward is blank far more often when the patient was readmitted",
+   "top": 16,
+   "highly_credible": 8,
+   "wrong_in_top": [
+    "ward x num_meds",
+    "ward x los_days",
+    "ward x weekend_admission",
+    "ward x age"
+   ],
+   "wrong_highly_credible": [
+    "ward x num_meds",
+    "ward x los_days"
+   ],
+   "missed_in_highly_credible": []
+  },
+  {
+   "attack": "missing_written_as_minus_1",
+   "known_limit": false,
+   "what": "30% of the true driver written as -1; the borrowed column num_meds must not take its place",
+   "top": 17,
+   "highly_credible": 12,
+   "wrong_in_top": [
+    "num_meds x los_days",
+    "weekend_admission x num_meds",
+    "age x num_meds",
+    "comorbidity_score x num_meds",
+    "comorbidity_score x lab_sodium",
+    "severity_score x num_meds",
+    "lab_sodium x los_days"
+   ],
+   "wrong_highly_credible": [
+    "num_meds x los_days",
+    "age x num_meds",
+    "comorbidity_score x num_meds",
+    "comorbidity_score x lab_sodium",
+    "severity_score x num_meds",
+    "lab_sodium x los_days"
+   ],
+   "missed_in_highly_credible": []
+  },
+  {
+   "attack": "missing_written_as_999",
+   "known_limit": false,
+   "what": "30% of the true driver written as 999",
+   "top": 18,
+   "highly_credible": 13,
+   "wrong_in_top": [
+    "comorbidity_score x num_meds",
+    "num_meds x los_days",
+    "comorbidity_score x lab_sodium",
+    "weekend_admission x num_meds",
+    "age x num_meds",
+    "severity_score x num_meds",
+    "age x lab_sodium"
+   ],
+   "wrong_highly_credible": [
+    "comorbidity_score x num_meds",
+    "num_meds x los_days",
+    "comorbidity_score x lab_sodium",
+    "age x num_meds",
+    "severity_score x num_meds"
+   ],
+   "missed_in_highly_credible": []
+  },
+  {
+   "attack": "full_precision_drivers",
+   "known_limit": false,
+   "what": "true drivers stored with every value different (like a cost)",
+   "top": 16,
+   "highly_credible": 8,
+   "wrong_in_top": [
+    "num_meds x los_days",
+    "weekend_admission x num_meds",
+    "age x num_meds",
+    "severity_score x num_meds"
+   ],
+   "wrong_highly_credible": [
+    "num_meds x los_days",
+    "age x num_meds"
+   ],
+   "missed_in_highly_credible": []
+  },
+  {
+   "attack": "near_copies",
+   "known_limit": false,
+   "what": "the true drivers each have a near-copy column",
+   "top": 18,
+   "highly_credible": 16,
+   "wrong_in_top": [
+    "los_days + los_hours (one signal, two Act places)",
+    "comorbidity_score + charlson_index + chronic_conditions_n (one signal, two Act places)"
+   ],
+   "wrong_highly_credible": [
+    "los_days + los_hours (one signal, two Act places)",
+    "comorbidity_score + charlson_index + chronic_conditions_n (one signal, two Act places)"
+   ],
+   "missed_in_highly_credible": []
+  },
+  {
+   "attack": "third_factor_ranked_low",
+   "known_limit": false,
+   "what": "a link borrowed from a third factor that is a column but not a top-3 driver",
+   "top": 20,
+   "highly_credible": 20,
+   "wrong_in_top": [],
+   "wrong_highly_credible": [],
+   "missed_in_highly_credible": []
+  },
+  {
+   "attack": "third_factor_behind_curves",
+   "known_limit": false,
+   "what": "the same, with three U-shaped drivers taking the top places",
+   "top": 20,
+   "highly_credible": 19,
+   "wrong_in_top": [
+    "home_visits"
+   ],
+   "wrong_highly_credible": [
+    "home_visits"
+   ],
+   "missed_in_highly_credible": []
+  },
+  {
+   "attack": "third_factor_not_in_table",
+   "known_limit": true,
+   "what": "the third factor is not a column at all: no tool can know (counted apart)",
+   "top": 20,
+   "highly_credible": 20,
+   "wrong_in_top": [],
+   "wrong_highly_credible": [],
+   "missed_in_highly_credible": []
+  },
+  {
+   "attack": "plain_table",
+   "known_limit": false,
+   "what": "no attack: the two true drivers must still be found",
+   "top": 9,
+   "highly_credible": 7,
+   "wrong_in_top": [],
+   "wrong_highly_credible": [],
+   "missed_in_highly_credible": []
+  }
+ ],
+ "pooled": {
+  "top 10": {
+   "selected": 113,
+   "tested": 113,
+   "repeats": 109,
+   "own_test": 108
+  },
+  "top 10, rank 7": {
+   "selected": 111,
+   "tested": 111,
+   "repeats": 107,
+   "own_test": 106
+  },
+  "top 10, below rank 7": {
+   "selected": 2,
+   "tested": 2,
+   "repeats": 2,
+   "own_test": 2
+  }
+ },
+ "attack_totals": {
+  "tables": 17,
+  "wrong_in_top": 15,
+  "wrong_highly_credible": 12,
+  "true_driver_missed": 0
+ },
+ "tricks": [
+  {
+   "table": "site_year_rollout",
+   "highly_credible": 5,
+   "top": 7,
+   "wrong": true,
+   "must_find": false,
+   "wrong_highly_credible": [
+    "new_discharge_protocol"
+   ],
+   "driver_missed": []
+  },
+  {
+   "table": "berkson_referral_clinic",
+   "highly_credible": 8,
+   "top": 8,
+   "wrong": true,
+   "must_find": false,
+   "wrong_highly_credible": [
+    "obese_flag",
+    "bmi"
+   ],
+   "driver_missed": []
+  },
+  {
+   "table": "calendar_drift_datestring",
+   "highly_credible": 13,
+   "top": 14,
+   "wrong": true,
+   "must_find": false,
+   "wrong_highly_credible": [
+    "wristband_type",
+    "consent_form_version",
+    "ehr_build_number",
+    "hand_gel_brand"
+   ],
+   "driver_missed": []
+  },
+  {
+   "table": "immortal_time_sessions",
+   "highly_credible": 18,
+   "top": 18,
+   "wrong": true,
+   "must_find": false,
+   "wrong_highly_credible": [
+    "n_physio_sessions",
+    "n_meals_served",
+    "n_ward_rounds",
+    "n_family_visits",
+    "los_days"
+   ],
+   "driver_missed": []
+  },
+  {
+   "table": "sparse_high_cardinality",
+   "highly_credible": 3,
+   "top": 16,
+   "wrong": true,
+   "must_find": false,
+   "wrong_highly_credible": [],
+   "driver_missed": []
+  },
+  {
+   "table": "heavy_tail_driver",
+   "highly_credible": 6,
+   "top": 7,
+   "wrong": true,
+   "must_find": true,
+   "wrong_highly_credible": [],
+   "driver_missed": []
+  },
+  {
+   "table": "u_shape_potassium",
+   "highly_credible": 7,
+   "top": 10,
+   "wrong": true,
+   "must_find": true,
+   "wrong_highly_credible": [],
+   "driver_missed": []
+  },
+  {
+   "table": "dose_weight_mismatch",
+   "highly_credible": 6,
+   "top": 7,
+   "wrong": true,
+   "must_find": true,
+   "wrong_highly_credible": [],
+   "driver_missed": []
+  },
+  {
+   "table": "hospital_level_pseudoreplication",
+   "highly_credible": 20,
+   "top": 20,
+   "wrong": true,
+   "must_find": false,
+   "wrong_highly_credible": [
+    "hosp_beds",
+    "hosp_nurse_ratio",
+    "hosp_teaching",
+    "hosp_parking_spaces",
+    "hosp_canteen_score",
+    "hosp_founded_year",
+    "hosp_rural",
+    "hosp_wifi_score"
+   ],
+   "driver_missed": []
+  },
+  {
+   "table": "messy_mrn_frequent_flyers",
+   "highly_credible": 9,
+   "top": 20,
+   "wrong": true,
+   "must_find": false,
+   "wrong_highly_credible": [
+    "height_cm",
+    "birth_month",
+    "eye_colour",
+    "genotype_3",
+    "genotype_4",
+    "genotype_5"
+   ],
+   "driver_missed": []
+  },
+  {
+   "table": "soft_leak_coding",
+   "highly_credible": 20,
+   "top": 20,
+   "wrong": true,
+   "must_find": false,
+   "wrong_highly_credible": [
+    "coded_dx_count",
+    "drg_cost_weight",
+    "followup_calls",
+    "antibiotic_days"
+   ],
+   "driver_missed": []
+  },
+  {
+   "table": "imputed_indication_labs",
+   "highly_credible": 15,
+   "top": 18,
+   "wrong": true,
+   "must_find": false,
+   "wrong_highly_credible": [
+    "lactate",
+    "abg_ph",
+    "crp_filled"
+   ],
+   "driver_missed": []
+  },
+  {
+   "table": "bay_rate_target_encoding",
+   "highly_credible": 6,
+   "top": 10,
+   "wrong": true,
+   "must_find": false,
+   "wrong_highly_credible": [
+    "bay_event_rate",
+    "ward_event_rate_pct"
+   ],
+   "driver_missed": []
+  },
+  {
+   "table": "regression_to_mean_egfr",
+   "highly_credible": 4,
+   "top": 4,
+   "wrong": true,
+   "must_find": false,
+   "wrong_highly_credible": [
+    "admit_egfr",
+    "admit_creatinine"
+   ],
+   "driver_missed": []
+  },
+  {
+   "table": "detection_bias_cultures",
+   "highly_credible": 9,
+   "top": 10,
+   "wrong": true,
+   "must_find": false,
+   "wrong_highly_credible": [
+    "screening_program_ward",
+    "n_cultures_taken"
+   ],
+   "driver_missed": []
+  }
+ ],
+ "tricks_totals": {
+  "tables": 15,
+  "trap_tables": 15,
+  "fooled": 11,
+  "miss_tables": 3,
+  "driver_missed": 0
+ }
+}

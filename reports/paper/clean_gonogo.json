@@ -1,0 +1,171 @@
+{
+ "verdict": "No-go",
+ "q1": {
+  "pass": false,
+  "ran": {
+   "P": 8,
+   "R": 8,
+   "C": 8,
+   "D0": 4,
+   "D1": 4
+  }
+ },
+ "q2": {
+  "pass": false,
+  "held": 33,
+  "of": 44,
+  "new_per_table": {
+   "ist": [
+    [
+     "DEAD1"
+    ],
+    [
+     "DALIVE"
+    ],
+    [
+     "DEAD5"
+    ],
+    [
+     "DSTER"
+    ],
+    [
+     "DDIAGUN"
+    ],
+    [
+     "FU1_COMP"
+    ]
+   ],
+   "crash2": [
+    [
+     "bmaint"
+    ],
+    [
+     "bgi"
+    ],
+    [
+     "btransf"
+    ]
+   ],
+   "rhc": [
+    [
+     "gastr"
+    ]
+   ],
+   "ed_electrolytes": [],
+   "maternity_ke_ug": [
+    [
+     "doc_abortion"
+    ],
+    [
+     "c_birth_weight_g2",
+     "delivery"
+    ],
+    [
+     "apgar_1"
+    ]
+   ],
+   "cares_surgery": [
+    [
+     "ICUAdmgt24h"
+    ],
+    [
+     "GradeofKidneyCategory"
+    ],
+    [
+     "TransfusionIntraandpostopCategory"
+    ],
+    [
+     "AGEcategory"
+    ],
+    [
+     "AGEcategoryOriginal",
+     "GradeofKidneydisease"
+    ]
+   ],
+   "danish_acute": [],
+   "mi_complications": [
+    [
+     "NA_R_1_n"
+    ],
+    [
+     "REC_IM"
+    ]
+   ]
+  },
+  "r_held": 37,
+  "r_of": 44
+ },
+ "q3": {
+  "pass": false,
+  "d1": [
+   19,
+   23
+  ],
+  "d0": [
+   18,
+   23
+  ],
+  "planted_ab": {
+   "ist": [],
+   "crash2": [],
+   "rhc": [],
+   "ed_electrolytes": []
+  }
+ },
+ "q4": {
+  "pass": false,
+  "done": false,
+  "grade_a_repeats": {
+   "P": [
+    6,
+    6
+   ],
+   "R": [
+    0,
+    0
+   ],
+   "C": [
+    0,
+    0
+   ]
+  }
+ },
+ "guards": {
+  "pass": true,
+  "shuffled_ab": {
+   "P_ist": 0,
+   "P_crash2": 0,
+   "P_rhc": 0,
+   "P_ed_electrolytes": 0,
+   "P_maternity_ke_ug": 0,
+   "P_cares_surgery": 0,
+   "P_danish_acute": 0,
+   "P_mi_complications": 0,
+   "R_ist": 0,
+   "R_crash2": 0,
+   "R_rhc": 0,
+   "R_ed_electrolytes": 0,
+   "R_maternity_ke_ug": 0,
+   "R_cares_surgery": 0,
+   "R_danish_acute": 0,
+   "R_mi_complications": 0,
+   "C_ist": 0,
+   "C_crash2": 0,
+   "C_rhc": 0,
+   "C_ed_electrolytes": 0,
+   "C_maternity_ke_ug": 0,
+   "C_cares_surgery": 0,
+   "C_danish_acute": 0,
+   "C_mi_complications": 0,
+   "D0_ist": 0,
+   "D0_crash2": 0,
+   "D0_rhc": 0,
+   "D0_ed_electrolytes": 0,
+   "D1_ist": 0,
+   "D1_crash2": 0,
+   "D1_rhc": 0,
+   "D1_ed_electrolytes": 0,
+   "outside_P_ist_time": 0
+  }
+ }
+}

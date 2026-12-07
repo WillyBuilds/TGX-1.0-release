@@ -1,0 +1,395 @@
+{
+ "g1": [
+  6,
+  14,
+  false
+ ],
+ "g2": [
+  0,
+  37,
+  true
+ ],
+ "detail": {
+  "ist": {
+   "act_before": [
+    "DEAD1|DEAD1=1",
+    "DALIVE|DALIVE=N",
+    "RCONSC|RCONSC=U",
+    "STYPE|STYPE=LACS",
+    "DEAD5|DEAD5=1",
+    "DSTER|DSTER=Y",
+    "DDIAGUN|DDIAGUN=Y",
+    "RDELAY|RDELAY"
+   ],
+   "act_after_guard": [
+    "DDIAGUN|DDIAGUN=Y",
+    "DSTER|DSTER=Y",
+    "RCONSC|RCONSC=U",
+    "RDELAY|RDELAY",
+    "STYPE|STYPE=LACS"
+   ],
+   "after_items_still_on_act": [
+    "DSTER|DSTER=Y",
+    "DDIAGUN|DDIAGUN=Y"
+   ],
+   "real_items_moved_off": [],
+   "flagged": {
+    "DSCH": "name",
+    "DALIVE": "name",
+    "DALIVED": "name",
+    "DPLACE": "missing pattern",
+    "DDEAD": "name",
+    "DDEADD": "name",
+    "DDEADC": "name",
+    "DDEADX": "name",
+    "FDEAD": "name",
+    "FDEADD": "name",
+    "FDEADC": "name",
+    "FDEADX": "name",
+    "FRECOVER": "missing pattern",
+    "FDENNIS": "missing pattern",
+    "FPLACE": "missing pattern",
+    "FAP": "missing pattern",
+    "FOAC": "missing pattern",
+    "FU1_RECD": "name",
+    "FU2_DONE": "name",
+    "FU1_COMP": "name",
+    "DIED": "name",
+    "TD": "too strong alone",
+    "OCCODE": "too strong alone",
+    "DEAD1": "name",
+    "DEAD2": "name",
+    "DEAD3": "name",
+    "DEAD4": "name",
+    "DEAD5": "name",
+    "DEAD6": "name",
+    "DEAD7": "name",
+    "DEAD8": "name"
+   },
+   "flagged_but_key_says_before": [],
+   "key_after_not_flagged": [
+    "CMPLASP",
+    "CMPLHEP",
+    "DAP",
+    "DASP14",
+    "DASPLT",
+    "DCAA",
+    "DCAREND",
+    "DDIAGHA",
+    "DDIAGISC",
+    "DDIAGUN",
+    "DGORM",
+    "DHAEMD",
+    "DHH14",
+    "DIVH",
+    "DLH14",
+    "DMAJNCH",
+    "DMAJNCHD",
+    "DMAJNCHX",
+    "DMH14",
+    "DNOSTRK",
+    "DNOSTRKX",
+    "DOAC",
+    "DPE",
+    "DPED",
+    "DRSH",
+    "DRSHD",
+    "DRSISC",
+    "DRSISCD",
+    "DRSUNK",
+    "DRSUNKD",
+    "DSIDE",
+    "DSIDED",
+    "DSIDEX",
+    "DSTER",
+    "DTHROMB",
+    "DVT14",
+    "EXPD14",
+    "EXPD6",
+    "EXPDD",
+    "FLASTD",
+    "H14",
+    "HTI14",
+    "ISC14",
+    "NCB14",
+    "NCCODE",
+    "NK14",
+    "ONDRUG",
+    "PE14",
+    "SET14D",
+    "STRK14",
+    "TRAN14"
+   ]
+  },
+  "crash2": {
+   "act_before": [
+    "bmaint|bmaint=0.0",
+    "gcs|gcs",
+    "gcsmotor|gcsmotor",
+    "sbp|sbp",
+    "bgi|bgi=1.0",
+    "btransf|btransf=0.0",
+    "rr|rr",
+    "age|age"
+   ],
+   "act_after_guard": [
+    "age|age",
+    "bgi|bgi=1.0",
+    "bmaint|bmaint=0.0",
+    "btransf|btransf=0.0",
+    "gcsmotor|gcsmotor",
+    "gcs|gcs",
+    "rr|rr",
+    "sbp|sbp"
+   ],
+   "after_items_still_on_act": [
+    "bmaint|bmaint=0.0",
+    "bgi|bgi=1.0",
+    "btransf|btransf=0.0"
+   ],
+   "real_items_moved_off": [],
+   "flagged": {
+    "outcomeid": "name",
+    "cause": "name",
+    "scauseother": "name",
+    "status": "name",
+    "ddischarge": "name",
+    "condition": "missing pattern",
+    "ndaysicu": "name"
+   },
+   "flagged_but_key_says_before": [
+    "outcomeid"
+   ],
+   "key_after_not_flagged": [
+    "babdomen",
+    "bbleed",
+    "bchest",
+    "bdvt",
+    "bgi",
+    "bheadinj",
+    "bloading",
+    "bmaint",
+    "bmi",
+    "bneuro",
+    "bpe",
+    "bpelvis",
+    "bstroke",
+    "btransf",
+    "bvii",
+    "ncell",
+    "ncryo",
+    "nplasma",
+    "nplatelets"
+   ]
+  },
+  "rhc": {
+   "act_before": [
+    "surv2md1|surv2md1",
+    "dnr1|dnr1=Yes",
+    "aps1|aps1",
+    "cat1|cat1=Coma",
+    "bili1|bili1",
+    "liverhx|liverhx=1",
+    "swang1|swang1=RHC"
+   ],
+   "act_after_guard": [
+    "aps1|aps1",
+    "bili1|bili1",
+    "cat1|cat1=Coma",
+    "dnr1|dnr1=Yes",
+    "liverhx|liverhx=1",
+    "surv2md1|surv2md1",
+    "swang1|swang1=RHC"
+   ],
+   "after_items_still_on_act": [],
+   "real_items_moved_off": [],
+   "flagged": {
+    "dschdte": "name",
+    "dthdte": "missing pattern",
+    "death": "name",
+    "t3d30": "too strong alone"
+   },
+   "flagged_but_key_says_before": [],
+   "key_after_not_flagged": [
+    "lstctdte"
+   ]
+  },
+  "ed_electrolytes": {
+   "act_before": [
+    "SALB|SALB",
+    "Age|Age",
+    "SK|SK"
+   ],
+   "act_after_guard": [
+    "Age|Age",
+    "SALB|SALB",
+    "SK|SK"
+   ],
+   "after_items_still_on_act": [],
+   "real_items_moved_off": [],
+   "flagged": {
+    "Death nr days": "name"
+   },
+   "flagged_but_key_says_before": [],
+   "key_after_not_flagged": []
+  },
+  "maternity_ke_ug": {
+   "act_before": [
+    "doc_abortion|doc_abortion=1",
+    "c_cat_bw|c_cat_bw=500-999g",
+    "c_cat_ga|c_cat_ga=24-27wks",
+    "country|country=1",
+    "c_mode_of_delivery|c_mode_of_delivery=Vaginal_Delivery",
+    "c_mode_of_delivery x c_birth_weight_g2|c_mode_of_delivery=Caesarean_Section x c_birth_weight_g2",
+    "apgar_1|apgar_1"
+   ],
+   "act_after_guard": [
+    "c_cat_bw|c_cat_bw=500-999g",
+    "c_cat_ga|c_cat_ga=24-27wks",
+    "c_mode_of_delivery x c_birth_weight_g2|c_mode_of_delivery=Caesarean_Section x c_birth_weight_g2",
+    "c_mode_of_delivery|c_mode_of_delivery=Vaginal_Delivery",
+    "country|country=1",
+    "doc_abortion|doc_abortion=1"
+   ],
+   "after_items_still_on_act": [
+    "doc_abortion|doc_abortion=1"
+   ],
+   "real_items_moved_off": [],
+   "flagged": {
+    "apgar_1": "name",
+    "apgar_5": "name",
+    "baby_discharge_status": "name",
+    "c_mother_status": "name",
+    "c_baby_status": "name"
+   },
+   "flagged_but_key_says_before": [],
+   "key_after_not_flagged": [
+    "doc_abortion",
+    "doc_iufd"
+   ]
+  },
+  "cares_surgery": {
+   "act_before": [
+    "ICUAdmgt24h|ICUAdmgt24h=yes",
+    "GradeofKidneyCategory|GradeofKidneyCategory=G4-G5",
+    "TransfusionIntraandpostopCategory|TransfusionIntraandpostopCategory=2 or more units",
+    "Anemia category|Anemia category=severe",
+    "RDW15.7|RDW15.7=>15.7",
+    "PriorityCategory|PriorityCategory=Emergency",
+    "AGEcategory|AGEcategory=>=85",
+    "AGE|AGE",
+    "CHFRCRICategory|CHFRCRICategory=yes"
+   ],
+   "act_after_guard": [
+    "AGEcategory|AGEcategory=>=85",
+    "AGE|AGE",
+    "Anemia category|Anemia category=severe",
+    "CHFRCRICategory|CHFRCRICategory=yes",
+    "GradeofKidneyCategory|GradeofKidneyCategory=G4-G5",
+    "PriorityCategory|PriorityCategory=Emergency",
+    "RDW15.7|RDW15.7=>15.7"
+   ],
+   "after_items_still_on_act": [],
+   "real_items_moved_off": [],
+   "flagged": {
+    "DaysbetweenDeathandoperation": "name",
+    "@30daymortality": "name",
+    "Preoptransfusionwithin30days": "name",
+    "Intraop": "name",
+    "Postopwithin30days": "name",
+    "Transfusionintraandpostop": "name",
+    "TransfusionIntraandpostopCategory": "name",
+    "Mortality": "name",
+    "ASAcategorybinned": "too strong alone",
+    "ICUAdmgt24h": "name"
+   },
+   "flagged_but_key_says_before": [
+    "ASAcategorybinned",
+    "Preoptransfusionwithin30days"
+   ],
+   "key_after_not_flagged": []
+  },
+  "danish_acute": {
+   "act_before": [
+    "age|age",
+    "triage|triage=red",
+    "alb|alb",
+    "respirationsfrekvens|respirationsfrekvens",
+    "crea|crea"
+   ],
+   "act_after_guard": [
+    "age|age",
+    "alb|alb",
+    "crea|crea",
+    "respirationsfrekvens|respirationsfrekvens",
+    "triage|triage=red"
+   ],
+   "after_items_still_on_act": [],
+   "real_items_moved_off": [],
+   "flagged": {
+    "icutime": "name",
+    "icustatus": "name"
+   },
+   "flagged_but_key_says_before": [],
+   "key_after_not_flagged": [
+    "genindl.1",
+    "inddage"
+   ]
+  },
+  "mi_complications": {
+   "act_before": [
+    "ritm_ecg_p_01|ritm_ecg_p_01=0.0",
+    "NITR_S|NITR_S=1.0",
+    "ASP_S_n|ASP_S_n=0.0",
+    "AGE|AGE",
+    "NA_R_1_n|NA_R_1_n",
+    "L_BLOOD|L_BLOOD",
+    "REC_IM|REC_IM=1",
+    "D_AD_ORIT|D_AD_ORIT"
+   ],
+   "act_after_guard": [
+    "AGE|AGE",
+    "ASP_S_n|ASP_S_n=0.0",
+    "D_AD_ORIT|D_AD_ORIT",
+    "L_BLOOD|L_BLOOD",
+    "NA_R_1_n|NA_R_1_n",
+    "NITR_S|NITR_S=1.0",
+    "REC_IM|REC_IM=1",
+    "ritm_ecg_p_01|ritm_ecg_p_01=0.0"
+   ],
+   "after_items_still_on_act": [
+    "NA_R_1_n|NA_R_1_n",
+    "REC_IM|REC_IM=1"
+   ],
+   "real_items_moved_off": [],
+   "flagged": {
+    "ID": "too strong alone"
+   },
+   "flagged_but_key_says_before": [
+    "ID"
+   ],
+   "key_after_not_flagged": [
+    "A_V_BLOK",
+    "DRESSLER",
+    "FIBR_JELUD",
+    "FIBR_PREDS",
+    "JELUD_TAH",
+    "NA_R_1_n",
+    "NA_R_2_n",
+    "NA_R_3_n",
+    "NOT_NA_1_n",
+    "NOT_NA_2_n",
+    "NOT_NA_3_n",
+    "OTEK_LANC",
+    "PREDS_TAH",
+    "P_IM_STEN",
+    "RAZRIV",
+    "REC_IM",
+    "R_AB_1_n",
+    "R_AB_2_n",
+    "R_AB_3_n",
+    "ZSN"
+   ]
+  }
+ }
+}

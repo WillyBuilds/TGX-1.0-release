@@ -1,0 +1,62 @@
+# Exact versions: the ones that produced the committed results (recorded in the result files).
+# Direct dependencies first, then what they pull in. Rebuild with care: a change here can change results.
+numpy==2.5.3
+pandas==3.0.5
+scipy==1.18.1
+scikit-learn==1.9.1
+interpret-core==0.7.8
+lightgbm==4.7.0
+dowhy==0.14
+openpyxl==3.1.5
+rdata==1.1.0  # reads one R data file (danish_acute); MIT licence. pyreadr (AGPL) was used before
+pytest==9.1.1
+# pulled in by the packages above
+causal-learn==0.1.4.8  # dowhy
+cffi==2.1.1  # clarabel
+clarabel==0.11.1  # cvxpy
+cloudpickle==3.1.2  # joblib
+contourpy==1.4.0  # matplotlib
+cvxpy==1.9.3  # dowhy
+cycler==0.12.1  # matplotlib
+Cython==3.3.1  # dowhy
+et_xmlfile==2.0.0  # openpyxl
+fonttools==4.68.0  # matplotlib
+formulaic==1.2.2  # statsmodels
+graphviz==0.21  # causal-learn
+highspy==1.16.0  # cvxpy
+iniconfig==2.3.0  # pytest
+interface_meta==2.0.1  # formulaic
+Jinja2==3.1.6  # osqp
+joblib==1.6.0  # scikit-learn
+kiwisolver==1.5.1  # matplotlib
+llvmlite==0.50.0  # numba
+MarkupSafe==3.0.3  # Jinja2
+matplotlib==3.11.2  # causal-learn
+momentchi2==0.1.8  # causal-learn
+mpmath==1.3.0  # sympy
+narwhals==2.29.0  # scikit-learn
+networkx==3.7  # causal-learn
+numba==0.68.1  # dowhy
+osqp==1.1.3  # cvxpy
+packaging==26.3  # patsy
+patsy==1.0.3  # statsmodels
+pillow==13.0.0  # matplotlib (12.3.0 has known security problems)
+pluggy==1.6.0  # pytest
+pycparser==3.0  # cffi
+pydot==4.0.1  # causal-learn
+Pygments==2.21.0  # pytest
+pyparsing==3.1.1  # matplotlib
+python-dateutil==2.9.0.post0  # pandas
+qdldl==0.1.9.post1  # cvxpy
+scs==3.3.2  # cvxpy
+setuptools==84.2.1  # osqp (68.1.2 has known security problems)
+six==1.17.0  # python-dateutil
+sparsediffpy==0.6.1  # cvxpy
+statsmodels==0.15.0  # causal-learn
+sympy==1.14.0  # dowhy
+threadpoolctl==3.8.0  # scikit-learn
+tqdm==4.70.1  # causal-learn
+typing_extensions==4.16.0  # formulaic
+xarray==2026.9.0  # rdata
+wrapt==2.5.2  # formulaic (was a test build, 2.6.0.dev1)
+ruff==0.16.9  # the formatter and linter (development only)

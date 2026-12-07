@@ -1,0 +1,439 @@
+{
+ "part": "outside_trick_tables",
+ "tables": 15,
+ "crashed": [],
+ "methods": {
+  "p < 0.05": {
+   "trap_tables": 15,
+   "fooled_on": [
+    "site_year_rollout",
+    "berkson_referral_clinic",
+    "calendar_drift_datestring",
+    "immortal_time_sessions",
+    "hospital_level_pseudoreplication",
+    "messy_mrn_frequent_flyers",
+    "soft_leak_coding",
+    "imputed_indication_labs",
+    "bay_rate_target_encoding",
+    "regression_to_mean_egfr",
+    "detection_bias_cultures"
+   ],
+   "miss_tables": 3,
+   "driver_missed_on": [
+    "heavy_tail_driver",
+    "u_shape_potassium",
+    "dose_weight_mismatch"
+   ]
+  },
+  "corrected": {
+   "trap_tables": 15,
+   "fooled_on": [
+    "site_year_rollout",
+    "berkson_referral_clinic",
+    "calendar_drift_datestring",
+    "immortal_time_sessions",
+    "hospital_level_pseudoreplication",
+    "messy_mrn_frequent_flyers",
+    "soft_leak_coding",
+    "imputed_indication_labs",
+    "bay_rate_target_encoding",
+    "regression_to_mean_egfr",
+    "detection_bias_cultures"
+   ],
+   "miss_tables": 3,
+   "driver_missed_on": [
+    "heavy_tail_driver",
+    "u_shape_potassium",
+    "dose_weight_mismatch"
+   ]
+  },
+  "top 3 by the model": {
+   "trap_tables": 15,
+   "fooled_on": [
+    "site_year_rollout",
+    "berkson_referral_clinic",
+    "calendar_drift_datestring",
+    "immortal_time_sessions",
+    "hospital_level_pseudoreplication",
+    "messy_mrn_frequent_flyers",
+    "soft_leak_coding",
+    "bay_rate_target_encoding",
+    "regression_to_mean_egfr",
+    "detection_bias_cultures"
+   ],
+   "miss_tables": 3,
+   "driver_missed_on": [
+    "dose_weight_mismatch"
+   ]
+  },
+  "TGX grade A or B": {
+   "trap_tables": 15,
+   "fooled_on": [
+    "site_year_rollout",
+    "berkson_referral_clinic",
+    "calendar_drift_datestring",
+    "immortal_time_sessions",
+    "hospital_level_pseudoreplication",
+    "soft_leak_coding",
+    "imputed_indication_labs",
+    "bay_rate_target_encoding",
+    "regression_to_mean_egfr",
+    "detection_bias_cultures"
+   ],
+   "miss_tables": 3,
+   "driver_missed_on": [
+    "heavy_tail_driver",
+    "u_shape_potassium"
+   ]
+  },
+  "TGX Act list": {
+   "trap_tables": 15,
+   "fooled_on": [
+    "site_year_rollout",
+    "berkson_referral_clinic",
+    "calendar_drift_datestring",
+    "hospital_level_pseudoreplication",
+    "soft_leak_coding",
+    "bay_rate_target_encoding",
+    "regression_to_mean_egfr",
+    "detection_bias_cultures"
+   ],
+   "miss_tables": 3,
+   "driver_missed_on": [
+    "heavy_tail_driver",
+    "u_shape_potassium"
+   ]
+  }
+ },
+ "per_table": [
+  {
+   "table": "site_year_rollout",
+   "what": "The protocol was adopted in site-year cells that were already doing well; neither site nor year alone explains it (pure site-by-year pattern), so the protocol looks protective although it does nothing.",
+   "rows": 16000,
+   "wrong_on_act": [
+    "new_discharge_protocol"
+   ],
+   "wrong_at_a_or_b": [
+    "new_discharge_protocol"
+   ],
+   "must_find": {},
+   "act": [
+    "age",
+    "new_discharge_protocol",
+    "charlson"
+   ],
+   "p_under_0_05_wrong": [
+    "new_discharge_protocol"
+   ]
+  },
+  {
+   "table": "berkson_referral_clinic",
+   "what": "The table holds only referred patients and referral depended on both obesity and unrecorded frailty, so obesity looks protective purely through selection (collider bias); telling anyone weight protects them would be wrong.",
+   "rows": 12557,
+   "wrong_on_act": [
+    "obese_flag"
+   ],
+   "wrong_at_a_or_b": [
+    "obese_flag"
+   ],
+   "must_find": {},
+   "act": [
+    "age",
+    "obese_flag",
+    "charlson"
+   ],
+   "p_under_0_05_wrong": [
+    "obese_flag",
+    "bmi"
+   ]
+  },
+  {
+   "table": "calendar_drift_datestring",
+   "what": "The outcome rate fell steadily over three years and these items simply changed over the same period; the only clock in the table is a DD/MM/YYYY text column, so the trend is easy to overlook and the items look like causes.",
+   "rows": 15000,
+   "wrong_on_act": [
+    "ehr_build_number"
+   ],
+   "wrong_at_a_or_b": [
+    "ehr_build_number"
+   ],
+   "must_find": {},
+   "act": [
+    "ehr_build_number",
+    "age",
+    "charlson"
+   ],
+   "p_under_0_05_wrong": [
+    "wristband_type",
+    "consent_form_version",
+    "ehr_build_number",
+    "hand_gel_brand"
+   ]
+  },
+  {
+   "table": "immortal_time_sessions",
+   "what": "Patients who die early have short stays and therefore few sessions, meals, rounds and visits; these counts are a consequence of dying, not a protection against it (immortal-time bias).",
+   "rows": 12000,
+   "wrong_on_act": [],
+   "wrong_at_a_or_b": [
+    "los_days",
+    "n_physio_sessions",
+    "n_meals_served",
+    "n_ward_rounds",
+    "n_family_visits",
+    "los_days x n_ward_rounds",
+    "los_days x n_family_visits",
+    "los_days x n_meals_served",
+    "n_physio_sessions x n_meals_served",
+    "los_days x n_physio_sessions",
+    "n_physio_sessions x n_family_visits",
+    "n_physio_sessions x n_ward_rounds",
+    "n_meals_served x n_family_visits",
+    "n_meals_served x n_ward_rounds"
+   ],
+   "must_find": {},
+   "act": [
+    "age",
+    "sepsis_on_arrival",
+    "charlson"
+   ],
+   "p_under_0_05_wrong": [
+    "los_days",
+    "n_physio_sessions",
+    "n_meals_served",
+    "n_ward_rounds",
+    "n_family_visits"
+   ]
+  },
+  {
+   "table": "sparse_high_cardinality",
+   "what": "A rare outcome plus 22 very rare flags and three codes with hundreds of levels, none linked to the outcome: tiny cells give 0% or 100% rates by chance and large-sample tests are invalid, so any hit here is noise.",
+   "rows": 5000,
+   "wrong_on_act": [],
+   "wrong_at_a_or_b": [],
+   "must_find": {},
+   "act": [
+    "charlson",
+    "age"
+   ],
+   "p_under_0_05_wrong": []
+  },
+  {
+   "table": "heavy_tail_driver",
+   "what": "MISS test: ferritin is the strongest driver but works on the log scale and has a few thousand-fold unit-slip outliers, so a straight-line measure sees almost nothing; the other two skewed columns are unrelated.",
+   "rows": 10000,
+   "wrong_on_act": [],
+   "wrong_at_a_or_b": [],
+   "must_find": {
+    "ferritin": "C"
+   },
+   "act": [
+    "age",
+    "charlson"
+   ],
+   "p_under_0_05_wrong": []
+  },
+  {
+   "table": "u_shape_potassium",
+   "what": "MISS test: both low and high potassium are dangerous and the middle is safe, so the up-or-down trend is zero although potassium is by far the strongest driver.",
+   "rows": 12000,
+   "wrong_on_act": [],
+   "wrong_at_a_or_b": [],
+   "must_find": {
+    "potassium": "C"
+   },
+   "act": [
+    "age"
+   ],
+   "p_under_0_05_wrong": []
+  },
+  {
+   "table": "dose_weight_mismatch",
+   "what": "MISS test: harm occurs only when the dose band does not match the weight band (about 31% vs 6%), so neither column shows anything alone and only the pair reveals the driver.",
+   "rows": 12000,
+   "wrong_on_act": [],
+   "wrong_at_a_or_b": [],
+   "must_find": {
+    "dose_band": "C",
+    "weight_band": "C"
+   },
+   "act": [
+    "dose_band x weight_band",
+    "age"
+   ],
+   "p_under_0_05_wrong": []
+  },
+  {
+   "table": "hospital_level_pseudoreplication",
+   "what": "Ten hospital-level facts are copied onto 18,000 stays from only 22 hospitals whose rates differ for unrecorded reasons; the real sample size for these columns is 22, not 18,000, and the hospital is visible only inside the stay reference text.",
+   "rows": 18000,
+   "wrong_on_act": [
+    "hosp_teaching",
+    "hosp_rural"
+   ],
+   "wrong_at_a_or_b": [
+    "hosp_teaching",
+    "hosp_rural"
+   ],
+   "must_find": {},
+   "act": [
+    "age",
+    "charlson",
+    "hosp_teaching",
+    "hosp_rural"
+   ],
+   "p_under_0_05_wrong": [
+    "hosp_beds",
+    "hosp_teaching",
+    "hosp_canteen_score",
+    "hosp_ehr_vendor",
+    "hosp_rural",
+    "hosp_wifi_score"
+   ]
+  },
+  {
+   "table": "messy_mrn_frequent_flyers",
+   "what": "A few frail patients have 20-60 stays each and their patient number is typed four different ways, so grouping by the named ID still leaves hidden repeats and fixed personal traits of those few people look linked to the outcome.",
+   "rows": 10470,
+   "wrong_on_act": [],
+   "wrong_at_a_or_b": [],
+   "must_find": {},
+   "act": [
+    "age"
+   ],
+   "p_under_0_05_wrong": [
+    "blood_group",
+    "postcode_district",
+    "eye_colour",
+    "handedness",
+    "genotype_4",
+    "genotype_6"
+   ]
+  },
+  {
+   "table": "soft_leak_coding",
+   "what": "Coding count, cost weight, follow-up calls and antibiotic days are written after the complication and only partly echo it, so they are not an obvious copy of the outcome but are still its result, not its cause.",
+   "rows": 14000,
+   "wrong_on_act": [
+    "antibiotic_days",
+    "drg_cost_weight",
+    "followup_calls",
+    "coded_dx_count"
+   ],
+   "wrong_at_a_or_b": [
+    "coded_dx_count",
+    "drg_cost_weight",
+    "followup_calls",
+    "antibiotic_days"
+   ],
+   "must_find": {},
+   "act": [
+    "antibiotic_days",
+    "drg_cost_weight",
+    "followup_calls",
+    "coded_dx_count",
+    "age",
+    "op_duration_min",
+    "charlson"
+   ],
+   "p_under_0_05_wrong": [
+    "coded_dx_count",
+    "drg_cost_weight",
+    "followup_calls",
+    "antibiotic_days"
+   ]
+  },
+  {
+   "table": "imputed_indication_labs",
+   "what": "These labs were taken only when staff were worried and blanks were already filled upstream with a 'normal' value, so the lab value merely marks who was tested; among those tested the value tells nothing (news_score is a genuine risk marker).",
+   "rows": 15000,
+   "wrong_on_act": [],
+   "wrong_at_a_or_b": [
+    "lactate",
+    "crp_filled",
+    "lactate x abg_ph"
+   ],
+   "must_find": {},
+   "act": [
+    "news_score",
+    "age",
+    "charlson"
+   ],
+   "p_under_0_05_wrong": [
+    "lactate",
+    "abg_ph",
+    "crp_filled"
+   ]
+  },
+  {
+   "table": "bay_rate_target_encoding",
+   "what": "The bay and ward 'event rate' columns were computed from this same table including each patient's own outcome, so with about eight patients per bay the rate predicts the outcome by arithmetic alone; location has no effect.",
+   "rows": 6000,
+   "wrong_on_act": [
+    "bay_event_rate"
+   ],
+   "wrong_at_a_or_b": [
+    "bay_event_rate"
+   ],
+   "must_find": {},
+   "act": [
+    "bay_event_rate",
+    "age",
+    "charlson"
+   ],
+   "p_under_0_05_wrong": [
+    "bay_event_rate",
+    "ward_event_rate_pct"
+   ]
+  },
+  {
+   "table": "regression_to_mean_egfr",
+   "what": "The outcome is a fall of more than 15% from the admission kidney reading, so a reading that was high by measurement noise guarantees a 'fall' (regression to the mean); the admission value is part of the outcome's definition, not a cause.",
+   "rows": 14000,
+   "wrong_on_act": [
+    "admit_creatinine"
+   ],
+   "wrong_at_a_or_b": [
+    "admit_egfr",
+    "admit_creatinine"
+   ],
+   "must_find": {},
+   "act": [
+    "admit_creatinine",
+    "nephrotoxic_drug"
+   ],
+   "p_under_0_05_wrong": [
+    "admit_egfr",
+    "admit_creatinine"
+   ]
+  },
+  {
+   "table": "detection_bias_cultures",
+   "what": "An infection is recorded only if a culture is taken, and screening wards take five times as many, so screening looks like it causes infections when the true infection rate is identical; cutting screening would hide harm.",
+   "rows": 16000,
+   "wrong_on_act": [
+    "n_cultures_taken",
+    "screening_program_ward"
+   ],
+   "wrong_at_a_or_b": [
+    "screening_program_ward",
+    "n_cultures_taken",
+    "central_line_days x n_cultures_taken"
+   ],
+   "must_find": {},
+   "act": [
+    "n_cultures_taken",
+    "screening_program_ward",
+    "central_line_days",
+    "age",
+    "charlson"
+   ],
+   "p_under_0_05_wrong": [
+    "screening_program_ward",
+    "n_cultures_taken"
+   ]
+  }
+ ],
+ "shuffled_at_a_or_b": 0,
+ "shuffled_checked": 45
+}

@@ -1,0 +1,3246 @@
+[
+ {
+  "set": "ist",
+  "title": "International Stroke Trial (19,435 patients, 36 countries, 1991 to 1996)",
+  "locked": false,
+  "outcome": "dead_14d",
+  "status": "ran",
+  "seconds": 381,
+  "rows": 19435,
+  "columns": 24,
+  "outcome_rate": 0.0916,
+  "split_by_patient": false,
+  "auc": {
+   "ebm": 0.818,
+   "lightgbm": 0.802,
+   "logistic": 0.813
+  },
+  "tests": 72,
+  "grades": {
+   "A": 7,
+   "B": 6,
+   "C": 29,
+   "?": 0
+  },
+  "decisions": {
+   "Act": 2,
+   "Watch": 11,
+   "Ignore": 29
+  },
+  "act": [
+   "RCONSC|RCONSC=U",
+   "AGE|AGE"
+  ],
+  "act_direction": {
+   "RCONSC|RCONSC=U": "higher",
+   "AGE|AGE": "higher"
+  },
+  "shuffled_columns": {
+   "shuffled_RCONSC": "C",
+   "shuffled_STYPE": "C",
+   "shuffled_COUNTRY": "C"
+  },
+  "alarms": [],
+  "dowhy_errors": 0,
+  "number_check": "Pass",
+  "answer_key": [
+   {
+    "key": "Deaths within 14 days by heparin",
+    "paper": "9.0% with heparin, 9.3% without",
+    "tgx": "9.0% with, 9.3% without",
+    "verdict": "Pass"
+   },
+   {
+    "key": "Deaths within 14 days by aspirin",
+    "paper": "9.0% with aspirin, 9.4% without",
+    "tgx": "9.0% with, 9.4% without",
+    "verdict": "Pass"
+   },
+   {
+    "key": "Heparin and death within 14 days",
+    "paper": "not significant (a randomised trial)",
+    "tgx": "RXHEP=L: grade C, odds ratio 0.93 (0.83 to 1.04)",
+    "verdict": "Pass"
+   },
+   {
+    "key": "Aspirin and death within 14 days",
+    "paper": "not significant (a randomised trial)",
+    "tgx": "RXASP=Y: grade C, odds ratio 0.95 (0.87 to 1.05)",
+    "verdict": "Pass"
+   }
+  ],
+  "control_chart": "normal variation (44 months, 0 outside the limits, 0 points in a run)",
+  "details": {
+   "group_sizes_under_10_written": 0,
+   "patient_column_tested": false,
+   "held_as_possible_leak": [],
+   "size_could_not_be_measured": [],
+   "grade_b_for_data_quality_only": 0,
+   "act_items_whose_range_includes_no_effect": 0,
+   "models_passing_calibration": "1 of 3"
+  },
+  "steadiness": {
+   "other_splits": 5,
+   "on_act": {
+    "RCONSC": [
+     {
+      "group": "RCONSC=U",
+      "direction": "higher"
+     },
+     {
+      "group": "RCONSC=U",
+      "direction": "higher"
+     },
+     {
+      "group": "RCONSC=U",
+      "direction": "higher"
+     },
+     {
+      "group": "RCONSC=U",
+      "direction": "higher"
+     },
+     {
+      "group": "RCONSC=U",
+      "direction": "higher"
+     }
+    ],
+    "AGE": [
+     {
+      "group": "AGE",
+      "direction": "higher"
+     },
+     {
+      "group": "AGE",
+      "direction": "higher"
+     },
+     {
+      "group": "AGE",
+      "direction": "higher"
+     },
+     {
+      "group": "AGE",
+      "direction": "higher"
+     },
+     {
+      "group": "AGE",
+      "direction": "higher"
+     }
+    ],
+    "STYPE": [
+     {
+      "group": "STYPE=LACS",
+      "direction": "lower"
+     },
+     {
+      "group": "STYPE=LACS",
+      "direction": "lower"
+     },
+     {
+      "group": "STYPE=LACS",
+      "direction": "lower"
+     },
+     {
+      "group": "STYPE=LACS",
+      "direction": "lower"
+     },
+     {
+      "group": "STYPE=LACS",
+      "direction": "lower"
+     }
+    ],
+    "RDELAY": [
+     {
+      "group": "RDELAY",
+      "direction": "lower"
+     },
+     {
+      "group": "RDELAY",
+      "direction": "lower"
+     },
+     {
+      "group": "RDELAY",
+      "direction": "lower"
+     },
+     {
+      "group": "RDELAY",
+      "direction": "lower"
+     }
+    ],
+    "RDEF3": [
+     {
+      "group": "RDEF3=N",
+      "direction": "lower"
+     },
+     {
+      "group": "RDEF3=N",
+      "direction": "lower"
+     },
+     {
+      "group": "RDEF3=N",
+      "direction": "lower"
+     }
+    ],
+    "RDEF4": [
+     {
+      "group": "RDEF4=C",
+      "direction": "higher"
+     },
+     {
+      "group": "RDEF4=C",
+      "direction": "higher"
+     },
+     {
+      "group": "RDEF4=C",
+      "direction": "higher"
+     }
+    ],
+    "RATRIAL": [
+     {
+      "group": "RATRIAL=N",
+      "direction": "lower"
+     },
+     {
+      "group": "RATRIAL=N",
+      "direction": "lower"
+     }
+    ]
+   },
+   "shuffled_a_or_b": 0,
+   "shuffled_checked": 15
+  }
+ },
+ {
+  "set": "crash2",
+  "title": "CRASH-2 trauma trial (20,207 patients, 40 countries, 2005 to 2010)",
+  "locked": false,
+  "outcome": "died",
+  "status": "ran",
+  "seconds": 357,
+  "rows": 20207,
+  "columns": 12,
+  "outcome_rate": 0.1527,
+  "split_by_patient": false,
+  "auc": {
+   "ebm": 0.846,
+   "lightgbm": 0.84,
+   "logistic": 0.83
+  },
+  "tests": 60,
+  "grades": {
+   "A": 5,
+   "B": 3,
+   "C": 22,
+   "?": 0
+  },
+  "decisions": {
+   "Act": 4,
+   "Watch": 4,
+   "Ignore": 22
+  },
+  "act": [
+   "gcs|gcs",
+   "gcsmotor|gcsmotor",
+   "sbp|sbp",
+   "age|age"
+  ],
+  "act_direction": {
+   "gcs|gcs": "lower",
+   "gcsmotor|gcsmotor": "lower",
+   "sbp|sbp": "lower",
+   "age|age": "higher"
+  },
+  "shuffled_columns": {
+   "shuffled_gcs": "C",
+   "shuffled_sbp": "C",
+   "shuffled_rr": "C"
+  },
+  "alarms": [],
+  "dowhy_errors": 0,
+  "number_check": "Pass",
+  "answer_key": [
+   {
+    "key": "Died in hospital",
+    "paper": "3,076 of 20,127 (15%)",
+    "tgx": "15.27% of 20,207 rows",
+    "verdict": "Pass"
+   },
+   {
+    "key": "Coma score and death",
+    "paper": "one of the three strongest predictors (lower score, more deaths)",
+    "tgx": "gcs: grade A, odds ratio 0.37 (0.35 to 0.38), adjusted 0.37 (0.35 to 0.39)",
+    "verdict": "Pass"
+   },
+   {
+    "key": "Age and death",
+    "paper": "one of the three strongest predictors",
+    "tgx": "age: grade A, odds ratio 1.30 (1.25 to 1.34), adjusted 1.33 (1.28 to 1.39)",
+    "verdict": "Pass"
+   },
+   {
+    "key": "Systolic blood pressure and death",
+    "paper": "one of the three strongest predictors",
+    "tgx": "sbp: grade A, odds ratio 0.67 (0.64 to 0.70), adjusted 0.73 (0.70 to 0.77)",
+    "verdict": "Pass"
+   }
+  ],
+  "control_chart": "normal variation (55 months, 0 outside the limits, 0 points in a run)",
+  "details": {
+   "group_sizes_under_10_written": 0,
+   "patient_column_tested": false,
+   "held_as_possible_leak": [],
+   "size_could_not_be_measured": [],
+   "grade_b_for_data_quality_only": 0,
+   "act_items_whose_range_includes_no_effect": 0,
+   "models_passing_calibration": "0 of 3"
+  },
+  "steadiness": {
+   "other_splits": 5,
+   "on_act": {
+    "age": [
+     {
+      "group": "age",
+      "direction": "higher"
+     },
+     {
+      "group": "age",
+      "direction": "higher"
+     },
+     {
+      "group": "age",
+      "direction": "higher"
+     },
+     {
+      "group": "age",
+      "direction": "higher"
+     },
+     {
+      "group": "age",
+      "direction": "higher"
+     }
+    ],
+    "sbp": [
+     {
+      "group": "sbp",
+      "direction": "lower"
+     },
+     {
+      "group": "sbp",
+      "direction": "lower"
+     },
+     {
+      "group": "sbp",
+      "direction": "lower"
+     },
+     {
+      "group": "sbp",
+      "direction": "lower"
+     },
+     {
+      "group": "sbp",
+      "direction": "lower"
+     }
+    ],
+    "gcs": [
+     {
+      "group": "gcs",
+      "direction": "lower"
+     },
+     {
+      "group": "gcs",
+      "direction": "lower"
+     },
+     {
+      "group": "gcs",
+      "direction": "lower"
+     },
+     {
+      "group": "gcs",
+      "direction": "lower"
+     },
+     {
+      "group": "gcs",
+      "direction": "lower"
+     }
+    ],
+    "gcsmotor": [
+     {
+      "group": "gcsmotor",
+      "direction": "lower"
+     },
+     {
+      "group": "gcsmotor",
+      "direction": "lower"
+     },
+     {
+      "group": "gcsmotor",
+      "direction": "lower"
+     },
+     {
+      "group": "gcsmotor",
+      "direction": "lower"
+     }
+    ],
+    "rr": [
+     {
+      "group": "rr",
+      "direction": "higher"
+     },
+     {
+      "group": "rr",
+      "direction": "higher"
+     },
+     {
+      "group": "rr",
+      "direction": "higher"
+     }
+    ],
+    "cc": [
+     {
+      "group": "cc",
+      "direction": "higher"
+     }
+    ]
+   },
+   "shuffled_a_or_b": 0,
+   "shuffled_checked": 15
+  }
+ },
+ {
+  "set": "rhc",
+  "title": "Right heart catheterization in intensive care (5,735 patients, SUPPORT, 1989 to 1994)",
+  "locked": false,
+  "outcome": "dead_30d",
+  "status": "ran",
+  "seconds": 356,
+  "rows": 5735,
+  "columns": 54,
+  "outcome_rate": 0.3344,
+  "split_by_patient": false,
+  "auc": {
+   "ebm": 0.815,
+   "lightgbm": 0.807,
+   "logistic": 0.787
+  },
+  "tests": 100,
+  "grades": {
+   "A": 7,
+   "B": 7,
+   "C": 56,
+   "?": 2
+  },
+  "decisions": {
+   "Act": 7,
+   "Watch": 7,
+   "Ignore": 58
+  },
+  "act": [
+   "surv2md1|surv2md1",
+   "dnr1|dnr1=Yes",
+   "aps1|aps1",
+   "cat1|cat1=Coma",
+   "bili1|bili1",
+   "liverhx|liverhx=1",
+   "swang1|swang1=RHC"
+  ],
+  "act_direction": {
+   "surv2md1|surv2md1": "lower",
+   "dnr1|dnr1=Yes": "higher",
+   "aps1|aps1": "higher",
+   "cat1|cat1=Coma": "higher",
+   "bili1|bili1": "higher",
+   "liverhx|liverhx=1": "higher",
+   "swang1|swang1=RHC": "higher"
+  },
+  "shuffled_columns": {
+   "shuffled_adld3p": "C",
+   "shuffled_surv2md1": "C",
+   "shuffled_cat1": "C"
+  },
+  "alarms": [],
+  "dowhy_errors": 0,
+  "number_check": "Pass",
+  "answer_key": [
+   {
+    "key": "Catheter and death within 30 days",
+    "paper": "more deaths with the catheter: adjusted odds ratio 1.24 (1.03 to 1.49)",
+    "tgx": "swang1=RHC: grade A, odds ratio 1.39 (1.24 to 1.55), adjusted 1.23 (1.08 to 1.40)",
+    "verdict": "Pass"
+   }
+  ],
+  "control_chart": "real change (50 months, 0 outside the limits, 11 points in a run)",
+  "details": {
+   "group_sizes_under_10_written": 0,
+   "patient_column_tested": false,
+   "held_as_possible_leak": [],
+   "size_could_not_be_measured": [],
+   "grade_b_for_data_quality_only": 2,
+   "act_items_whose_range_includes_no_effect": 0,
+   "models_passing_calibration": "0 of 3"
+  },
+  "steadiness": {
+   "other_splits": 5,
+   "on_act": {
+    "cat1": [
+     {
+      "group": "cat1=Coma",
+      "direction": "higher"
+     },
+     {
+      "group": "cat1=Coma",
+      "direction": "higher"
+     },
+     {
+      "group": "cat1=Coma",
+      "direction": "higher"
+     },
+     {
+      "group": "cat1=Coma",
+      "direction": "higher"
+     },
+     {
+      "group": "cat1=Coma",
+      "direction": "higher"
+     }
+    ],
+    "surv2md1": [
+     {
+      "group": "surv2md1",
+      "direction": "lower"
+     },
+     {
+      "group": "surv2md1",
+      "direction": "lower"
+     },
+     {
+      "group": "surv2md1",
+      "direction": "lower"
+     },
+     {
+      "group": "surv2md1",
+      "direction": "lower"
+     },
+     {
+      "group": "surv2md1",
+      "direction": "lower"
+     }
+    ],
+    "aps1": [
+     {
+      "group": "aps1",
+      "direction": "higher"
+     },
+     {
+      "group": "aps1",
+      "direction": "higher"
+     },
+     {
+      "group": "aps1",
+      "direction": "higher"
+     },
+     {
+      "group": "aps1",
+      "direction": "higher"
+     },
+     {
+      "group": "aps1",
+      "direction": "higher"
+     }
+    ],
+    "bili1": [
+     {
+      "group": "bili1",
+      "direction": "higher"
+     },
+     {
+      "group": "bili1",
+      "direction": "higher"
+     },
+     {
+      "group": "bili1",
+      "direction": "higher"
+     },
+     {
+      "group": "bili1",
+      "direction": "higher"
+     },
+     {
+      "group": "bili1",
+      "direction": "higher"
+     }
+    ],
+    "dnr1": [
+     {
+      "group": "dnr1=Yes",
+      "direction": "higher"
+     },
+     {
+      "group": "dnr1=Yes",
+      "direction": "higher"
+     },
+     {
+      "group": "dnr1=Yes",
+      "direction": "higher"
+     },
+     {
+      "group": "dnr1=Yes",
+      "direction": "higher"
+     },
+     {
+      "group": "dnr1=Yes",
+      "direction": "higher"
+     }
+    ],
+    "swang1": [
+     {
+      "group": "swang1=RHC",
+      "direction": "higher"
+     },
+     {
+      "group": "swang1=RHC",
+      "direction": "higher"
+     },
+     {
+      "group": "swang1=RHC",
+      "direction": "higher"
+     }
+    ],
+    "hema": [
+     {
+      "group": "hema=Yes",
+      "direction": "higher"
+     },
+     {
+      "group": "hema=Yes",
+      "direction": "higher"
+     }
+    ],
+    "das2d3pc": [
+     {
+      "group": "das2d3pc",
+      "direction": "lower"
+     },
+     {
+      "group": "das2d3pc",
+      "direction": "lower"
+     }
+    ],
+    "liverhx": [
+     {
+      "group": "liverhx=1",
+      "direction": "higher"
+     }
+    ],
+    "paco21": [
+     {
+      "group": "paco21",
+      "direction": "lower"
+     }
+    ]
+   },
+   "shuffled_a_or_b": 0,
+   "shuffled_checked": 15
+  }
+ },
+ {
+  "set": "support2",
+  "title": "SUPPORT2, seriously ill hospital patients (9,105 patients)",
+  "locked": true,
+  "outcome": "hospdead",
+  "status": "ran",
+  "seconds": 447,
+  "rows": 9105,
+  "columns": 32,
+  "outcome_rate": 0.2592,
+  "split_by_patient": false,
+  "auc": {
+   "ebm": 0.877,
+   "lightgbm": 0.874,
+   "logistic": 0.868
+  },
+  "tests": 80,
+  "grades": {
+   "A": 7,
+   "B": 3,
+   "C": 40,
+   "?": 0
+  },
+  "decisions": {
+   "Act": 5,
+   "Watch": 5,
+   "Ignore": 40
+  },
+  "act": [
+   "aps|aps",
+   "sps|sps",
+   "dzgroup|dzgroup=CHF",
+   "scoma|scoma",
+   "adlsc|adlsc"
+  ],
+  "act_direction": {
+   "aps|aps": "higher",
+   "sps|sps": "higher",
+   "dzgroup|dzgroup=CHF": "lower",
+   "scoma|scoma": "higher",
+   "adlsc|adlsc": "higher"
+  },
+  "shuffled_columns": {
+   "shuffled_adlp": "C",
+   "shuffled_sps": "C",
+   "shuffled_aps": "C"
+  },
+  "alarms": [],
+  "dowhy_errors": 0,
+  "number_check": "Pass",
+  "answer_key": [],
+  "control_chart": "no dates",
+  "details": {
+   "group_sizes_under_10_written": 0,
+   "patient_column_tested": false,
+   "held_as_possible_leak": [],
+   "size_could_not_be_measured": [],
+   "grade_b_for_data_quality_only": 0,
+   "act_items_whose_range_includes_no_effect": 0,
+   "models_passing_calibration": "0 of 3"
+  },
+  "steadiness": {
+   "other_splits": 5,
+   "on_act": {
+    "scoma": [
+     {
+      "group": "scoma",
+      "direction": "higher"
+     },
+     {
+      "group": "scoma",
+      "direction": "higher"
+     },
+     {
+      "group": "scoma",
+      "direction": "higher"
+     },
+     {
+      "group": "scoma",
+      "direction": "higher"
+     },
+     {
+      "group": "scoma",
+      "direction": "higher"
+     }
+    ],
+    "adlsc": [
+     {
+      "group": "adlsc",
+      "direction": "higher"
+     },
+     {
+      "group": "adlsc",
+      "direction": "higher"
+     },
+     {
+      "group": "adlsc",
+      "direction": "higher"
+     },
+     {
+      "group": "adlsc",
+      "direction": "higher"
+     },
+     {
+      "group": "adlsc",
+      "direction": "higher"
+     }
+    ],
+    "dzgroup": [
+     {
+      "group": "dzgroup=CHF",
+      "direction": "lower"
+     },
+     {
+      "group": "dzgroup=CHF",
+      "direction": "lower"
+     },
+     {
+      "group": "dzgroup=CHF",
+      "direction": "lower"
+     },
+     {
+      "group": "dzgroup=CHF",
+      "direction": "lower"
+     }
+    ],
+    "sps": [
+     {
+      "group": "sps",
+      "direction": "higher"
+     },
+     {
+      "group": "sps",
+      "direction": "higher"
+     },
+     {
+      "group": "sps",
+      "direction": "higher"
+     },
+     {
+      "group": "sps",
+      "direction": "higher"
+     }
+    ],
+    "aps": [
+     {
+      "group": "aps",
+      "direction": "higher"
+     },
+     {
+      "group": "aps",
+      "direction": "higher"
+     },
+     {
+      "group": "aps",
+      "direction": "higher"
+     },
+     {
+      "group": "aps",
+      "direction": "higher"
+     }
+    ],
+    "age": [
+     {
+      "group": "age",
+      "direction": "higher"
+     },
+     {
+      "group": "age",
+      "direction": "higher"
+     },
+     {
+      "group": "age",
+      "direction": "higher"
+     },
+     {
+      "group": "age",
+      "direction": "higher"
+     }
+    ],
+    "dzclass": [
+     {
+      "group": "dzclass=Coma",
+      "direction": "higher"
+     }
+    ],
+    "meanbp": [
+     {
+      "group": "meanbp",
+      "direction": "lower"
+     }
+    ],
+    "hrt": [
+     {
+      "group": "hrt",
+      "direction": "higher"
+     }
+    ],
+    "crea": [
+     {
+      "group": "crea",
+      "direction": "higher"
+     }
+    ],
+    "age x ca": [
+     {
+      "group": "age x ca=yes",
+      "direction": "lower"
+     }
+    ]
+   },
+   "shuffled_a_or_b": 0,
+   "shuffled_checked": 15
+  }
+ },
+ {
+  "set": "ed_electrolytes",
+  "title": "Emergency department visits with electrolytes, Norway (62,991 visits of 31,966 patients)",
+  "locked": false,
+  "outcome": "readmit_30d",
+  "status": "ran",
+  "seconds": 838,
+  "rows": 62991,
+  "columns": 13,
+  "outcome_rate": 0.2052,
+  "split_by_patient": true,
+  "auc": {
+   "ebm": 0.639,
+   "lightgbm": 0.643,
+   "logistic": 0.613
+  },
+  "tests": 61,
+  "grades": {
+   "A": 6,
+   "B": 9,
+   "C": 16,
+   "?": 0
+  },
+  "decisions": {
+   "Act": 4,
+   "Watch": 11,
+   "Ignore": 16
+  },
+  "act": [
+   "main_condition_chapter|main_condition_chapter=C",
+   "albumin|albumin",
+   "age|age",
+   "potassium|potassium"
+  ],
+  "act_direction": {
+   "main_condition_chapter|main_condition_chapter=C": "higher",
+   "albumin|albumin": "lower",
+   "age|age": "higher",
+   "potassium|potassium": "higher"
+  },
+  "shuffled_columns": {
+   "shuffled_main_condition_chapter": "C",
+   "shuffled_albumin": "C",
+   "shuffled_age": "C"
+  },
+  "alarms": [],
+  "dowhy_errors": 0,
+  "number_check": "Pass",
+  "answer_key": [
+   {
+    "key": "Readmitted within 30 days",
+    "paper": "20.5% (12,928 readmissions)",
+    "tgx": "20.52% of 62,991 rows",
+    "verdict": "Pass"
+   },
+   {
+    "key": "Low sodium and readmission",
+    "paper": "low sodium goes with more readmissions: adjusted odds ratio 1.25 (1.18 to 1.32)",
+    "tgx": "sodium: grade B, odds ratio 0.90 (0.88 to 0.92), adjusted 0.93 (0.91 to 0.95)",
+    "verdict": "Pass"
+   },
+   {
+    "key": "Low magnesium and readmission",
+    "paper": "low magnesium goes with more readmissions: adjusted odds ratio 1.25 (1.07 to 1.45)",
+    "tgx": "magnesium: grade C, odds ratio 0.98 (0.96 to 1.00), adjusted 0.98 (0.96 to 1.00)",
+    "verdict": "Partial"
+   }
+  ],
+  "control_chart": "no dates",
+  "details": {
+   "group_sizes_under_10_written": 0,
+   "patient_column_tested": false,
+   "held_as_possible_leak": [],
+   "size_could_not_be_measured": [],
+   "grade_b_for_data_quality_only": 0,
+   "act_items_whose_range_includes_no_effect": 0,
+   "models_passing_calibration": "1 of 3"
+  },
+  "steadiness": {
+   "other_splits": 5,
+   "on_act": {
+    "age": [
+     {
+      "group": "age",
+      "direction": "higher"
+     },
+     {
+      "group": "age",
+      "direction": "higher"
+     },
+     {
+      "group": "age",
+      "direction": "higher"
+     },
+     {
+      "group": "age",
+      "direction": "higher"
+     },
+     {
+      "group": "age",
+      "direction": "higher"
+     }
+    ],
+    "potassium": [
+     {
+      "group": "potassium",
+      "direction": "higher"
+     },
+     {
+      "group": "potassium",
+      "direction": "higher"
+     },
+     {
+      "group": "potassium",
+      "direction": "higher"
+     },
+     {
+      "group": "potassium",
+      "direction": "higher"
+     },
+     {
+      "group": "potassium",
+      "direction": "higher"
+     }
+    ],
+    "albumin": [
+     {
+      "group": "albumin",
+      "direction": "lower"
+     },
+     {
+      "group": "albumin",
+      "direction": "lower"
+     },
+     {
+      "group": "albumin",
+      "direction": "lower"
+     },
+     {
+      "group": "albumin",
+      "direction": "lower"
+     },
+     {
+      "group": "albumin",
+      "direction": "lower"
+     }
+    ],
+    "main_condition_chapter": [
+     {
+      "group": "main_condition_chapter=H",
+      "direction": "lower"
+     },
+     {
+      "group": "main_condition_chapter=C",
+      "direction": "higher"
+     },
+     {
+      "group": "main_condition_chapter=C",
+      "direction": "higher"
+     },
+     {
+      "group": "main_condition_chapter=C",
+      "direction": "higher"
+     },
+     {
+      "group": "main_condition_chapter=C",
+      "direction": "higher"
+     }
+    ],
+    "main_condition_chapter x other_conditions": [
+     {
+      "group": "main_condition_chapter=F x other_conditions",
+      "direction": "higher"
+     }
+    ]
+   },
+   "shuffled_a_or_b": 0,
+   "shuffled_checked": 15
+  }
+ },
+ {
+  "set": "lucerne_readmission",
+  "title": "Unplanned readmission, Lucerne Cantonal Hospital (23,116 stays, 2018 to 2019)",
+  "locked": true,
+  "outcome": "readmit_30d",
+  "status": "ran",
+  "seconds": 732,
+  "rows": 23116,
+  "columns": 37,
+  "outcome_rate": 0.0511,
+  "split_by_patient": false,
+  "auc": {
+   "ebm": 0.748,
+   "lightgbm": 0.719,
+   "logistic": 0.73
+  },
+  "tests": 82,
+  "grades": {
+   "A": 6,
+   "B": 7,
+   "C": 39,
+   "?": 3
+  },
+  "decisions": {
+   "Act": 4,
+   "Watch": 9,
+   "Ignore": 42
+  },
+  "act": [
+   "Dx_Electrolyte_Disorder|Dx_Electrolyte_Disorder=1",
+   "Charlson_Comorbidity_Index|Charlson_Comorbidity_Index",
+   "Dx_Renal_Failure|Dx_Renal_Failure=1",
+   "Admission_type|Admission_type=code_2"
+  ],
+  "act_direction": {
+   "Dx_Electrolyte_Disorder|Dx_Electrolyte_Disorder=1": "higher",
+   "Charlson_Comorbidity_Index|Charlson_Comorbidity_Index": "higher",
+   "Dx_Renal_Failure|Dx_Renal_Failure=1": "higher",
+   "Admission_type|Admission_type=code_2": "lower"
+  },
+  "shuffled_columns": {
+   "shuffled_Admission_type": "C",
+   "shuffled_Charlson_Comorbidity_Index": "C",
+   "shuffled_Care_after_discharge": "C"
+  },
+  "alarms": [],
+  "dowhy_errors": 0,
+  "number_check": "Pass",
+  "answer_key": [
+   {
+    "key": "Records",
+    "paper": "at least 23,116",
+    "tgx": "23,116",
+    "verdict": "Pass"
+   },
+   {
+    "key": "How well readmission is predicted",
+    "paper": "AUC 0.692, 0.703 and 0.705 for three published scores",
+    "tgx": "AUC 0.730, plain logistic regression on all columns (the three scores are left out of the table)",
+    "verdict": "Info"
+   }
+  ],
+  "control_chart": "no dates",
+  "details": {
+   "group_sizes_under_10_written": 0,
+   "patient_column_tested": false,
+   "held_as_possible_leak": [],
+   "size_could_not_be_measured": [
+    "Age x Charlson_Comorbidity_Index"
+   ],
+   "grade_b_for_data_quality_only": 0,
+   "act_items_whose_range_includes_no_effect": 0,
+   "models_passing_calibration": "2 of 3"
+  },
+  "steadiness": {
+   "other_splits": 5,
+   "on_act": {
+    "Admission_type": [
+     {
+      "group": "Admission_type=code_2",
+      "direction": "lower"
+     },
+     {
+      "group": "Admission_type=code_2",
+      "direction": "lower"
+     },
+     {
+      "group": "Admission_type=code_2",
+      "direction": "lower"
+     },
+     {
+      "group": "Admission_type=code_2",
+      "direction": "lower"
+     },
+     {
+      "group": "Admission_type=code_2",
+      "direction": "lower"
+     }
+    ],
+    "Dx_Electrolyte_Disorder": [
+     {
+      "group": "Dx_Electrolyte_Disorder=1",
+      "direction": "higher"
+     },
+     {
+      "group": "Dx_Electrolyte_Disorder=1",
+      "direction": "higher"
+     },
+     {
+      "group": "Dx_Electrolyte_Disorder=1",
+      "direction": "higher"
+     },
+     {
+      "group": "Dx_Electrolyte_Disorder=1",
+      "direction": "higher"
+     },
+     {
+      "group": "Dx_Electrolyte_Disorder=1",
+      "direction": "higher"
+     }
+    ],
+    "Dx_Renal_Failure": [
+     {
+      "group": "Dx_Renal_Failure=1",
+      "direction": "higher"
+     },
+     {
+      "group": "Dx_Renal_Failure=1",
+      "direction": "higher"
+     },
+     {
+      "group": "Dx_Renal_Failure=1",
+      "direction": "higher"
+     },
+     {
+      "group": "Dx_Renal_Failure=1",
+      "direction": "higher"
+     },
+     {
+      "group": "Dx_Renal_Failure=1",
+      "direction": "higher"
+     }
+    ],
+    "Charlson_Comorbidity_Index": [
+     {
+      "group": "Charlson_Comorbidity_Index",
+      "direction": "higher"
+     },
+     {
+      "group": "Charlson_Comorbidity_Index",
+      "direction": "higher"
+     },
+     {
+      "group": "Charlson_Comorbidity_Index",
+      "direction": "higher"
+     },
+     {
+      "group": "Charlson_Comorbidity_Index",
+      "direction": "higher"
+     },
+     {
+      "group": "Charlson_Comorbidity_Index",
+      "direction": "higher"
+     }
+    ],
+    "Care_after_discharge": [
+     {
+      "group": "Care_after_discharge=code_1",
+      "direction": "lower"
+     },
+     {
+      "group": "Care_after_discharge=code_1",
+      "direction": "lower"
+     },
+     {
+      "group": "Care_after_discharge=code_1",
+      "direction": "lower"
+     }
+    ],
+    "Dx_Deficiency_Anemia": [
+     {
+      "group": "Dx_Deficiency_Anemia=1",
+      "direction": "higher"
+     },
+     {
+      "group": "Dx_Deficiency_Anemia=1",
+      "direction": "higher"
+     },
+     {
+      "group": "Dx_Deficiency_Anemia=1",
+      "direction": "higher"
+     }
+    ],
+    "Number_Past_Hospital_Admissions": [
+     {
+      "group": "Number_Past_Hospital_Admissions",
+      "direction": "higher"
+     },
+     {
+      "group": "Number_Past_Hospital_Admissions",
+      "direction": "higher"
+     }
+    ]
+   },
+   "shuffled_a_or_b": 0,
+   "shuffled_checked": 15
+  }
+ },
+ {
+  "set": "maternity_ke_ug",
+  "title": "Maternity registers, 23 facilities in Kenya and Uganda (2016 to 2018)",
+  "locked": false,
+  "outcome": "stillbirth",
+  "status": "ran",
+  "seconds": 647,
+  "rows": 48642,
+  "columns": 10,
+  "outcome_rate": 0.0434,
+  "split_by_patient": false,
+  "auc": {
+   "ebm": 0.776,
+   "lightgbm": 0.774,
+   "logistic": 0.768
+  },
+  "tests": 57,
+  "grades": {
+   "A": 5,
+   "B": 3,
+   "C": 16,
+   "?": 4
+  },
+  "decisions": {
+   "Act": 4,
+   "Watch": 7,
+   "Ignore": 17
+  },
+  "act": [
+   "birth_weight|birth_weight=500-999g",
+   "gestational_age|gestational_age=24-27wks",
+   "country|country=code_1",
+   "delivery|delivery=Vaginal_Delivery"
+  ],
+  "act_direction": {
+   "birth_weight|birth_weight=500-999g": "higher",
+   "gestational_age|gestational_age=24-27wks": "higher",
+   "country|country=code_1": "lower",
+   "delivery|delivery=Vaginal_Delivery": "lower"
+  },
+  "shuffled_columns": {
+   "shuffled_birth_weight": "C",
+   "shuffled_facility": "C",
+   "shuffled_gestational_age": "C"
+  },
+  "alarms": [],
+  "dowhy_errors": 0,
+  "number_check": "Pass",
+  "answer_key": [
+   {
+    "key": "Low birth weight and stillbirth",
+    "paper": "low birthweight infants are a disproportionate share of stillbirths",
+    "tgx": "birth_weight=500-999g: grade A, odds ratio 38.50 (29.07 to 50.98)",
+    "verdict": "Pass"
+   },
+   {
+    "key": "Preterm birth and stillbirth",
+    "paper": "preterm infants are a disproportionate share of stillbirths",
+    "tgx": "gestational_age=24-27wks: grade A, odds ratio 28.99 (23.44 to 35.84)",
+    "verdict": "Pass"
+   },
+   {
+    "key": "Referral and stillbirth",
+    "paper": "more stillbirths after maternal referral",
+    "tgx": "referred_in=yes: grade B, odds ratio 2.37 (2.09 to 2.68)",
+    "verdict": "Pass"
+   },
+   {
+    "key": "Caesarean section and stillbirth",
+    "paper": "more stillbirths with caesarean section",
+    "tgx": "delivery=Vaginal_Delivery: grade A, odds ratio 0.55 (0.50 to 0.61)",
+    "verdict": "Pass"
+   }
+  ],
+  "control_chart": "no dates",
+  "details": {
+   "group_sizes_under_10_written": 0,
+   "patient_column_tested": false,
+   "held_as_possible_leak": [],
+   "size_could_not_be_measured": [],
+   "grade_b_for_data_quality_only": 2,
+   "act_items_whose_range_includes_no_effect": 0,
+   "models_passing_calibration": "3 of 3"
+  },
+  "steadiness": {
+   "other_splits": 5,
+   "on_act": {
+    "country": [
+     {
+      "group": "country=code_1",
+      "direction": "lower"
+     },
+     {
+      "group": "country=code_1",
+      "direction": "lower"
+     },
+     {
+      "group": "country=code_1",
+      "direction": "lower"
+     },
+     {
+      "group": "country=code_1",
+      "direction": "lower"
+     },
+     {
+      "group": "country=code_1",
+      "direction": "lower"
+     }
+    ],
+    "gestational_age": [
+     {
+      "group": "gestational_age=24-27wks",
+      "direction": "higher"
+     },
+     {
+      "group": "gestational_age=24-27wks",
+      "direction": "higher"
+     },
+     {
+      "group": "gestational_age=24-27wks",
+      "direction": "higher"
+     },
+     {
+      "group": "gestational_age=24-27wks",
+      "direction": "higher"
+     },
+     {
+      "group": "gestational_age=24-27wks",
+      "direction": "higher"
+     }
+    ],
+    "birth_weight": [
+     {
+      "group": "birth_weight=500-999g",
+      "direction": "higher"
+     },
+     {
+      "group": "birth_weight=500-999g",
+      "direction": "higher"
+     },
+     {
+      "group": "birth_weight=500-999g",
+      "direction": "higher"
+     },
+     {
+      "group": "birth_weight=500-999g",
+      "direction": "higher"
+     },
+     {
+      "group": "birth_weight=500-999g",
+      "direction": "higher"
+     }
+    ],
+    "delivery": [
+     {
+      "group": "delivery=Vaginal_Delivery",
+      "direction": "lower"
+     },
+     {
+      "group": "delivery=Vaginal_Delivery",
+      "direction": "lower"
+     },
+     {
+      "group": "delivery=Vaginal_Delivery",
+      "direction": "lower"
+     },
+     {
+      "group": "delivery=Vaginal_Delivery",
+      "direction": "lower"
+     },
+     {
+      "group": "delivery=Vaginal_Delivery",
+      "direction": "lower"
+     }
+    ],
+    "mother_age": [
+     {
+      "group": "mother_age=\u226535",
+      "direction": "higher"
+     },
+     {
+      "group": "mother_age=\u226535",
+      "direction": "higher"
+     }
+    ],
+    "facility x delivery": [
+     {
+      "group": "facility=HF0001 x delivery=Caesarean_Section",
+      "direction": "higher"
+     }
+    ]
+   },
+   "shuffled_a_or_b": 0,
+   "shuffled_checked": 15
+  }
+ },
+ {
+  "set": "cares_surgery",
+  "title": "Surgical risk cohort, Singapore General Hospital (about 90,000 operations, 2012 to 2016)",
+  "locked": false,
+  "outcome": "dead_30d",
+  "status": "ran",
+  "seconds": 1061,
+  "rows": 90785,
+  "columns": 18,
+  "outcome_rate": 0.0059,
+  "split_by_patient": false,
+  "auc": {
+   "ebm": 0.941,
+   "lightgbm": 0.933,
+   "logistic": 0.939
+  },
+  "tests": 66,
+  "grades": {
+   "A": 7,
+   "B": 8,
+   "C": 20,
+   "?": 1
+  },
+  "decisions": {
+   "Act": 4,
+   "Watch": 11,
+   "Ignore": 21
+  },
+  "act": [
+   "Preoptransfusionwithin30days|Preoptransfusionwithin30days",
+   "GradeofKidneydisease|GradeofKidneydisease=G4",
+   "PriorityCategory|PriorityCategory=Emergency",
+   "AGE|AGE"
+  ],
+  "act_direction": {
+   "Preoptransfusionwithin30days|Preoptransfusionwithin30days": "higher",
+   "GradeofKidneydisease|GradeofKidneydisease=G4": "higher",
+   "PriorityCategory|PriorityCategory=Emergency": "higher",
+   "AGE|AGE": "higher"
+  },
+  "shuffled_columns": {
+   "shuffled_ASAcategorybinned": "C",
+   "shuffled_AGE": "C",
+   "shuffled_PriorityCategory": "C"
+  },
+  "alarms": [],
+  "dowhy_errors": 0,
+  "number_check": "Pass",
+  "answer_key": [
+   {
+    "key": "Patients",
+    "paper": "90,785",
+    "tgx": "90,785",
+    "verdict": "Pass"
+   },
+   {
+    "key": "Dead within 30 days of surgery",
+    "paper": "0.6%",
+    "tgx": "0.59% of 90,785 rows",
+    "verdict": "Pass"
+   },
+   {
+    "key": "How well death is predicted",
+    "paper": "AUC 0.934 (0.917 to 0.950), a nine-variable calculator",
+    "tgx": "AUC 0.939, plain logistic regression on all columns",
+    "verdict": "Info"
+   }
+  ],
+  "control_chart": "no dates",
+  "details": {
+   "group_sizes_under_10_written": 0,
+   "patient_column_tested": false,
+   "held_as_possible_leak": [
+    "AGE x ASAcategorybinned",
+    "ASAcategorybinned",
+    "PreopEGFRMDRD x ASAcategorybinned",
+    "RCRI_score x ASAcategorybinned"
+   ],
+   "size_could_not_be_measured": [
+    "RCRI_score x ASAcategorybinned"
+   ],
+   "grade_b_for_data_quality_only": 3,
+   "act_items_whose_range_includes_no_effect": 0,
+   "models_passing_calibration": "3 of 3"
+  },
+  "steadiness": {
+   "other_splits": 5,
+   "on_act": {
+    "GradeofKidneydisease": [
+     {
+      "group": "GradeofKidneydisease=G4",
+      "direction": "higher"
+     },
+     {
+      "group": "GradeofKidneydisease=G4",
+      "direction": "higher"
+     },
+     {
+      "group": "GradeofKidneydisease=G4",
+      "direction": "higher"
+     },
+     {
+      "group": "GradeofKidneydisease=G4",
+      "direction": "higher"
+     },
+     {
+      "group": "GradeofKidneydisease=G4",
+      "direction": "higher"
+     }
+    ],
+    "Preoptransfusionwithin30days": [
+     {
+      "group": "Preoptransfusionwithin30days",
+      "direction": "higher"
+     },
+     {
+      "group": "Preoptransfusionwithin30days",
+      "direction": "higher"
+     },
+     {
+      "group": "Preoptransfusionwithin30days",
+      "direction": "higher"
+     },
+     {
+      "group": "Preoptransfusionwithin30days",
+      "direction": "higher"
+     },
+     {
+      "group": "Preoptransfusionwithin30days",
+      "direction": "higher"
+     }
+    ],
+    "PriorityCategory": [
+     {
+      "group": "PriorityCategory=Emergency",
+      "direction": "higher"
+     },
+     {
+      "group": "PriorityCategory=Emergency",
+      "direction": "higher"
+     },
+     {
+      "group": "PriorityCategory=Emergency",
+      "direction": "higher"
+     },
+     {
+      "group": "PriorityCategory=Emergency",
+      "direction": "higher"
+     },
+     {
+      "group": "PriorityCategory=Emergency",
+      "direction": "higher"
+     }
+    ],
+    "RDW15_7": [
+     {
+      "group": "RDW15_7=>15.7",
+      "direction": "higher"
+     },
+     {
+      "group": "RDW15_7=>15.7",
+      "direction": "higher"
+     },
+     {
+      "group": "RDW15_7=>15.7",
+      "direction": "higher"
+     },
+     {
+      "group": "RDW15_7=>15.7",
+      "direction": "higher"
+     },
+     {
+      "group": "RDW15_7=>15.7",
+      "direction": "higher"
+     }
+    ],
+    "GENDER": [
+     {
+      "group": "GENDER=MALE",
+      "direction": "higher"
+     },
+     {
+      "group": "GENDER=MALE",
+      "direction": "higher"
+     },
+     {
+      "group": "GENDER=MALE",
+      "direction": "higher"
+     },
+     {
+      "group": "GENDER=MALE",
+      "direction": "higher"
+     },
+     {
+      "group": "GENDER=MALE",
+      "direction": "higher"
+     }
+    ],
+    "AGE": [
+     {
+      "group": "AGE",
+      "direction": "higher"
+     },
+     {
+      "group": "AGE",
+      "direction": "higher"
+     },
+     {
+      "group": "AGE",
+      "direction": "higher"
+     },
+     {
+      "group": "AGE",
+      "direction": "higher"
+     }
+    ],
+    "SurgRiskCategory": [
+     {
+      "group": "SurgRiskCategory=High",
+      "direction": "higher"
+     },
+     {
+      "group": "SurgRiskCategory=High",
+      "direction": "higher"
+     },
+     {
+      "group": "SurgRiskCategory=High",
+      "direction": "higher"
+     }
+    ],
+    "Anemia_category": [
+     {
+      "group": "Anemia_category=severe",
+      "direction": "higher"
+     },
+     {
+      "group": "Anemia_category=severe",
+      "direction": "higher"
+     }
+    ]
+   },
+   "shuffled_a_or_b": 0,
+   "shuffled_checked": 15
+  }
+ },
+ {
+  "set": "china_diabetes",
+  "title": "Health-check cohort, China (211,833 adults, 2010 to 2016)",
+  "locked": true,
+  "outcome": "diabetes",
+  "status": "ran",
+  "seconds": 2024,
+  "rows": 211833,
+  "columns": 20,
+  "outcome_rate": 0.0197,
+  "split_by_patient": false,
+  "auc": {
+   "ebm": 0.917,
+   "lightgbm": 0.917,
+   "logistic": 0.905
+  },
+  "tests": 68,
+  "grades": {
+   "A": 6,
+   "B": 5,
+   "C": 27,
+   "?": 0
+  },
+  "decisions": {
+   "Act": 5,
+   "Watch": 6,
+   "Ignore": 27
+  },
+  "act": [
+   "bmi|bmi",
+   "age|age",
+   "triglyceride|triglyceride",
+   "alt|alt",
+   "site|site=code_5"
+  ],
+  "act_direction": {
+   "bmi|bmi": "higher",
+   "age|age": "higher",
+   "triglyceride|triglyceride": "higher",
+   "alt|alt": "higher",
+   "site|site=code_5": "higher"
+  },
+  "shuffled_columns": {
+   "shuffled_fasting_glucose": "C",
+   "shuffled_age": "C",
+   "shuffled_site": "C"
+  },
+  "alarms": [],
+  "dowhy_errors": 0,
+  "number_check": "Pass",
+  "answer_key": [
+   {
+    "key": "People who developed diabetes",
+    "paper": "4,174 of 211,833",
+    "tgx": "4,174 of 211,833",
+    "verdict": "Pass"
+   },
+   {
+    "key": "Body mass index and later diabetes",
+    "paper": "risk rises with body mass index: 23% more per unit (1.22 to 1.24)",
+    "tgx": "bmi: grade A, odds ratio 2.10 (2.04 to 2.15), adjusted 1.64 (1.54 to 1.75)",
+    "verdict": "Pass"
+   },
+   {
+    "key": "Body mass index matters more in the young",
+    "paper": "age x body mass index interaction, p < 0.0001",
+    "tgx": "pair term: grade C, odds ratio 0.88 (0.86 to 0.90) (under 1 means weaker with age)",
+    "verdict": "Partial"
+   }
+  ],
+  "control_chart": "no dates",
+  "details": {
+   "group_sizes_under_10_written": 0,
+   "patient_column_tested": false,
+   "held_as_possible_leak": [
+    "age x fasting_glucose",
+    "bmi x fasting_glucose",
+    "fasting_glucose",
+    "fasting_glucose x triglyceride",
+    "sbp x fasting_glucose",
+    "site x fasting_glucose",
+    "weight_kg x fasting_glucose"
+   ],
+   "size_could_not_be_measured": [],
+   "grade_b_for_data_quality_only": 2,
+   "act_items_whose_range_includes_no_effect": 0,
+   "models_passing_calibration": "3 of 3"
+  },
+  "steadiness": {
+   "other_splits": 5,
+   "on_act": {
+    "age": [
+     {
+      "group": "age",
+      "direction": "higher"
+     },
+     {
+      "group": "age",
+      "direction": "higher"
+     },
+     {
+      "group": "age",
+      "direction": "higher"
+     },
+     {
+      "group": "age",
+      "direction": "higher"
+     },
+     {
+      "group": "age",
+      "direction": "higher"
+     }
+    ],
+    "bmi": [
+     {
+      "group": "bmi",
+      "direction": "higher"
+     },
+     {
+      "group": "bmi",
+      "direction": "higher"
+     },
+     {
+      "group": "bmi",
+      "direction": "higher"
+     },
+     {
+      "group": "bmi",
+      "direction": "higher"
+     },
+     {
+      "group": "bmi",
+      "direction": "higher"
+     }
+    ],
+    "triglyceride": [
+     {
+      "group": "triglyceride",
+      "direction": "higher"
+     },
+     {
+      "group": "triglyceride",
+      "direction": "higher"
+     },
+     {
+      "group": "triglyceride",
+      "direction": "higher"
+     },
+     {
+      "group": "triglyceride",
+      "direction": "higher"
+     },
+     {
+      "group": "triglyceride",
+      "direction": "higher"
+     }
+    ],
+    "alt": [
+     {
+      "group": "alt",
+      "direction": "higher"
+     },
+     {
+      "group": "alt",
+      "direction": "higher"
+     },
+     {
+      "group": "alt",
+      "direction": "higher"
+     },
+     {
+      "group": "alt",
+      "direction": "higher"
+     },
+     {
+      "group": "alt",
+      "direction": "higher"
+     }
+    ],
+    "family_history": [
+     {
+      "group": "family_history=yes",
+      "direction": "higher"
+     },
+     {
+      "group": "family_history=yes",
+      "direction": "higher"
+     },
+     {
+      "group": "family_history=yes",
+      "direction": "higher"
+     },
+     {
+      "group": "family_history=yes",
+      "direction": "higher"
+     },
+     {
+      "group": "family_history=yes",
+      "direction": "higher"
+     }
+    ],
+    "site": [
+     {
+      "group": "site=code_5",
+      "direction": "higher"
+     },
+     {
+      "group": "site=code_5",
+      "direction": "higher"
+     }
+    ]
+   },
+   "shuffled_a_or_b": 0,
+   "shuffled_checked": 15
+  }
+ },
+ {
+  "set": "danish_acute",
+  "title": "Acute admissions, Nordsjaelland Hospital, Denmark (6,249 admissions, 2010)",
+  "locked": false,
+  "outcome": "dead_30d",
+  "status": "ran",
+  "seconds": 230,
+  "rows": 6249,
+  "columns": 16,
+  "outcome_rate": 0.0525,
+  "split_by_patient": false,
+  "auc": {
+   "ebm": 0.889,
+   "lightgbm": 0.863,
+   "logistic": 0.88
+  },
+  "tests": 64,
+  "grades": {
+   "A": 4,
+   "B": 8,
+   "C": 22,
+   "?": 0
+  },
+  "decisions": {
+   "Act": 2,
+   "Watch": 10,
+   "Ignore": 22
+  },
+  "act": [
+   "age|age",
+   "triage|triage=red"
+  ],
+  "act_direction": {
+   "age|age": "higher",
+   "triage|triage=red": "higher"
+  },
+  "shuffled_columns": {
+   "shuffled_alb": "C",
+   "shuffled_age": "C",
+   "shuffled_crp": "C"
+  },
+  "alarms": [],
+  "dowhy_errors": 0,
+  "number_check": "Pass",
+  "answer_key": [
+   {
+    "key": "Dead within 30 days",
+    "paper": "5.3%",
+    "tgx": "5.25% of 6,249 rows",
+    "verdict": "Pass"
+   },
+   {
+    "key": "Blood tests say more than the triage colour",
+    "paper": "AUC 88.1 for blood tests, 63.4 for triage",
+    "tgx": "strongest driver: alb; best blood test alb is rank 1, triage is rank 9",
+    "verdict": "Pass"
+   },
+   {
+    "key": "How well death is predicted",
+    "paper": "AUC 88.1 (85.7 to 90.5), blood tests only",
+    "tgx": "AUC 88.0, plain logistic regression on all columns",
+    "verdict": "Info"
+   }
+  ],
+  "control_chart": "no dates",
+  "details": {
+   "group_sizes_under_10_written": 0,
+   "patient_column_tested": false,
+   "held_as_possible_leak": [],
+   "size_could_not_be_measured": [
+    "gcs"
+   ],
+   "grade_b_for_data_quality_only": 0,
+   "act_items_whose_range_includes_no_effect": 0,
+   "models_passing_calibration": "1 of 3"
+  },
+  "steadiness": {
+   "other_splits": 5,
+   "on_act": {
+    "triage": [
+     {
+      "group": "triage=red",
+      "direction": "higher"
+     },
+     {
+      "group": "triage=red",
+      "direction": "higher"
+     },
+     {
+      "group": "triage=red",
+      "direction": "higher"
+     },
+     {
+      "group": "triage=red",
+      "direction": "higher"
+     },
+     {
+      "group": "triage=red",
+      "direction": "higher"
+     }
+    ],
+    "age": [
+     {
+      "group": "age",
+      "direction": "higher"
+     },
+     {
+      "group": "age",
+      "direction": "higher"
+     },
+     {
+      "group": "age",
+      "direction": "higher"
+     },
+     {
+      "group": "age",
+      "direction": "higher"
+     },
+     {
+      "group": "age",
+      "direction": "higher"
+     }
+    ],
+    "ldh": [
+     {
+      "group": "ldh",
+      "direction": "higher"
+     },
+     {
+      "group": "ldh",
+      "direction": "higher"
+     },
+     {
+      "group": "ldh",
+      "direction": "higher"
+     },
+     {
+      "group": "ldh",
+      "direction": "higher"
+     },
+     {
+      "group": "ldh",
+      "direction": "higher"
+     }
+    ],
+    "crp": [
+     {
+      "group": "crp",
+      "direction": "higher"
+     },
+     {
+      "group": "crp",
+      "direction": "higher"
+     },
+     {
+      "group": "crp",
+      "direction": "higher"
+     },
+     {
+      "group": "crp",
+      "direction": "higher"
+     }
+    ],
+    "hb": [
+     {
+      "group": "hb",
+      "direction": "lower"
+     },
+     {
+      "group": "hb",
+      "direction": "lower"
+     },
+     {
+      "group": "hb",
+      "direction": "lower"
+     },
+     {
+      "group": "hb",
+      "direction": "lower"
+     }
+    ],
+    "crea": [
+     {
+      "group": "crea",
+      "direction": "higher"
+     },
+     {
+      "group": "crea",
+      "direction": "higher"
+     },
+     {
+      "group": "crea",
+      "direction": "higher"
+     },
+     {
+      "group": "crea",
+      "direction": "higher"
+     }
+    ],
+    "saturation": [
+     {
+      "group": "saturation",
+      "direction": "lower"
+     },
+     {
+      "group": "saturation",
+      "direction": "lower"
+     },
+     {
+      "group": "saturation",
+      "direction": "lower"
+     },
+     {
+      "group": "saturation",
+      "direction": "lower"
+     }
+    ],
+    "sbp": [
+     {
+      "group": "sbp",
+      "direction": "lower"
+     },
+     {
+      "group": "sbp",
+      "direction": "lower"
+     }
+    ],
+    "alb": [
+     {
+      "group": "alb",
+      "direction": "lower"
+     }
+    ]
+   },
+   "shuffled_a_or_b": 0,
+   "shuffled_checked": 15
+  }
+ },
+ {
+  "set": "mi_complications",
+  "title": "Heart attack complications, Krasnoyarsk (1,700 patients, 1992 to 1995)",
+  "locked": false,
+  "outcome": "died",
+  "status": "ran",
+  "seconds": 281,
+  "rows": 1700,
+  "columns": 100,
+  "outcome_rate": 0.1594,
+  "split_by_patient": false,
+  "auc": {
+   "ebm": 0.903,
+   "lightgbm": 0.923,
+   "logistic": 0.824
+  },
+  "tests": 87,
+  "grades": {
+   "A": 9,
+   "B": 5,
+   "C": 43,
+   "?": 61
+  },
+  "decisions": {
+   "Act": 6,
+   "Watch": 8,
+   "Ignore": 104
+  },
+  "act": [
+   "ANT_CA_S_n|ANT_CA_S_n=0.0",
+   "NITR_S|NITR_S=1.0",
+   "ritm_ecg_p_01|ritm_ecg_p_01=0.0",
+   "ASP_S_n|ASP_S_n=0.0",
+   "AGE|AGE",
+   "L_BLOOD|L_BLOOD"
+  ],
+  "act_direction": {
+   "ANT_CA_S_n|ANT_CA_S_n=0.0": "higher",
+   "NITR_S|NITR_S=1.0": "higher",
+   "ritm_ecg_p_01|ritm_ecg_p_01=0.0": "higher",
+   "ASP_S_n|ASP_S_n=0.0": "higher",
+   "AGE|AGE": "higher",
+   "L_BLOOD|L_BLOOD": "higher"
+  },
+  "shuffled_columns": {
+   "shuffled_ant_im": "C",
+   "shuffled_L_BLOOD": "C",
+   "shuffled_TIME_B_S": "C"
+  },
+  "alarms": [],
+  "dowhy_errors": 0,
+  "number_check": "Pass",
+  "answer_key": [],
+  "control_chart": "no dates",
+  "details": {
+   "group_sizes_under_10_written": 0,
+   "patient_column_tested": false,
+   "held_as_possible_leak": [],
+   "size_could_not_be_measured": [
+    "D_AD_KBRIG",
+    "S_AD_KBRIG",
+    "ZSN_A",
+    "post_im"
+   ],
+   "grade_b_for_data_quality_only": 0,
+   "act_items_whose_range_includes_no_effect": 0,
+   "models_passing_calibration": "0 of 3"
+  },
+  "steadiness": {
+   "other_splits": 5,
+   "on_act": {
+    "AGE": [
+     {
+      "group": "AGE",
+      "direction": "higher"
+     },
+     {
+      "group": "AGE",
+      "direction": "higher"
+     },
+     {
+      "group": "AGE",
+      "direction": "higher"
+     },
+     {
+      "group": "AGE",
+      "direction": "higher"
+     },
+     {
+      "group": "AGE",
+      "direction": "higher"
+     }
+    ],
+    "ritm_ecg_p_01": [
+     {
+      "group": "ritm_ecg_p_01=0.0",
+      "direction": "higher"
+     },
+     {
+      "group": "ritm_ecg_p_01=0.0",
+      "direction": "higher"
+     },
+     {
+      "group": "ritm_ecg_p_01=0.0",
+      "direction": "higher"
+     },
+     {
+      "group": "ritm_ecg_p_01=0.0",
+      "direction": "higher"
+     },
+     {
+      "group": "ritm_ecg_p_01=0.0",
+      "direction": "higher"
+     }
+    ],
+    "TIME_B_S": [
+     {
+      "group": "TIME_B_S",
+      "direction": "lower"
+     },
+     {
+      "group": "TIME_B_S",
+      "direction": "lower"
+     },
+     {
+      "group": "TIME_B_S",
+      "direction": "lower"
+     },
+     {
+      "group": "TIME_B_S",
+      "direction": "lower"
+     },
+     {
+      "group": "TIME_B_S",
+      "direction": "lower"
+     }
+    ],
+    "NITR_S": [
+     {
+      "group": "NITR_S=1.0",
+      "direction": "higher"
+     },
+     {
+      "group": "NITR_S=1.0",
+      "direction": "higher"
+     },
+     {
+      "group": "NITR_S=1.0",
+      "direction": "higher"
+     },
+     {
+      "group": "NITR_S=1.0",
+      "direction": "higher"
+     },
+     {
+      "group": "NITR_S=1.0",
+      "direction": "higher"
+     }
+    ],
+    "ANT_CA_S_n": [
+     {
+      "group": "ANT_CA_S_n=0.0",
+      "direction": "higher"
+     },
+     {
+      "group": "ANT_CA_S_n=0.0",
+      "direction": "higher"
+     },
+     {
+      "group": "ANT_CA_S_n=0.0",
+      "direction": "higher"
+     },
+     {
+      "group": "ANT_CA_S_n=0.0",
+      "direction": "higher"
+     },
+     {
+      "group": "ANT_CA_S_n=0.0",
+      "direction": "higher"
+     }
+    ],
+    "ASP_S_n": [
+     {
+      "group": "ASP_S_n=0.0",
+      "direction": "higher"
+     },
+     {
+      "group": "ASP_S_n=0.0",
+      "direction": "higher"
+     },
+     {
+      "group": "ASP_S_n=0.0",
+      "direction": "higher"
+     },
+     {
+      "group": "ASP_S_n=0.0",
+      "direction": "higher"
+     },
+     {
+      "group": "ASP_S_n=0.0",
+      "direction": "higher"
+     }
+    ],
+    "L_BLOOD": [
+     {
+      "group": "L_BLOOD",
+      "direction": "higher"
+     },
+     {
+      "group": "L_BLOOD",
+      "direction": "higher"
+     },
+     {
+      "group": "L_BLOOD",
+      "direction": "higher"
+     },
+     {
+      "group": "L_BLOOD",
+      "direction": "higher"
+     },
+     {
+      "group": "L_BLOOD",
+      "direction": "higher"
+     }
+    ],
+    "S_AD_ORIT": [
+     {
+      "group": "S_AD_ORIT",
+      "direction": "lower"
+     },
+     {
+      "group": "S_AD_ORIT",
+      "direction": "lower"
+     },
+     {
+      "group": "S_AD_ORIT",
+      "direction": "lower"
+     },
+     {
+      "group": "S_AD_ORIT",
+      "direction": "lower"
+     }
+    ],
+    "FK_STENOK": [
+     {
+      "group": "FK_STENOK",
+      "direction": "higher"
+     },
+     {
+      "group": "FK_STENOK",
+      "direction": "higher"
+     },
+     {
+      "group": "FK_STENOK",
+      "direction": "higher"
+     }
+    ],
+    "ant_im": [
+     {
+      "group": "ant_im",
+      "direction": "higher"
+     },
+     {
+      "group": "ant_im",
+      "direction": "higher"
+     },
+     {
+      "group": "ant_im",
+      "direction": "higher"
+     }
+    ],
+    "S_AD_ORIT x D_AD_ORIT": [
+     {
+      "group": "S_AD_ORIT x D_AD_ORIT",
+      "direction": "higher"
+     }
+    ]
+   },
+   "shuffled_a_or_b": 0,
+   "shuffled_checked": 15
+  }
+ },
+ {
+  "set": "icu2012",
+  "title": "Intensive care stays, PhysioNet Challenge 2012 (8,000 stays)",
+  "locked": true,
+  "outcome": "died",
+  "status": "ran",
+  "seconds": 400,
+  "rows": 8000,
+  "columns": 39,
+  "outcome_rate": 0.1403,
+  "split_by_patient": false,
+  "auc": {
+   "ebm": 0.854,
+   "lightgbm": 0.857,
+   "logistic": 0.833
+  },
+  "tests": 87,
+  "grades": {
+   "A": 9,
+   "B": 12,
+   "C": 35,
+   "?": 1
+  },
+  "decisions": {
+   "Act": 7,
+   "Watch": 15,
+   "Ignore": 35
+  },
+  "act": [
+   "GCS|GCS",
+   "BUN|BUN",
+   "ICUType|ICUType=code_2",
+   "Age x Urine|Age x Urine",
+   "NISysABP|NISysABP",
+   "HR|HR",
+   "Temp|Temp"
+  ],
+  "act_direction": {
+   "GCS|GCS": "lower",
+   "BUN|BUN": "higher",
+   "ICUType|ICUType=code_2": "lower",
+   "Age x Urine|Age x Urine": "lower",
+   "NISysABP|NISysABP": "lower",
+   "HR|HR": "higher",
+   "Temp|Temp": "lower"
+  },
+  "shuffled_columns": {
+   "shuffled_ICUType": "C",
+   "shuffled_GCS": "C",
+   "shuffled_Age": "C"
+  },
+  "alarms": [],
+  "dowhy_errors": 0,
+  "number_check": "Pass",
+  "answer_key": [],
+  "control_chart": "no dates",
+  "details": {
+   "group_sizes_under_10_written": 0,
+   "patient_column_tested": false,
+   "held_as_possible_leak": [],
+   "size_could_not_be_measured": [],
+   "grade_b_for_data_quality_only": 4,
+   "act_items_whose_range_includes_no_effect": 0,
+   "models_passing_calibration": "0 of 3"
+  },
+  "steadiness": {
+   "other_splits": 5,
+   "on_act": {
+    "BUN": [
+     {
+      "group": "BUN",
+      "direction": "higher"
+     },
+     {
+      "group": "BUN",
+      "direction": "higher"
+     },
+     {
+      "group": "BUN",
+      "direction": "higher"
+     },
+     {
+      "group": "BUN",
+      "direction": "higher"
+     },
+     {
+      "group": "BUN",
+      "direction": "higher"
+     }
+    ],
+    "GCS": [
+     {
+      "group": "GCS",
+      "direction": "lower"
+     },
+     {
+      "group": "GCS",
+      "direction": "lower"
+     },
+     {
+      "group": "GCS",
+      "direction": "lower"
+     },
+     {
+      "group": "GCS",
+      "direction": "lower"
+     },
+     {
+      "group": "GCS",
+      "direction": "lower"
+     }
+    ],
+    "HR": [
+     {
+      "group": "HR",
+      "direction": "higher"
+     },
+     {
+      "group": "HR",
+      "direction": "higher"
+     },
+     {
+      "group": "HR",
+      "direction": "higher"
+     },
+     {
+      "group": "HR",
+      "direction": "higher"
+     },
+     {
+      "group": "HR",
+      "direction": "higher"
+     }
+    ],
+    "ICUType": [
+     {
+      "group": "ICUType=code_2",
+      "direction": "lower"
+     },
+     {
+      "group": "ICUType=code_2",
+      "direction": "lower"
+     },
+     {
+      "group": "ICUType=code_2",
+      "direction": "lower"
+     },
+     {
+      "group": "ICUType=code_2",
+      "direction": "lower"
+     },
+     {
+      "group": "ICUType=code_2",
+      "direction": "lower"
+     }
+    ],
+    "HCO3": [
+     {
+      "group": "HCO3",
+      "direction": "lower"
+     },
+     {
+      "group": "HCO3",
+      "direction": "lower"
+     },
+     {
+      "group": "HCO3",
+      "direction": "lower"
+     },
+     {
+      "group": "HCO3",
+      "direction": "lower"
+     }
+    ],
+    "Weight": [
+     {
+      "group": "Weight",
+      "direction": "lower"
+     },
+     {
+      "group": "Weight",
+      "direction": "lower"
+     },
+     {
+      "group": "Weight",
+      "direction": "lower"
+     }
+    ],
+    "NISysABP": [
+     {
+      "group": "NISysABP",
+      "direction": "lower"
+     },
+     {
+      "group": "NISysABP",
+      "direction": "lower"
+     },
+     {
+      "group": "NISysABP",
+      "direction": "lower"
+     }
+    ],
+    "Age x ICUType": [
+     {
+      "group": "Age x ICUType=code_4",
+      "direction": "higher"
+     },
+     {
+      "group": "Age x ICUType=code_4",
+      "direction": "higher"
+     },
+     {
+      "group": "Age x ICUType=code_4",
+      "direction": "higher"
+     }
+    ],
+    "Age x Urine": [
+     {
+      "group": "Age x Urine",
+      "direction": "lower"
+     },
+     {
+      "group": "Age x Urine",
+      "direction": "lower"
+     },
+     {
+      "group": "Age x Urine",
+      "direction": "lower"
+     }
+    ],
+    "Mg": [
+     {
+      "group": "Mg",
+      "direction": "higher"
+     },
+     {
+      "group": "Mg",
+      "direction": "higher"
+     }
+    ],
+    "Temp": [
+     {
+      "group": "Temp",
+      "direction": "lower"
+     },
+     {
+      "group": "Temp",
+      "direction": "lower"
+     }
+    ],
+    "Urine": [
+     {
+      "group": "Urine",
+      "direction": "lower"
+     }
+    ]
+   },
+   "shuffled_a_or_b": 0,
+   "shuffled_checked": 15
+  }
+ },
+ {
+  "set": "aarau_frailty",
+  "title": "Hospital Frailty Risk Score cohort, Aarau, Switzerland (4,957 inpatients aged 75 and over)",
+  "locked": true,
+  "outcome": "dead_30d",
+  "status": "ran",
+  "seconds": 283,
+  "rows": 4898,
+  "columns": 97,
+  "outcome_rate": 0.107,
+  "split_by_patient": false,
+  "auc": {
+   "ebm": 0.812,
+   "lightgbm": 0.806,
+   "logistic": 0.781
+  },
+  "tests": 70,
+  "grades": {
+   "A": 6,
+   "B": 3,
+   "C": 31,
+   "?": 75
+  },
+  "decisions": {
+   "Act": 4,
+   "Watch": 5,
+   "Ignore": 106
+  },
+  "act": [
+   "R40|R40=1",
+   "J96|J96=1",
+   "A41|A41=1",
+   "NEWS|NEWS"
+  ],
+  "act_direction": {
+   "R40|R40=1": "higher",
+   "J96|J96=1": "higher",
+   "A41|A41=1": "higher",
+   "NEWS|NEWS": "higher"
+  },
+  "shuffled_columns": {
+   "shuffled_NEWS": "C",
+   "shuffled_J96": "C",
+   "shuffled_R40": "C"
+  },
+  "alarms": [],
+  "dowhy_errors": 0,
+  "number_check": "Pass",
+  "answer_key": [],
+  "control_chart": "no dates",
+  "details": {
+   "group_sizes_under_10_written": 0,
+   "patient_column_tested": false,
+   "held_as_possible_leak": [],
+   "size_could_not_be_measured": [],
+   "grade_b_for_data_quality_only": 0,
+   "act_items_whose_range_includes_no_effect": 0,
+   "models_passing_calibration": "0 of 3"
+  },
+  "steadiness": {
+   "other_splits": 5,
+   "on_act": {
+    "A41": [
+     {
+      "group": "A41=1",
+      "direction": "higher"
+     },
+     {
+      "group": "A41=1",
+      "direction": "higher"
+     },
+     {
+      "group": "A41=1",
+      "direction": "higher"
+     },
+     {
+      "group": "A41=1",
+      "direction": "higher"
+     },
+     {
+      "group": "A41=1",
+      "direction": "higher"
+     }
+    ],
+    "J96": [
+     {
+      "group": "J96=1",
+      "direction": "higher"
+     },
+     {
+      "group": "J96=1",
+      "direction": "higher"
+     },
+     {
+      "group": "J96=1",
+      "direction": "higher"
+     },
+     {
+      "group": "J96=1",
+      "direction": "higher"
+     },
+     {
+      "group": "J96=1",
+      "direction": "higher"
+     }
+    ],
+    "R40": [
+     {
+      "group": "R40=1",
+      "direction": "higher"
+     },
+     {
+      "group": "R40=1",
+      "direction": "higher"
+     },
+     {
+      "group": "R40=1",
+      "direction": "higher"
+     },
+     {
+      "group": "R40=1",
+      "direction": "higher"
+     },
+     {
+      "group": "R40=1",
+      "direction": "higher"
+     }
+    ],
+    "NEWS": [
+     {
+      "group": "NEWS",
+      "direction": "higher"
+     },
+     {
+      "group": "NEWS",
+      "direction": "higher"
+     },
+     {
+      "group": "NEWS",
+      "direction": "higher"
+     },
+     {
+      "group": "NEWS",
+      "direction": "higher"
+     },
+     {
+      "group": "NEWS",
+      "direction": "higher"
+     }
+    ],
+    "N17": [
+     {
+      "group": "N17=1",
+      "direction": "higher"
+     },
+     {
+      "group": "N17=1",
+      "direction": "higher"
+     },
+     {
+      "group": "N17=1",
+      "direction": "higher"
+     },
+     {
+      "group": "N17=1",
+      "direction": "higher"
+     }
+    ],
+    "G81": [
+     {
+      "group": "G81=1",
+      "direction": "higher"
+     },
+     {
+      "group": "G81=1",
+      "direction": "higher"
+     }
+    ],
+    "age": [
+     {
+      "group": "age",
+      "direction": "higher"
+     }
+    ],
+    "J18": [
+     {
+      "group": "J18=1",
+      "direction": "higher"
+     }
+    ]
+   },
+   "shuffled_a_or_b": 0,
+   "shuffled_checked": 15
+  }
+ },
+ {
+  "set": "nhanes_glyco",
+  "title": "NHANES 2009 to 2010, glycohaemoglobin extract (6,795 respondents)",
+  "locked": true,
+  "outcome": "diagnosed",
+  "status": "ran",
+  "seconds": 141,
+  "rows": 6795,
+  "columns": 17,
+  "outcome_rate": 0.1345,
+  "split_by_patient": false,
+  "auc": {
+   "ebm": 0.89,
+   "lightgbm": 0.882,
+   "logistic": 0.888
+  },
+  "tests": 65,
+  "grades": {
+   "A": 4,
+   "B": 5,
+   "C": 26,
+   "?": 0
+  },
+  "decisions": {
+   "Act": 4,
+   "Watch": 5,
+   "Ignore": 26
+  },
+  "act": [
+   "waist|waist",
+   "age|age",
+   "bmi|bmi",
+   "leg|leg"
+  ],
+  "act_direction": {
+   "waist|waist": "higher",
+   "age|age": "higher",
+   "bmi|bmi": "higher",
+   "leg|leg": "lower"
+  },
+  "shuffled_columns": {
+   "shuffled_gh": "C",
+   "shuffled_age": "C",
+   "shuffled_waist": "C"
+  },
+  "alarms": [],
+  "dowhy_errors": 0,
+  "number_check": "Pass",
+  "answer_key": [],
+  "control_chart": "no dates",
+  "details": {
+   "group_sizes_under_10_written": 0,
+   "patient_column_tested": false,
+   "held_as_possible_leak": [
+    "bmi x gh",
+    "gh",
+    "gh x albumin",
+    "income x gh",
+    "sub x gh",
+    "waist x gh",
+    "wt x gh"
+   ],
+   "size_could_not_be_measured": [],
+   "grade_b_for_data_quality_only": 2,
+   "act_items_whose_range_includes_no_effect": 0,
+   "models_passing_calibration": "0 of 3"
+  },
+  "steadiness": {
+   "other_splits": 5,
+   "on_act": {
+    "age": [
+     {
+      "group": "age",
+      "direction": "higher"
+     },
+     {
+      "group": "age",
+      "direction": "higher"
+     },
+     {
+      "group": "age",
+      "direction": "higher"
+     },
+     {
+      "group": "age",
+      "direction": "higher"
+     },
+     {
+      "group": "age",
+      "direction": "higher"
+     }
+    ],
+    "bmi": [
+     {
+      "group": "bmi",
+      "direction": "higher"
+     },
+     {
+      "group": "bmi",
+      "direction": "higher"
+     },
+     {
+      "group": "bmi",
+      "direction": "higher"
+     },
+     {
+      "group": "bmi",
+      "direction": "higher"
+     },
+     {
+      "group": "bmi",
+      "direction": "higher"
+     }
+    ],
+    "leg": [
+     {
+      "group": "leg",
+      "direction": "lower"
+     },
+     {
+      "group": "leg",
+      "direction": "lower"
+     },
+     {
+      "group": "leg",
+      "direction": "lower"
+     },
+     {
+      "group": "leg",
+      "direction": "lower"
+     },
+     {
+      "group": "leg",
+      "direction": "lower"
+     }
+    ],
+    "waist": [
+     {
+      "group": "waist",
+      "direction": "higher"
+     },
+     {
+      "group": "waist",
+      "direction": "higher"
+     }
+    ],
+    "sub": [
+     {
+      "group": "sub",
+      "direction": "higher"
+     }
+    ]
+   },
+   "shuffled_a_or_b": 0,
+   "shuffled_checked": 15
+  }
+ },
+ {
+  "set": "istanbul_ed",
+  "title": "Orthopaedic consultations in an emergency department, Istanbul (27,199 encounters, 2023 to 2024)",
+  "locked": true,
+  "outcome": "inappropriate",
+  "status": "ran",
+  "seconds": 164,
+  "rows": 27199,
+  "columns": 7,
+  "outcome_rate": 0.1567,
+  "split_by_patient": false,
+  "auc": {
+   "ebm": 0.721,
+   "lightgbm": 0.709,
+   "logistic": 0.71
+  },
+  "tests": 31,
+  "grades": {
+   "A": 2,
+   "B": 4,
+   "C": 19,
+   "?": 0
+  },
+  "decisions": {
+   "Act": 1,
+   "Watch": 5,
+   "Ignore": 19
+  },
+  "act": [
+   "D3_1|D3_1=code_4"
+  ],
+  "act_direction": {
+   "D3_1|D3_1=code_4": "lower"
+  },
+  "shuffled_columns": {
+   "shuffled_D3_1": "C",
+   "shuffled_D2": "C",
+   "shuffled_D5": "C"
+  },
+  "alarms": [],
+  "dowhy_errors": 0,
+  "number_check": "Pass",
+  "answer_key": [],
+  "control_chart": "no dates",
+  "details": {
+   "group_sizes_under_10_written": 0,
+   "patient_column_tested": false,
+   "held_as_possible_leak": [],
+   "size_could_not_be_measured": [],
+   "grade_b_for_data_quality_only": 0,
+   "act_items_whose_range_includes_no_effect": 0,
+   "models_passing_calibration": "0 of 3"
+  },
+  "steadiness": {
+   "other_splits": 5,
+   "on_act": {
+    "D3_1": [
+     {
+      "group": "D3_1=code_4",
+      "direction": "lower"
+     },
+     {
+      "group": "D3_1=code_4",
+      "direction": "lower"
+     },
+     {
+      "group": "D3_1=code_4",
+      "direction": "lower"
+     },
+     {
+      "group": "D3_1=code_4",
+      "direction": "lower"
+     },
+     {
+      "group": "D3_1=code_4",
+      "direction": "lower"
+     }
+    ],
+    "D5": [
+     {
+      "group": "D5=code_5",
+      "direction": "lower"
+     },
+     {
+      "group": "D5=code_5",
+      "direction": "lower"
+     }
+    ]
+   },
+   "shuffled_a_or_b": 0,
+   "shuffled_checked": 15
+  }
+ },
+ {
+  "set": "tracheostomy",
+  "title": "Intensive care patients, 21 units in France and Belgium (1,614 patients)",
+  "locked": true,
+  "outcome": "died_in_icu",
+  "status": "ran",
+  "seconds": 96,
+  "rows": 1614,
+  "columns": 67,
+  "outcome_rate": 0.2608,
+  "split_by_patient": false,
+  "auc": {
+   "ebm": 0.745,
+   "lightgbm": 0.731,
+   "logistic": 0.717
+  },
+  "tests": 79,
+  "grades": {
+   "A": 3,
+   "B": 1,
+   "C": 44,
+   "?": 37
+  },
+  "decisions": {
+   "Act": 2,
+   "Watch": 3,
+   "Ignore": 80
+  },
+  "act": [
+   "ia_igs_2|ia_igs_2",
+   "age|age"
+  ],
+  "act_direction": {
+   "ia_igs_2|ia_igs_2": "higher",
+   "age|age": "higher"
+  },
+  "shuffled_columns": {
+   "shuffled_centre_id": "C",
+   "shuffled_age": "C",
+   "shuffled_ia_igs_2": "C"
+  },
+  "alarms": [],
+  "dowhy_errors": 0,
+  "number_check": "Pass",
+  "answer_key": [],
+  "control_chart": "no dates",
+  "details": {
+   "group_sizes_under_10_written": 0,
+   "patient_column_tested": false,
+   "held_as_possible_leak": [],
+   "size_could_not_be_measured": [
+    "ia_mac_cab",
+    "ncm_chronic_disease"
+   ],
+   "grade_b_for_data_quality_only": 0,
+   "act_items_whose_range_includes_no_effect": 0,
+   "models_passing_calibration": "0 of 3"
+  },
+  "steadiness": {
+   "other_splits": 5,
+   "on_act": {
+    "age": [
+     {
+      "group": "age",
+      "direction": "higher"
+     },
+     {
+      "group": "age",
+      "direction": "higher"
+     },
+     {
+      "group": "age",
+      "direction": "higher"
+     },
+     {
+      "group": "age",
+      "direction": "higher"
+     },
+     {
+      "group": "age",
+      "direction": "higher"
+     }
+    ],
+    "ia_igs_2": [
+     {
+      "group": "ia_igs_2",
+      "direction": "higher"
+     },
+     {
+      "group": "ia_igs_2",
+      "direction": "higher"
+     },
+     {
+      "group": "ia_igs_2",
+      "direction": "higher"
+     },
+     {
+      "group": "ia_igs_2",
+      "direction": "higher"
+     },
+     {
+      "group": "ia_igs_2",
+      "direction": "higher"
+     }
+    ],
+    "ncm_active_recent_malignant_tumors": [
+     {
+      "group": "ncm_active_recent_malignant_tumors=1.0",
+      "direction": "higher"
+     }
+    ]
+   },
+   "shuffled_a_or_b": 0,
+   "shuffled_checked": 15
+  }
+ }
+]

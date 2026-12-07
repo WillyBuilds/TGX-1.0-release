@@ -1,0 +1,132 @@
+{
+ "splits": 5,
+ "need": 4,
+ "on_act": {
+  "age": [
+   {
+    "group": "age=[50-60)",
+    "direction": "lower"
+   },
+   {
+    "group": "age=[50-60)",
+    "direction": "lower"
+   },
+   {
+    "group": "age=[50-60)",
+    "direction": "lower"
+   }
+  ],
+  "discharge_disposition_id": [
+   {
+    "group": "discharge_disposition_id=code_22",
+    "direction": "higher"
+   },
+   {
+    "group": "discharge_disposition_id=code_22",
+    "direction": "higher"
+   },
+   {
+    "group": "discharge_disposition_id=code_22",
+    "direction": "higher"
+   },
+   {
+    "group": "discharge_disposition_id=code_22",
+    "direction": "higher"
+   },
+   {
+    "group": "discharge_disposition_id=code_22",
+    "direction": "higher"
+   }
+  ],
+  "num_medications": [
+   {
+    "group": "num_medications",
+    "direction": "higher"
+   },
+   {
+    "group": "num_medications",
+    "direction": "higher"
+   }
+  ],
+  "number_emergency": [
+   {
+    "group": "number_emergency",
+    "direction": "higher"
+   },
+   {
+    "group": "number_emergency",
+    "direction": "higher"
+   },
+   {
+    "group": "number_emergency",
+    "direction": "higher"
+   },
+   {
+    "group": "number_emergency",
+    "direction": "higher"
+   },
+   {
+    "group": "number_emergency",
+    "direction": "higher"
+   }
+  ],
+  "number_inpatient": [
+   {
+    "group": "number_inpatient",
+    "direction": "higher"
+   },
+   {
+    "group": "number_inpatient",
+    "direction": "higher"
+   },
+   {
+    "group": "number_inpatient",
+    "direction": "higher"
+   },
+   {
+    "group": "number_inpatient",
+    "direction": "higher"
+   },
+   {
+    "group": "number_inpatient",
+    "direction": "higher"
+   }
+  ],
+  "discharge_disposition_id x diag_1_group": [
+   {
+    "group": "discharge_disposition_id=code_2 x diag_1_group=other",
+    "direction": "higher"
+   },
+   {
+    "group": "discharge_disposition_id=code_2 x diag_1_group=other",
+    "direction": "higher"
+   },
+   {
+    "group": "discharge_disposition_id=code_2 x diag_1_group=other",
+    "direction": "higher"
+   }
+  ],
+  "num_lab_procedures": [
+   {
+    "group": "num_lab_procedures",
+    "direction": "higher"
+   },
+   {
+    "group": "num_lab_procedures",
+    "direction": "higher"
+   }
+  ],
+  "a1c_tested x diag_1_group": [
+   {
+    "group": "a1c_tested=1 x diag_1_group=diabetes",
+    "direction": "lower"
+   }
+  ],
+  "age x discharge_disposition_id": [
+   {
+    "group": "age=[90-100) x discharge_disposition_id=code_3",
+    "direction": "lower"
+   }
+  ]
+ }
+}

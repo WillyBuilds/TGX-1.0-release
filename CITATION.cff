@@ -1,0 +1,15 @@
+cff-version: 1.2.0
+message: "If you use TGX, cite the exact software version or commit you used."
+title: "TGX (Trust-Graded eXplorer): grading exploratory findings in clinical tables"
+version: "1.0.0"
+license: Apache-2.0
+authors:
+  - family-names: "Alabdali"
+    given-names: "Alwaleed"
+repository-code: "https://github.com/WillyBuilds/TGX-1.0-release"
+keywords:
+  - exploratory data analysis
+  - clinical data
+  - false discovery rate
+  - replication
+  - prioritising findings for review

@@ -1,0 +1,2470 @@
+{
+ "part": "paper_evidence",
+ "tgx_version": "1.0 (with the fixes of 20 Nov 2026)",
+ "tables": {
+  "attack_tables_counted": 17,
+  "open_datasets": [
+   "ist",
+   "crash2",
+   "rhc",
+   "ed_electrolytes",
+   "maternity_ke_ug",
+   "cares_surgery",
+   "danish_acute",
+   "mi_complications",
+   "diabetes130"
+  ]
+ },
+ "baseline_comparison": {
+  "p < 0.05": {
+   "attacks": 17,
+   "attacks_wrong_trusted": [
+    "noise_wide",
+    "copied_rows_noise",
+    "repeated_stays_noise_0",
+    "repeated_stays_noise_1",
+    "repeated_stays_noise_2",
+    "leak_group",
+    "leak_number",
+    "missing_written_as_minus_1",
+    "missing_written_as_999",
+    "full_precision_drivers",
+    "near_copies",
+    "third_factor_ranked_low",
+    "third_factor_behind_curves"
+   ],
+   "attacks_wrong_acted": [
+    "noise_wide",
+    "copied_rows_noise",
+    "repeated_stays_noise_0",
+    "repeated_stays_noise_1",
+    "repeated_stays_noise_2",
+    "leak_group",
+    "leak_number",
+    "missing_written_as_minus_1",
+    "missing_written_as_999",
+    "full_precision_drivers",
+    "near_copies",
+    "third_factor_ranked_low",
+    "third_factor_behind_curves"
+   ],
+   "attacks_driver_missed": [],
+   "known_limit_wrong_acted": true,
+   "fake_trusted": 17,
+   "fake_checked": 292,
+   "nulls_trusted": [],
+   "nulls_checked": 3,
+   "real_found": [
+    "rhc: swang1",
+    "ed_electrolytes: sodium"
+   ],
+   "real_checked": 2,
+   "share_trusted": [
+    0.75,
+    0.846,
+    0.709,
+    0.846,
+    0.8,
+    0.944,
+    0.938,
+    0.455,
+    0.5
+   ],
+   "per_set": {
+    "ist": {
+     "trusted_columns": 18,
+     "columns": 24,
+     "act": [
+      "RDELAY",
+      "RCONSC",
+      "SEX"
+     ]
+    },
+    "crash2": {
+     "trusted_columns": 11,
+     "columns": 13,
+     "act": [
+      "age",
+      "injurytype",
+      "sbp"
+     ]
+    },
+    "rhc": {
+     "trusted_columns": 39,
+     "columns": 55,
+     "act": [
+      "cat1",
+      "cat2",
+      "ca"
+     ]
+    },
+    "ed_electrolytes": {
+     "trusted_columns": 11,
+     "columns": 13,
+     "act": [
+      "age",
+      "sex",
+      "sodium"
+     ]
+    },
+    "maternity_ke_ug": {
+     "trusted_columns": 8,
+     "columns": 10,
+     "act": [
+      "country",
+      "facility",
+      "referred_in"
+     ]
+    },
+    "cares_surgery": {
+     "trusted_columns": 17,
+     "columns": 18,
+     "act": [
+      "AGE",
+      "GENDER",
+      "RCRI_score"
+     ]
+    },
+    "danish_acute": {
+     "trusted_columns": 15,
+     "columns": 16,
+     "act": [
+      "triage",
+      "age",
+      "crp"
+     ]
+    },
+    "mi_complications": {
+     "trusted_columns": 46,
+     "columns": 101,
+     "act": [
+      "AGE",
+      "SEX",
+      "INF_ANAM"
+     ]
+    },
+    "diabetes130": {
+     "trusted_columns": 21,
+     "columns": 42,
+     "act": [
+      "race",
+      "age",
+      "admission_type_id"
+     ]
+    }
+   }
+  },
+  "corrected": {
+   "attacks": 17,
+   "attacks_wrong_trusted": [
+    "copied_rows_noise",
+    "repeated_stays_noise_0",
+    "repeated_stays_noise_1",
+    "leak_group",
+    "leak_number",
+    "missing_written_as_minus_1",
+    "missing_written_as_999",
+    "full_precision_drivers",
+    "near_copies",
+    "third_factor_ranked_low",
+    "third_factor_behind_curves"
+   ],
+   "attacks_wrong_acted": [
+    "copied_rows_noise",
+    "repeated_stays_noise_0",
+    "repeated_stays_noise_1",
+    "leak_group",
+    "leak_number",
+    "missing_written_as_minus_1",
+    "missing_written_as_999",
+    "full_precision_drivers",
+    "near_copies",
+    "third_factor_ranked_low",
+    "third_factor_behind_curves"
+   ],
+   "attacks_driver_missed": [],
+   "known_limit_wrong_acted": true,
+   "fake_trusted": 7,
+   "fake_checked": 292,
+   "nulls_trusted": [],
+   "nulls_checked": 3,
+   "real_found": [
+    "rhc: swang1",
+    "ed_electrolytes: sodium"
+   ],
+   "real_checked": 2,
+   "share_trusted": [
+    0.667,
+    0.846,
+    0.655,
+    0.769,
+    0.7,
+    0.944,
+    0.938,
+    0.386,
+    0.429
+   ],
+   "per_set": {
+    "ist": {
+     "trusted_columns": 16,
+     "columns": 24,
+     "act": [
+      "RDELAY",
+      "RCONSC",
+      "SEX"
+     ]
+    },
+    "crash2": {
+     "trusted_columns": 11,
+     "columns": 13,
+     "act": [
+      "age",
+      "injurytype",
+      "sbp"
+     ]
+    },
+    "rhc": {
+     "trusted_columns": 36,
+     "columns": 55,
+     "act": [
+      "cat1",
+      "cat2",
+      "ca"
+     ]
+    },
+    "ed_electrolytes": {
+     "trusted_columns": 10,
+     "columns": 13,
+     "act": [
+      "age",
+      "sex",
+      "sodium"
+     ]
+    },
+    "maternity_ke_ug": {
+     "trusted_columns": 7,
+     "columns": 10,
+     "act": [
+      "country",
+      "facility",
+      "referred_in"
+     ]
+    },
+    "cares_surgery": {
+     "trusted_columns": 17,
+     "columns": 18,
+     "act": [
+      "AGE",
+      "GENDER",
+      "RCRI_score"
+     ]
+    },
+    "danish_acute": {
+     "trusted_columns": 15,
+     "columns": 16,
+     "act": [
+      "triage",
+      "age",
+      "crp"
+     ]
+    },
+    "mi_complications": {
+     "trusted_columns": 39,
+     "columns": 101,
+     "act": [
+      "AGE",
+      "SEX",
+      "INF_ANAM"
+     ]
+    },
+    "diabetes130": {
+     "trusted_columns": 18,
+     "columns": 42,
+     "act": [
+      "age",
+      "admission_type_id",
+      "discharge_disposition_id"
+     ]
+    }
+   }
+  },
+  "top 3 by the model": {
+   "attacks": 17,
+   "attacks_wrong_trusted": [
+    "noise_0",
+    "noise_1",
+    "noise_wide",
+    "copied_rows_noise",
+    "repeated_stays_noise_0",
+    "repeated_stays_noise_1",
+    "repeated_stays_noise_2",
+    "leak_group",
+    "leak_number",
+    "missing_follows_outcome",
+    "missing_written_as_minus_1",
+    "missing_written_as_999",
+    "full_precision_drivers",
+    "near_copies"
+   ],
+   "attacks_wrong_acted": [
+    "noise_0",
+    "noise_1",
+    "noise_wide",
+    "copied_rows_noise",
+    "repeated_stays_noise_0",
+    "repeated_stays_noise_1",
+    "repeated_stays_noise_2",
+    "leak_group",
+    "leak_number",
+    "missing_follows_outcome",
+    "missing_written_as_minus_1",
+    "missing_written_as_999",
+    "full_precision_drivers",
+    "near_copies"
+   ],
+   "attacks_driver_missed": [],
+   "known_limit_wrong_acted": false,
+   "fake_trusted": 0,
+   "fake_checked": 0,
+   "nulls_trusted": [],
+   "nulls_checked": 3,
+   "real_found": [],
+   "real_checked": 2,
+   "share_trusted": [
+    0.125,
+    0.231,
+    0.055,
+    0.231,
+    0.3,
+    0.167,
+    0.188,
+    0.03,
+    0.071
+   ],
+   "per_set": {
+    "ist": {
+     "trusted_columns": 3,
+     "columns": 24,
+     "act": [
+      "RCONSC",
+      "STYPE",
+      "COUNTRY"
+     ]
+    },
+    "crash2": {
+     "trusted_columns": 3,
+     "columns": 13,
+     "act": [
+      "gcs",
+      "sbp",
+      "rr"
+     ]
+    },
+    "rhc": {
+     "trusted_columns": 3,
+     "columns": 55,
+     "act": [
+      "adld3p",
+      "surv2md1",
+      "cat1"
+     ]
+    },
+    "ed_electrolytes": {
+     "trusted_columns": 3,
+     "columns": 13,
+     "act": [
+      "main_condition_chapter",
+      "albumin",
+      "age"
+     ]
+    },
+    "maternity_ke_ug": {
+     "trusted_columns": 3,
+     "columns": 10,
+     "act": [
+      "birth_weight",
+      "facility",
+      "gestational_age"
+     ]
+    },
+    "cares_surgery": {
+     "trusted_columns": 3,
+     "columns": 18,
+     "act": [
+      "ASAcategorybinned",
+      "AGE",
+      "PriorityCategory"
+     ]
+    },
+    "danish_acute": {
+     "trusted_columns": 3,
+     "columns": 16,
+     "act": [
+      "alb",
+      "age",
+      "crp"
+     ]
+    },
+    "mi_complications": {
+     "trusted_columns": 3,
+     "columns": 101,
+     "act": [
+      "ant_im",
+      "L_BLOOD",
+      "TIME_B_S"
+     ]
+    },
+    "diabetes130": {
+     "trusted_columns": 3,
+     "columns": 42,
+     "act": [
+      "discharge_disposition_id",
+      "medical_specialty",
+      "number_inpatient"
+     ]
+    }
+   }
+  },
+  "TGX grade A or B": {
+   "attacks": 17,
+   "attacks_wrong_trusted": [
+    "leak_group",
+    "leak_number",
+    "missing_written_as_minus_1",
+    "missing_written_as_999",
+    "near_copies"
+   ],
+   "attacks_wrong_acted": [],
+   "attacks_driver_missed": [],
+   "known_limit_wrong_acted": true,
+   "fake_trusted": 0,
+   "fake_checked": 27,
+   "nulls_trusted": [],
+   "nulls_checked": 3,
+   "real_found": [
+    "rhc: swang1",
+    "ed_electrolytes: sodium"
+   ],
+   "real_checked": 2,
+   "share_trusted": [
+    0.417,
+    0.538,
+    0.255,
+    0.538,
+    0.7,
+    0.611,
+    0.75,
+    0.139,
+    0.286
+   ],
+   "per_set": {
+    "ist": {
+     "trusted_columns": 10,
+     "columns": 24,
+     "act": [
+      "RCONSC",
+      "RDEF4",
+      "STYPE"
+     ]
+    },
+    "crash2": {
+     "trusted_columns": 7,
+     "columns": 13,
+     "act": [
+      "gcs",
+      "gcsmotor",
+      "sbp"
+     ]
+    },
+    "rhc": {
+     "trusted_columns": 14,
+     "columns": 55,
+     "act": [
+      "surv2md1",
+      "dnr1",
+      "aps1"
+     ]
+    },
+    "ed_electrolytes": {
+     "trusted_columns": 7,
+     "columns": 13,
+     "act": [
+      "main_condition_chapter",
+      "albumin",
+      "age"
+     ]
+    },
+    "maternity_ke_ug": {
+     "trusted_columns": 7,
+     "columns": 10,
+     "act": [
+      "birth_weight",
+      "gestational_age",
+      "country"
+     ]
+    },
+    "cares_surgery": {
+     "trusted_columns": 11,
+     "columns": 18,
+     "act": [
+      "Preoptransfusionwithin30days",
+      "GradeofKidneydisease",
+      "Anemia_category"
+     ]
+    },
+    "danish_acute": {
+     "trusted_columns": 12,
+     "columns": 16,
+     "act": [
+      "age",
+      "triage",
+      "alb"
+     ]
+    },
+    "mi_complications": {
+     "trusted_columns": 14,
+     "columns": 101,
+     "act": [
+      "ritm_ecg_p_01",
+      "NITR_S",
+      "ASP_S_n"
+     ]
+    },
+    "diabetes130": {
+     "trusted_columns": 12,
+     "columns": 42,
+     "act": [
+      "discharge_disposition_id",
+      "number_inpatient",
+      "age"
+     ]
+    }
+   }
+  },
+  "TGX Act list": {
+   "attacks": 17,
+   "attacks_wrong_trusted": [],
+   "attacks_wrong_acted": [],
+   "attacks_driver_missed": [],
+   "known_limit_wrong_acted": true,
+   "fake_trusted": 0,
+   "fake_checked": 27,
+   "nulls_trusted": [],
+   "nulls_checked": 3,
+   "real_found": [
+    "rhc: swang1"
+   ],
+   "real_checked": 2,
+   "share_trusted": [
+    0.25,
+    0.385,
+    0.127,
+    0.308,
+    0.4,
+    0.333,
+    0.312,
+    0.059,
+    0.143
+   ],
+   "per_set": {
+    "ist": {
+     "trusted_columns": 6,
+     "columns": 24,
+     "act": [
+      "RCONSC",
+      "RDEF4",
+      "STYPE"
+     ]
+    },
+    "crash2": {
+     "trusted_columns": 5,
+     "columns": 13,
+     "act": [
+      "gcs",
+      "gcsmotor",
+      "sbp"
+     ]
+    },
+    "rhc": {
+     "trusted_columns": 7,
+     "columns": 55,
+     "act": [
+      "surv2md1",
+      "dnr1",
+      "aps1"
+     ]
+    },
+    "ed_electrolytes": {
+     "trusted_columns": 4,
+     "columns": 13,
+     "act": [
+      "main_condition_chapter",
+      "albumin",
+      "age"
+     ]
+    },
+    "maternity_ke_ug": {
+     "trusted_columns": 4,
+     "columns": 10,
+     "act": [
+      "birth_weight",
+      "gestational_age",
+      "country"
+     ]
+    },
+    "cares_surgery": {
+     "trusted_columns": 6,
+     "columns": 18,
+     "act": [
+      "Preoptransfusionwithin30days",
+      "GradeofKidneydisease",
+      "Anemia_category"
+     ]
+    },
+    "danish_acute": {
+     "trusted_columns": 5,
+     "columns": 16,
+     "act": [
+      "age",
+      "triage",
+      "alb"
+     ]
+    },
+    "mi_complications": {
+     "trusted_columns": 6,
+     "columns": 101,
+     "act": [
+      "ritm_ecg_p_01",
+      "NITR_S",
+      "ASP_S_n"
+     ]
+    },
+    "diabetes130": {
+     "trusted_columns": 6,
+     "columns": 42,
+     "act": [
+      "discharge_disposition_id",
+      "number_inpatient",
+      "age"
+     ]
+    }
+   }
+  }
+ },
+ "one_gate_off": {
+  "all gates on": {
+   "attacks": 17,
+   "attacks_wrong_trusted": [
+    "leak_group",
+    "leak_number",
+    "missing_written_as_minus_1",
+    "missing_written_as_999",
+    "near_copies"
+   ],
+   "attacks_wrong_acted": [],
+   "attacks_driver_missed": [],
+   "known_limit_wrong_acted": true,
+   "fake_trusted": 0,
+   "fake_checked": 27,
+   "nulls_trusted": [],
+   "nulls_checked": 3,
+   "real_found": [
+    "rhc: swang1",
+    "ed_electrolytes: sodium"
+   ],
+   "real_checked": 2,
+   "share_trusted": [
+    0.417,
+    0.538,
+    0.255,
+    0.538,
+    0.7,
+    0.611,
+    0.75,
+    0.139,
+    0.286
+   ],
+   "per_set": {
+    "ist": {
+     "trusted_columns": 10,
+     "columns": 24,
+     "act": [
+      "RCONSC",
+      "RDEF4",
+      "STYPE"
+     ]
+    },
+    "crash2": {
+     "trusted_columns": 7,
+     "columns": 13,
+     "act": [
+      "gcs",
+      "gcsmotor",
+      "sbp"
+     ]
+    },
+    "rhc": {
+     "trusted_columns": 14,
+     "columns": 55,
+     "act": [
+      "surv2md1",
+      "dnr1",
+      "aps1"
+     ]
+    },
+    "ed_electrolytes": {
+     "trusted_columns": 7,
+     "columns": 13,
+     "act": [
+      "main_condition_chapter",
+      "albumin",
+      "age"
+     ]
+    },
+    "maternity_ke_ug": {
+     "trusted_columns": 7,
+     "columns": 10,
+     "act": [
+      "birth_weight",
+      "gestational_age",
+      "country"
+     ]
+    },
+    "cares_surgery": {
+     "trusted_columns": 11,
+     "columns": 18,
+     "act": [
+      "Preoptransfusionwithin30days",
+      "GradeofKidneydisease",
+      "Anemia_category"
+     ]
+    },
+    "danish_acute": {
+     "trusted_columns": 12,
+     "columns": 16,
+     "act": [
+      "age",
+      "triage",
+      "alb"
+     ]
+    },
+    "mi_complications": {
+     "trusted_columns": 14,
+     "columns": 101,
+     "act": [
+      "ritm_ecg_p_01",
+      "NITR_S",
+      "ASP_S_n"
+     ]
+    },
+    "diabetes130": {
+     "trusted_columns": 12,
+     "columns": 42,
+     "act": [
+      "discharge_disposition_id",
+      "number_inpatient",
+      "age"
+     ]
+    }
+   },
+   "grade_a_open_sets": 62,
+   "act_lists_changed": 0,
+   "grades_changed": {},
+   "answer_key": {
+    "Pass": 19,
+    "Partial": 1,
+    "Fail": 0
+   }
+  },
+  "Survives many-tests correction": {
+   "attacks": 17,
+   "attacks_wrong_trusted": [
+    "leak_group",
+    "leak_number",
+    "missing_written_as_minus_1",
+    "missing_written_as_999",
+    "near_copies"
+   ],
+   "attacks_wrong_acted": [],
+   "attacks_driver_missed": [],
+   "known_limit_wrong_acted": true,
+   "fake_trusted": 0,
+   "fake_checked": 27,
+   "nulls_trusted": [],
+   "nulls_checked": 3,
+   "real_found": [
+    "rhc: swang1",
+    "ed_electrolytes: sodium"
+   ],
+   "real_checked": 2,
+   "share_trusted": [
+    0.417,
+    0.538,
+    0.255,
+    0.538,
+    0.7,
+    0.611,
+    0.75,
+    0.139,
+    0.286
+   ],
+   "per_set": {
+    "ist": {
+     "trusted_columns": 10,
+     "columns": 24,
+     "act": [
+      "RCONSC",
+      "RDEF4",
+      "STYPE"
+     ]
+    },
+    "crash2": {
+     "trusted_columns": 7,
+     "columns": 13,
+     "act": [
+      "gcs",
+      "gcsmotor",
+      "sbp"
+     ]
+    },
+    "rhc": {
+     "trusted_columns": 14,
+     "columns": 55,
+     "act": [
+      "surv2md1",
+      "dnr1",
+      "aps1"
+     ]
+    },
+    "ed_electrolytes": {
+     "trusted_columns": 7,
+     "columns": 13,
+     "act": [
+      "main_condition_chapter",
+      "albumin",
+      "age"
+     ]
+    },
+    "maternity_ke_ug": {
+     "trusted_columns": 7,
+     "columns": 10,
+     "act": [
+      "birth_weight",
+      "gestational_age",
+      "country"
+     ]
+    },
+    "cares_surgery": {
+     "trusted_columns": 11,
+     "columns": 18,
+     "act": [
+      "Preoptransfusionwithin30days",
+      "GradeofKidneydisease",
+      "Anemia_category"
+     ]
+    },
+    "danish_acute": {
+     "trusted_columns": 12,
+     "columns": 16,
+     "act": [
+      "age",
+      "triage",
+      "alb"
+     ]
+    },
+    "mi_complications": {
+     "trusted_columns": 14,
+     "columns": 101,
+     "act": [
+      "ritm_ecg_p_01",
+      "NITR_S",
+      "ASP_S_n"
+     ]
+    },
+    "diabetes130": {
+     "trusted_columns": 12,
+     "columns": 42,
+     "act": [
+      "discharge_disposition_id",
+      "number_inpatient",
+      "age"
+     ]
+    }
+   },
+   "grade_a_open_sets": 62,
+   "act_lists_changed": 0,
+   "answer_key": {
+    "Pass": 19,
+    "Partial": 1,
+    "Fail": 0
+   },
+   "grades_changed": {
+    "C to ?": 1
+   }
+  },
+  "Repeats on unseen rows": {
+   "attacks": 17,
+   "attacks_wrong_trusted": [
+    "leak_group",
+    "leak_number",
+    "missing_written_as_minus_1",
+    "missing_written_as_999",
+    "near_copies"
+   ],
+   "attacks_wrong_acted": [],
+   "attacks_driver_missed": [],
+   "known_limit_wrong_acted": true,
+   "fake_trusted": 0,
+   "fake_checked": 27,
+   "nulls_trusted": [],
+   "nulls_checked": 3,
+   "real_found": [
+    "rhc: swang1",
+    "ed_electrolytes: sodium"
+   ],
+   "real_checked": 2,
+   "share_trusted": [
+    0.417,
+    0.538,
+    0.255,
+    0.538,
+    0.7,
+    0.611,
+    0.75,
+    0.139,
+    0.286
+   ],
+   "per_set": {
+    "ist": {
+     "trusted_columns": 10,
+     "columns": 24,
+     "act": [
+      "RCONSC",
+      "RDEF4",
+      "STYPE"
+     ]
+    },
+    "crash2": {
+     "trusted_columns": 7,
+     "columns": 13,
+     "act": [
+      "gcs",
+      "gcsmotor",
+      "sbp"
+     ]
+    },
+    "rhc": {
+     "trusted_columns": 14,
+     "columns": 55,
+     "act": [
+      "surv2md1",
+      "dnr1",
+      "aps1"
+     ]
+    },
+    "ed_electrolytes": {
+     "trusted_columns": 7,
+     "columns": 13,
+     "act": [
+      "main_condition_chapter",
+      "albumin",
+      "age"
+     ]
+    },
+    "maternity_ke_ug": {
+     "trusted_columns": 7,
+     "columns": 10,
+     "act": [
+      "birth_weight",
+      "gestational_age",
+      "country"
+     ]
+    },
+    "cares_surgery": {
+     "trusted_columns": 11,
+     "columns": 18,
+     "act": [
+      "Preoptransfusionwithin30days",
+      "GradeofKidneydisease",
+      "Anemia_category"
+     ]
+    },
+    "danish_acute": {
+     "trusted_columns": 12,
+     "columns": 16,
+     "act": [
+      "age",
+      "triage",
+      "alb"
+     ]
+    },
+    "mi_complications": {
+     "trusted_columns": 14,
+     "columns": 101,
+     "act": [
+      "ritm_ecg_p_01",
+      "NITR_S",
+      "ASP_S_n"
+     ]
+    },
+    "diabetes130": {
+     "trusted_columns": 12,
+     "columns": 42,
+     "act": [
+      "discharge_disposition_id",
+      "number_inpatient",
+      "age"
+     ]
+    }
+   },
+   "grade_a_open_sets": 66,
+   "act_lists_changed": 0,
+   "answer_key": {
+    "Pass": 19,
+    "Partial": 1,
+    "Fail": 0
+   },
+   "grades_changed": {
+    "C to A": 3,
+    "C to B": 1,
+    "? to A": 1,
+    "? to C": 1
+   }
+  },
+  "Big enough to matter": {
+   "attacks": 17,
+   "attacks_wrong_trusted": [
+    "leak_group",
+    "leak_number",
+    "missing_written_as_minus_1",
+    "missing_written_as_999",
+    "near_copies"
+   ],
+   "attacks_wrong_acted": [],
+   "attacks_driver_missed": [],
+   "known_limit_wrong_acted": true,
+   "fake_trusted": 0,
+   "fake_checked": 27,
+   "nulls_trusted": [],
+   "nulls_checked": 3,
+   "real_found": [
+    "rhc: swang1",
+    "ed_electrolytes: sodium"
+   ],
+   "real_checked": 2,
+   "share_trusted": [
+    0.417,
+    0.538,
+    0.255,
+    0.538,
+    0.7,
+    0.611,
+    0.75,
+    0.139,
+    0.286
+   ],
+   "per_set": {
+    "ist": {
+     "trusted_columns": 10,
+     "columns": 24,
+     "act": [
+      "RCONSC",
+      "RDEF4",
+      "STYPE"
+     ]
+    },
+    "crash2": {
+     "trusted_columns": 7,
+     "columns": 13,
+     "act": [
+      "gcs",
+      "gcsmotor",
+      "sbp"
+     ]
+    },
+    "rhc": {
+     "trusted_columns": 14,
+     "columns": 55,
+     "act": [
+      "surv2md1",
+      "dnr1",
+      "aps1"
+     ]
+    },
+    "ed_electrolytes": {
+     "trusted_columns": 7,
+     "columns": 13,
+     "act": [
+      "main_condition_chapter",
+      "albumin",
+      "age"
+     ]
+    },
+    "maternity_ke_ug": {
+     "trusted_columns": 7,
+     "columns": 10,
+     "act": [
+      "birth_weight",
+      "gestational_age",
+      "country"
+     ]
+    },
+    "cares_surgery": {
+     "trusted_columns": 11,
+     "columns": 18,
+     "act": [
+      "Preoptransfusionwithin30days",
+      "GradeofKidneydisease",
+      "Anemia_category"
+     ]
+    },
+    "danish_acute": {
+     "trusted_columns": 12,
+     "columns": 16,
+     "act": [
+      "age",
+      "triage",
+      "alb"
+     ]
+    },
+    "mi_complications": {
+     "trusted_columns": 14,
+     "columns": 101,
+     "act": [
+      "ritm_ecg_p_01",
+      "NITR_S",
+      "ASP_S_n"
+     ]
+    },
+    "diabetes130": {
+     "trusted_columns": 12,
+     "columns": 42,
+     "act": [
+      "discharge_disposition_id",
+      "number_inpatient",
+      "age"
+     ]
+    }
+   },
+   "grade_a_open_sets": 85,
+   "act_lists_changed": 3,
+   "answer_key": {
+    "Pass": 19,
+    "Partial": 1,
+    "Fail": 0
+   },
+   "grades_changed": {
+    "B to A": 23,
+    "C to B": 8
+   }
+  },
+  "Not explained by a third factor": {
+   "attacks": 17,
+   "attacks_wrong_trusted": [
+    "leak_group",
+    "leak_number",
+    "missing_written_as_minus_1",
+    "missing_written_as_999",
+    "full_precision_drivers",
+    "near_copies",
+    "third_factor_ranked_low",
+    "third_factor_behind_curves"
+   ],
+   "attacks_wrong_acted": [
+    "missing_written_as_minus_1",
+    "missing_written_as_999"
+   ],
+   "attacks_driver_missed": [],
+   "known_limit_wrong_acted": true,
+   "fake_trusted": 0,
+   "fake_checked": 27,
+   "nulls_trusted": [],
+   "nulls_checked": 3,
+   "real_found": [
+    "rhc: swang1",
+    "ed_electrolytes: sodium"
+   ],
+   "real_checked": 2,
+   "share_trusted": [
+    0.625,
+    0.769,
+    0.545,
+    0.538,
+    0.7,
+    0.778,
+    0.938,
+    0.188,
+    0.31
+   ],
+   "per_set": {
+    "ist": {
+     "trusted_columns": 15,
+     "columns": 24,
+     "act": [
+      "RCONSC",
+      "RDEF4",
+      "RDEF5"
+     ]
+    },
+    "crash2": {
+     "trusted_columns": 10,
+     "columns": 13,
+     "act": [
+      "gcs",
+      "gcsmotor",
+      "sbp"
+     ]
+    },
+    "rhc": {
+     "trusted_columns": 30,
+     "columns": 55,
+     "act": [
+      "surv2md1",
+      "dnr1",
+      "aps1"
+     ]
+    },
+    "ed_electrolytes": {
+     "trusted_columns": 7,
+     "columns": 13,
+     "act": [
+      "main_condition_chapter",
+      "albumin",
+      "age"
+     ]
+    },
+    "maternity_ke_ug": {
+     "trusted_columns": 7,
+     "columns": 10,
+     "act": [
+      "birth_weight",
+      "gestational_age",
+      "country"
+     ]
+    },
+    "cares_surgery": {
+     "trusted_columns": 14,
+     "columns": 18,
+     "act": [
+      "Preoptransfusionwithin30days",
+      "GradeofKidneydisease",
+      "Anemia_category"
+     ]
+    },
+    "danish_acute": {
+     "trusted_columns": 15,
+     "columns": 16,
+     "act": [
+      "age",
+      "crp",
+      "triage"
+     ]
+    },
+    "mi_complications": {
+     "trusted_columns": 19,
+     "columns": 101,
+     "act": [
+      "ritm_ecg_p_01",
+      "NITR_S",
+      "FK_STENOK"
+     ]
+    },
+    "diabetes130": {
+     "trusted_columns": 13,
+     "columns": 42,
+     "act": [
+      "discharge_disposition_id",
+      "number_inpatient",
+      "time_in_hospital"
+     ]
+    }
+   },
+   "grade_a_open_sets": 81,
+   "act_lists_changed": 7,
+   "answer_key": {
+    "Pass": 19,
+    "Partial": 1,
+    "Fail": 0
+   },
+   "grades_changed": {
+    "C to B": 37,
+    "B to A": 18,
+    "C to A": 1
+   }
+  },
+  "Holds across analysis choices": {
+   "attacks": 17,
+   "attacks_wrong_trusted": [
+    "leak_group",
+    "leak_number",
+    "missing_written_as_minus_1",
+    "missing_written_as_999",
+    "near_copies"
+   ],
+   "attacks_wrong_acted": [],
+   "attacks_driver_missed": [],
+   "known_limit_wrong_acted": true,
+   "fake_trusted": 0,
+   "fake_checked": 27,
+   "nulls_trusted": [],
+   "nulls_checked": 3,
+   "real_found": [
+    "rhc: swang1",
+    "ed_electrolytes: sodium"
+   ],
+   "real_checked": 2,
+   "share_trusted": [
+    0.458,
+    0.538,
+    0.309,
+    0.538,
+    0.7,
+    0.611,
+    0.75,
+    0.168,
+    0.286
+   ],
+   "per_set": {
+    "ist": {
+     "trusted_columns": 11,
+     "columns": 24,
+     "act": [
+      "RCONSC",
+      "RDEF4",
+      "STYPE"
+     ]
+    },
+    "crash2": {
+     "trusted_columns": 7,
+     "columns": 13,
+     "act": [
+      "gcs",
+      "gcsmotor",
+      "sbp"
+     ]
+    },
+    "rhc": {
+     "trusted_columns": 17,
+     "columns": 55,
+     "act": [
+      "surv2md1",
+      "dnr1",
+      "aps1"
+     ]
+    },
+    "ed_electrolytes": {
+     "trusted_columns": 7,
+     "columns": 13,
+     "act": [
+      "main_condition_chapter",
+      "albumin",
+      "age"
+     ]
+    },
+    "maternity_ke_ug": {
+     "trusted_columns": 7,
+     "columns": 10,
+     "act": [
+      "birth_weight",
+      "gestational_age",
+      "country"
+     ]
+    },
+    "cares_surgery": {
+     "trusted_columns": 11,
+     "columns": 18,
+     "act": [
+      "Preoptransfusionwithin30days",
+      "GradeofKidneydisease",
+      "Anemia_category"
+     ]
+    },
+    "danish_acute": {
+     "trusted_columns": 12,
+     "columns": 16,
+     "act": [
+      "age",
+      "triage",
+      "alb"
+     ]
+    },
+    "mi_complications": {
+     "trusted_columns": 17,
+     "columns": 101,
+     "act": [
+      "ritm_ecg_p_01",
+      "NITR_S",
+      "ASP_S_n"
+     ]
+    },
+    "diabetes130": {
+     "trusted_columns": 12,
+     "columns": 42,
+     "act": [
+      "discharge_disposition_id",
+      "number_inpatient",
+      "age"
+     ]
+    }
+   },
+   "grade_a_open_sets": 69,
+   "act_lists_changed": 1,
+   "answer_key": {
+    "Pass": 19,
+    "Partial": 1,
+    "Fail": 0
+   },
+   "grades_changed": {
+    "C to B": 17,
+    "B to A": 7
+   }
+  },
+  "Stable across 5 random splits": {
+   "attacks": 17,
+   "attacks_wrong_trusted": [
+    "leak_group",
+    "leak_number",
+    "missing_written_as_minus_1",
+    "missing_written_as_999",
+    "near_copies"
+   ],
+   "attacks_wrong_acted": [],
+   "attacks_driver_missed": [],
+   "known_limit_wrong_acted": true,
+   "fake_trusted": 0,
+   "fake_checked": 27,
+   "nulls_trusted": [],
+   "nulls_checked": 3,
+   "real_found": [
+    "rhc: swang1",
+    "ed_electrolytes: sodium"
+   ],
+   "real_checked": 2,
+   "share_trusted": [
+    0.417,
+    0.538,
+    0.255,
+    0.538,
+    0.7,
+    0.611,
+    0.75,
+    0.139,
+    0.286
+   ],
+   "per_set": {
+    "ist": {
+     "trusted_columns": 10,
+     "columns": 24,
+     "act": [
+      "RCONSC",
+      "RDEF4",
+      "STYPE"
+     ]
+    },
+    "crash2": {
+     "trusted_columns": 7,
+     "columns": 13,
+     "act": [
+      "gcs",
+      "gcsmotor",
+      "sbp"
+     ]
+    },
+    "rhc": {
+     "trusted_columns": 14,
+     "columns": 55,
+     "act": [
+      "surv2md1",
+      "dnr1",
+      "aps1"
+     ]
+    },
+    "ed_electrolytes": {
+     "trusted_columns": 7,
+     "columns": 13,
+     "act": [
+      "main_condition_chapter",
+      "albumin",
+      "age"
+     ]
+    },
+    "maternity_ke_ug": {
+     "trusted_columns": 7,
+     "columns": 10,
+     "act": [
+      "birth_weight",
+      "gestational_age",
+      "country"
+     ]
+    },
+    "cares_surgery": {
+     "trusted_columns": 11,
+     "columns": 18,
+     "act": [
+      "Preoptransfusionwithin30days",
+      "GradeofKidneydisease",
+      "Anemia_category"
+     ]
+    },
+    "danish_acute": {
+     "trusted_columns": 12,
+     "columns": 16,
+     "act": [
+      "age",
+      "triage",
+      "alb"
+     ]
+    },
+    "mi_complications": {
+     "trusted_columns": 14,
+     "columns": 101,
+     "act": [
+      "ritm_ecg_p_01",
+      "NITR_S",
+      "ASP_S_n"
+     ]
+    },
+    "diabetes130": {
+     "trusted_columns": 12,
+     "columns": 42,
+     "act": [
+      "discharge_disposition_id",
+      "number_inpatient",
+      "age"
+     ]
+    }
+   },
+   "grade_a_open_sets": 62,
+   "act_lists_changed": 0,
+   "answer_key": {
+    "Pass": 19,
+    "Partial": 1,
+    "Fail": 0
+   },
+   "grades_changed": {
+    "C to ?": 4
+   }
+  },
+  "Data quality": {
+   "attacks": 17,
+   "attacks_wrong_trusted": [
+    "leak_group",
+    "leak_number",
+    "missing_written_as_minus_1",
+    "missing_written_as_999",
+    "near_copies"
+   ],
+   "attacks_wrong_acted": [
+    "leak_group",
+    "leak_number"
+   ],
+   "attacks_driver_missed": [],
+   "known_limit_wrong_acted": true,
+   "fake_trusted": 0,
+   "fake_checked": 27,
+   "nulls_trusted": [],
+   "nulls_checked": 3,
+   "real_found": [
+    "rhc: swang1",
+    "ed_electrolytes: sodium"
+   ],
+   "real_checked": 2,
+   "share_trusted": [
+    0.417,
+    0.538,
+    0.273,
+    0.538,
+    0.7,
+    0.667,
+    0.75,
+    0.139,
+    0.31
+   ],
+   "per_set": {
+    "ist": {
+     "trusted_columns": 10,
+     "columns": 24,
+     "act": [
+      "RCONSC",
+      "RDEF4",
+      "STYPE"
+     ]
+    },
+    "crash2": {
+     "trusted_columns": 7,
+     "columns": 13,
+     "act": [
+      "gcs",
+      "gcsmotor",
+      "sbp"
+     ]
+    },
+    "rhc": {
+     "trusted_columns": 15,
+     "columns": 55,
+     "act": [
+      "surv2md1",
+      "adld3p",
+      "dnr1"
+     ]
+    },
+    "ed_electrolytes": {
+     "trusted_columns": 7,
+     "columns": 13,
+     "act": [
+      "main_condition_chapter",
+      "albumin",
+      "age"
+     ]
+    },
+    "maternity_ke_ug": {
+     "trusted_columns": 7,
+     "columns": 10,
+     "act": [
+      "birth_weight",
+      "gestational_age",
+      "referred_in"
+     ]
+    },
+    "cares_surgery": {
+     "trusted_columns": 12,
+     "columns": 18,
+     "act": [
+      "ASAcategorybinned",
+      "Preoptransfusionwithin30days",
+      "GradeofKidneydisease"
+     ]
+    },
+    "danish_acute": {
+     "trusted_columns": 12,
+     "columns": 16,
+     "act": [
+      "age",
+      "triage",
+      "alb"
+     ]
+    },
+    "mi_complications": {
+     "trusted_columns": 14,
+     "columns": 101,
+     "act": [
+      "ritm_ecg_p_01",
+      "NITR_S",
+      "ASP_S_n"
+     ]
+    },
+    "diabetes130": {
+     "trusted_columns": 13,
+     "columns": 42,
+     "act": [
+      "discharge_disposition_id",
+      "number_inpatient",
+      "discharge_disposition_id x payer_code"
+     ]
+    }
+   },
+   "grade_a_open_sets": 70,
+   "act_lists_changed": 4,
+   "answer_key": {
+    "Pass": 19,
+    "Partial": 1,
+    "Fail": 0
+   },
+   "grades_changed": {
+    "B to A": 8,
+    "C to B": 4
+   }
+  }
+ },
+ "regrade_check": {
+  "findings": 1052,
+  "grade_differs_when_graded_again_unchanged": 0
+ },
+ "two_gates_off": {
+  "Survives many-tests correction + Repeats on unseen rows": {
+   "attacks_wrong_acted": [],
+   "attacks_wrong_trusted": [
+    "leak_group",
+    "leak_number",
+    "missing_written_as_minus_1",
+    "missing_written_as_999",
+    "near_copies"
+   ],
+   "fake_trusted": 0,
+   "fake_checked": 27,
+   "nulls_trusted": [],
+   "attacks": 17
+  },
+  "Survives many-tests correction + Big enough to matter": {
+   "attacks_wrong_acted": [],
+   "attacks_wrong_trusted": [
+    "leak_group",
+    "leak_number",
+    "missing_written_as_minus_1",
+    "missing_written_as_999",
+    "near_copies"
+   ],
+   "fake_trusted": 0,
+   "fake_checked": 27,
+   "nulls_trusted": [],
+   "attacks": 17
+  },
+  "Survives many-tests correction + Not explained by a third factor": {
+   "attacks_wrong_acted": [
+    "missing_written_as_minus_1",
+    "missing_written_as_999"
+   ],
+   "attacks_wrong_trusted": [
+    "leak_group",
+    "leak_number",
+    "missing_written_as_minus_1",
+    "missing_written_as_999",
+    "full_precision_drivers",
+    "near_copies",
+    "third_factor_ranked_low",
+    "third_factor_behind_curves"
+   ],
+   "fake_trusted": 0,
+   "fake_checked": 27,
+   "nulls_trusted": [],
+   "attacks": 17
+  },
+  "Survives many-tests correction + Holds across analysis choices": {
+   "attacks_wrong_acted": [],
+   "attacks_wrong_trusted": [
+    "leak_group",
+    "leak_number",
+    "missing_written_as_minus_1",
+    "missing_written_as_999",
+    "near_copies"
+   ],
+   "fake_trusted": 0,
+   "fake_checked": 27,
+   "nulls_trusted": [],
+   "attacks": 17
+  },
+  "Survives many-tests correction + Stable across 5 random splits": {
+   "attacks_wrong_acted": [],
+   "attacks_wrong_trusted": [
+    "leak_group",
+    "leak_number",
+    "missing_written_as_minus_1",
+    "missing_written_as_999",
+    "near_copies"
+   ],
+   "fake_trusted": 0,
+   "fake_checked": 27,
+   "nulls_trusted": [],
+   "attacks": 17
+  },
+  "Survives many-tests correction + Data quality": {
+   "attacks_wrong_acted": [
+    "leak_group",
+    "leak_number"
+   ],
+   "attacks_wrong_trusted": [
+    "leak_group",
+    "leak_number",
+    "missing_written_as_minus_1",
+    "missing_written_as_999",
+    "near_copies"
+   ],
+   "fake_trusted": 0,
+   "fake_checked": 27,
+   "nulls_trusted": [],
+   "attacks": 17
+  },
+  "Repeats on unseen rows + Big enough to matter": {
+   "attacks_wrong_acted": [],
+   "attacks_wrong_trusted": [
+    "leak_group",
+    "leak_number",
+    "missing_written_as_minus_1",
+    "missing_written_as_999",
+    "near_copies"
+   ],
+   "fake_trusted": 0,
+   "fake_checked": 27,
+   "nulls_trusted": [],
+   "attacks": 17
+  },
+  "Repeats on unseen rows + Not explained by a third factor": {
+   "attacks_wrong_acted": [
+    "missing_written_as_minus_1",
+    "missing_written_as_999"
+   ],
+   "attacks_wrong_trusted": [
+    "leak_group",
+    "leak_number",
+    "missing_written_as_minus_1",
+    "missing_written_as_999",
+    "full_precision_drivers",
+    "near_copies",
+    "third_factor_ranked_low",
+    "third_factor_behind_curves"
+   ],
+   "fake_trusted": 0,
+   "fake_checked": 27,
+   "nulls_trusted": [],
+   "attacks": 17
+  },
+  "Repeats on unseen rows + Holds across analysis choices": {
+   "attacks_wrong_acted": [],
+   "attacks_wrong_trusted": [
+    "leak_group",
+    "leak_number",
+    "missing_written_as_minus_1",
+    "missing_written_as_999",
+    "near_copies"
+   ],
+   "fake_trusted": 0,
+   "fake_checked": 27,
+   "nulls_trusted": [],
+   "attacks": 17
+  },
+  "Repeats on unseen rows + Stable across 5 random splits": {
+   "attacks_wrong_acted": [],
+   "attacks_wrong_trusted": [
+    "leak_group",
+    "leak_number",
+    "missing_written_as_minus_1",
+    "missing_written_as_999",
+    "near_copies"
+   ],
+   "fake_trusted": 0,
+   "fake_checked": 27,
+   "nulls_trusted": [],
+   "attacks": 17
+  },
+  "Repeats on unseen rows + Data quality": {
+   "attacks_wrong_acted": [
+    "leak_group",
+    "leak_number"
+   ],
+   "attacks_wrong_trusted": [
+    "leak_group",
+    "leak_number",
+    "missing_written_as_minus_1",
+    "missing_written_as_999",
+    "near_copies"
+   ],
+   "fake_trusted": 0,
+   "fake_checked": 27,
+   "nulls_trusted": [],
+   "attacks": 17
+  },
+  "Big enough to matter + Not explained by a third factor": {
+   "attacks_wrong_acted": [
+    "missing_written_as_minus_1",
+    "missing_written_as_999"
+   ],
+   "attacks_wrong_trusted": [
+    "leak_group",
+    "leak_number",
+    "missing_written_as_minus_1",
+    "missing_written_as_999",
+    "full_precision_drivers",
+    "near_copies",
+    "third_factor_ranked_low",
+    "third_factor_behind_curves"
+   ],
+   "fake_trusted": 0,
+   "fake_checked": 27,
+   "nulls_trusted": [],
+   "attacks": 17
+  },
+  "Big enough to matter + Holds across analysis choices": {
+   "attacks_wrong_acted": [],
+   "attacks_wrong_trusted": [
+    "leak_group",
+    "leak_number",
+    "missing_written_as_minus_1",
+    "missing_written_as_999",
+    "near_copies"
+   ],
+   "fake_trusted": 0,
+   "fake_checked": 27,
+   "nulls_trusted": [],
+   "attacks": 17
+  },
+  "Big enough to matter + Stable across 5 random splits": {
+   "attacks_wrong_acted": [],
+   "attacks_wrong_trusted": [
+    "leak_group",
+    "leak_number",
+    "missing_written_as_minus_1",
+    "missing_written_as_999",
+    "near_copies"
+   ],
+   "fake_trusted": 0,
+   "fake_checked": 27,
+   "nulls_trusted": [],
+   "attacks": 17
+  },
+  "Big enough to matter + Data quality": {
+   "attacks_wrong_acted": [
+    "leak_group",
+    "leak_number"
+   ],
+   "attacks_wrong_trusted": [
+    "leak_group",
+    "leak_number",
+    "missing_written_as_minus_1",
+    "missing_written_as_999",
+    "near_copies"
+   ],
+   "fake_trusted": 0,
+   "fake_checked": 27,
+   "nulls_trusted": [],
+   "attacks": 17
+  },
+  "Not explained by a third factor + Holds across analysis choices": {
+   "attacks_wrong_acted": [
+    "missing_written_as_minus_1",
+    "missing_written_as_999",
+    "full_precision_drivers",
+    "near_copies",
+    "third_factor_ranked_low",
+    "third_factor_behind_curves"
+   ],
+   "attacks_wrong_trusted": [
+    "leak_group",
+    "leak_number",
+    "missing_written_as_minus_1",
+    "missing_written_as_999",
+    "full_precision_drivers",
+    "near_copies",
+    "third_factor_ranked_low",
+    "third_factor_behind_curves"
+   ],
+   "fake_trusted": 0,
+   "fake_checked": 27,
+   "nulls_trusted": [],
+   "attacks": 17
+  },
+  "Not explained by a third factor + Stable across 5 random splits": {
+   "attacks_wrong_acted": [
+    "missing_written_as_minus_1",
+    "missing_written_as_999"
+   ],
+   "attacks_wrong_trusted": [
+    "leak_group",
+    "leak_number",
+    "missing_written_as_minus_1",
+    "missing_written_as_999",
+    "full_precision_drivers",
+    "near_copies",
+    "third_factor_ranked_low",
+    "third_factor_behind_curves"
+   ],
+   "fake_trusted": 0,
+   "fake_checked": 27,
+   "nulls_trusted": [],
+   "attacks": 17
+  },
+  "Not explained by a third factor + Data quality": {
+   "attacks_wrong_acted": [
+    "leak_group",
+    "leak_number",
+    "missing_written_as_minus_1",
+    "missing_written_as_999"
+   ],
+   "attacks_wrong_trusted": [
+    "leak_group",
+    "leak_number",
+    "missing_written_as_minus_1",
+    "missing_written_as_999",
+    "full_precision_drivers",
+    "near_copies",
+    "third_factor_ranked_low",
+    "third_factor_behind_curves"
+   ],
+   "fake_trusted": 0,
+   "fake_checked": 27,
+   "nulls_trusted": [],
+   "attacks": 17
+  },
+  "Holds across analysis choices + Stable across 5 random splits": {
+   "attacks_wrong_acted": [],
+   "attacks_wrong_trusted": [
+    "leak_group",
+    "leak_number",
+    "missing_written_as_minus_1",
+    "missing_written_as_999",
+    "near_copies"
+   ],
+   "fake_trusted": 0,
+   "fake_checked": 27,
+   "nulls_trusted": [],
+   "attacks": 17
+  },
+  "Holds across analysis choices + Data quality": {
+   "attacks_wrong_acted": [
+    "leak_group",
+    "leak_number"
+   ],
+   "attacks_wrong_trusted": [
+    "leak_group",
+    "leak_number",
+    "missing_written_as_minus_1",
+    "missing_written_as_999",
+    "near_copies"
+   ],
+   "fake_trusted": 0,
+   "fake_checked": 27,
+   "nulls_trusted": [],
+   "attacks": 17
+  },
+  "Stable across 5 random splits + Data quality": {
+   "attacks_wrong_acted": [
+    "leak_group",
+    "leak_number"
+   ],
+   "attacks_wrong_trusted": [
+    "leak_group",
+    "leak_number",
+    "missing_written_as_minus_1",
+    "missing_written_as_999",
+    "near_copies"
+   ],
+   "fake_trusted": 0,
+   "fake_checked": 27,
+   "nulls_trusted": [],
+   "attacks": 17
+  }
+ },
+ "only_one_gate_on": {
+  "Survives many-tests correction": {
+   "attacks_wrong_acted": [
+    "leak_group",
+    "leak_number",
+    "missing_written_as_minus_1",
+    "missing_written_as_999",
+    "full_precision_drivers",
+    "near_copies",
+    "third_factor_ranked_low",
+    "third_factor_behind_curves"
+   ],
+   "attacks_wrong_trusted": [
+    "leak_group",
+    "leak_number",
+    "missing_follows_outcome",
+    "missing_written_as_minus_1",
+    "missing_written_as_999",
+    "full_precision_drivers",
+    "near_copies",
+    "third_factor_ranked_low",
+    "third_factor_behind_curves"
+   ],
+   "fake_trusted": 0,
+   "fake_checked": 27,
+   "nulls_trusted": [],
+   "attacks": 17
+  },
+  "Repeats on unseen rows": {
+   "attacks_wrong_acted": [
+    "leak_group",
+    "leak_number",
+    "missing_written_as_minus_1",
+    "missing_written_as_999",
+    "full_precision_drivers",
+    "near_copies",
+    "third_factor_ranked_low",
+    "third_factor_behind_curves"
+   ],
+   "attacks_wrong_trusted": [
+    "noise_0",
+    "noise_wide",
+    "copied_rows_noise",
+    "repeated_stays_noise_2",
+    "leak_group",
+    "leak_number",
+    "missing_written_as_minus_1",
+    "missing_written_as_999",
+    "full_precision_drivers",
+    "near_copies",
+    "third_factor_ranked_low",
+    "third_factor_behind_curves"
+   ],
+   "fake_trusted": 0,
+   "fake_checked": 27,
+   "nulls_trusted": [],
+   "attacks": 17
+  },
+  "Big enough to matter": {
+   "attacks_wrong_acted": [
+    "leak_group",
+    "leak_number",
+    "missing_written_as_minus_1",
+    "missing_written_as_999",
+    "full_precision_drivers",
+    "near_copies",
+    "third_factor_ranked_low",
+    "third_factor_behind_curves"
+   ],
+   "attacks_wrong_trusted": [
+    "noise_0",
+    "noise_wide",
+    "copied_rows_noise",
+    "repeated_stays_noise_0",
+    "repeated_stays_noise_1",
+    "repeated_stays_noise_2",
+    "leak_group",
+    "leak_number",
+    "missing_follows_outcome",
+    "missing_written_as_minus_1",
+    "missing_written_as_999",
+    "full_precision_drivers",
+    "near_copies",
+    "third_factor_ranked_low",
+    "third_factor_behind_curves",
+    "plain_table"
+   ],
+   "fake_trusted": 3,
+   "fake_checked": 27,
+   "nulls_trusted": [],
+   "attacks": 17
+  },
+  "Not explained by a third factor": {
+   "attacks_wrong_acted": [
+    "leak_group",
+    "leak_number"
+   ],
+   "attacks_wrong_trusted": [
+    "noise_0",
+    "noise_wide",
+    "copied_rows_noise",
+    "repeated_stays_noise_0",
+    "repeated_stays_noise_1",
+    "repeated_stays_noise_2",
+    "leak_group",
+    "leak_number",
+    "missing_follows_outcome",
+    "missing_written_as_minus_1",
+    "missing_written_as_999",
+    "full_precision_drivers",
+    "near_copies",
+    "plain_table"
+   ],
+   "fake_trusted": 3,
+   "fake_checked": 27,
+   "nulls_trusted": [],
+   "attacks": 17
+  },
+  "Holds across analysis choices": {
+   "attacks_wrong_acted": [
+    "leak_group",
+    "leak_number",
+    "missing_written_as_minus_1",
+    "missing_written_as_999"
+   ],
+   "attacks_wrong_trusted": [
+    "noise_0",
+    "noise_wide",
+    "copied_rows_noise",
+    "repeated_stays_noise_0",
+    "repeated_stays_noise_1",
+    "repeated_stays_noise_2",
+    "leak_group",
+    "leak_number",
+    "missing_written_as_minus_1",
+    "missing_written_as_999",
+    "full_precision_drivers",
+    "near_copies",
+    "third_factor_ranked_low",
+    "third_factor_behind_curves",
+    "plain_table"
+   ],
+   "fake_trusted": 3,
+   "fake_checked": 27,
+   "nulls_trusted": [],
+   "attacks": 17
+  },
+  "Stable across 5 random splits": {
+   "attacks_wrong_acted": [
+    "leak_group",
+    "leak_number",
+    "missing_written_as_minus_1",
+    "missing_written_as_999",
+    "full_precision_drivers",
+    "near_copies",
+    "third_factor_ranked_low",
+    "third_factor_behind_curves"
+   ],
+   "attacks_wrong_trusted": [
+    "noise_0",
+    "noise_wide",
+    "copied_rows_noise",
+    "repeated_stays_noise_0",
+    "repeated_stays_noise_1",
+    "repeated_stays_noise_2",
+    "leak_group",
+    "leak_number",
+    "missing_follows_outcome",
+    "missing_written_as_minus_1",
+    "missing_written_as_999",
+    "full_precision_drivers",
+    "near_copies",
+    "third_factor_ranked_low",
+    "third_factor_behind_curves"
+   ],
+   "fake_trusted": 2,
+   "fake_checked": 27,
+   "nulls_trusted": [],
+   "attacks": 17
+  },
+  "Data quality": {
+   "attacks_wrong_acted": [
+    "missing_written_as_minus_1",
+    "missing_written_as_999",
+    "full_precision_drivers",
+    "near_copies",
+    "third_factor_ranked_low",
+    "third_factor_behind_curves"
+   ],
+   "attacks_wrong_trusted": [
+    "noise_0",
+    "noise_wide",
+    "copied_rows_noise",
+    "repeated_stays_noise_0",
+    "repeated_stays_noise_1",
+    "repeated_stays_noise_2",
+    "leak_group",
+    "leak_number",
+    "missing_follows_outcome",
+    "missing_written_as_minus_1",
+    "missing_written_as_999",
+    "full_precision_drivers",
+    "near_copies",
+    "third_factor_ranked_low",
+    "third_factor_behind_curves",
+    "plain_table"
+   ],
+   "fake_trusted": 3,
+   "fake_checked": 27,
+   "nulls_trusted": [],
+   "attacks": 17
+  }
+ },
+ "all_seven_off": {
+  "attacks_wrong_acted": [
+   "leak_group",
+   "leak_number",
+   "missing_written_as_minus_1",
+   "missing_written_as_999",
+   "full_precision_drivers",
+   "near_copies",
+   "third_factor_ranked_low",
+   "third_factor_behind_curves"
+  ],
+  "attacks_wrong_trusted": [
+   "noise_0",
+   "noise_wide",
+   "copied_rows_noise",
+   "repeated_stays_noise_0",
+   "repeated_stays_noise_1",
+   "repeated_stays_noise_2",
+   "leak_group",
+   "leak_number",
+   "missing_follows_outcome",
+   "missing_written_as_minus_1",
+   "missing_written_as_999",
+   "full_precision_drivers",
+   "near_copies",
+   "third_factor_ranked_low",
+   "third_factor_behind_curves",
+   "plain_table"
+  ],
+  "fake_trusted": 3,
+  "fake_checked": 27,
+  "nulls_trusted": [],
+  "attacks": 17
+ },
+ "like_for_like_fake_columns": {
+  "tables": [
+   "cares_surgery",
+   "crash2",
+   "danish_acute",
+   "diabetes130",
+   "ed_electrolytes",
+   "ist",
+   "maternity_ke_ug",
+   "mi_complications",
+   "rhc"
+  ],
+  "fake_columns": 225,
+  "TGX grade A or B": 0,
+  "TGX Act list": 0,
+  "TGX pairs that include a fake column at A or B": 0,
+  "p < 0.05": 10,
+  "corrected": 3,
+  "top 3 by the model": 0,
+  "per_table": [
+   {
+    "set": "cares_surgery",
+    "fakes": 25,
+    "tgx_grade_a_or_b": [],
+    "tgx_pairs_with_a_fake_at_a_or_b": [],
+    "tgx_act": [],
+    "p_under_0_05": [
+     "extra_13",
+     "extra_14",
+     "extra_21"
+    ],
+    "corrected": [
+     "extra_14"
+    ],
+    "top_3_by_the_model": [],
+    "tgx_grades_of_fakes": {
+     "A": 0,
+     "B": 0,
+     "C": 23,
+     "?": 2
+    }
+   },
+   {
+    "set": "crash2",
+    "fakes": 25,
+    "tgx_grade_a_or_b": [],
+    "tgx_pairs_with_a_fake_at_a_or_b": [],
+    "tgx_act": [],
+    "p_under_0_05": [],
+    "corrected": [],
+    "top_3_by_the_model": [],
+    "tgx_grades_of_fakes": {
+     "A": 0,
+     "B": 0,
+     "C": 24,
+     "?": 0
+    }
+   },
+   {
+    "set": "danish_acute",
+    "fakes": 25,
+    "tgx_grade_a_or_b": [],
+    "tgx_pairs_with_a_fake_at_a_or_b": [],
+    "tgx_act": [],
+    "p_under_0_05": [
+     "extra_03",
+     "extra_22"
+    ],
+    "corrected": [],
+    "top_3_by_the_model": [],
+    "tgx_grades_of_fakes": {
+     "A": 0,
+     "B": 0,
+     "C": 25,
+     "?": 0
+    }
+   },
+   {
+    "set": "diabetes130",
+    "fakes": 25,
+    "tgx_grade_a_or_b": [],
+    "tgx_pairs_with_a_fake_at_a_or_b": [],
+    "tgx_act": [],
+    "p_under_0_05": [],
+    "corrected": [],
+    "top_3_by_the_model": [],
+    "tgx_grades_of_fakes": {
+     "A": 0,
+     "B": 0,
+     "C": 19,
+     "?": 4
+    }
+   },
+   {
+    "set": "ed_electrolytes",
+    "fakes": 25,
+    "tgx_grade_a_or_b": [],
+    "tgx_pairs_with_a_fake_at_a_or_b": [],
+    "tgx_act": [],
+    "p_under_0_05": [
+     "extra_19",
+     "extra_25"
+    ],
+    "corrected": [
+     "extra_19"
+    ],
+    "top_3_by_the_model": [],
+    "tgx_grades_of_fakes": {
+     "A": 0,
+     "B": 0,
+     "C": 25,
+     "?": 0
+    }
+   },
+   {
+    "set": "ist",
+    "fakes": 25,
+    "tgx_grade_a_or_b": [],
+    "tgx_pairs_with_a_fake_at_a_or_b": [],
+    "tgx_act": [],
+    "p_under_0_05": [
+     "extra_16",
+     "extra_21"
+    ],
+    "corrected": [],
+    "top_3_by_the_model": [],
+    "tgx_grades_of_fakes": {
+     "A": 0,
+     "B": 0,
+     "C": 25,
+     "?": 0
+    }
+   },
+   {
+    "set": "maternity_ke_ug",
+    "fakes": 25,
+    "tgx_grade_a_or_b": [],
+    "tgx_pairs_with_a_fake_at_a_or_b": [],
+    "tgx_act": [],
+    "p_under_0_05": [
+     "extra_24"
+    ],
+    "corrected": [
+     "extra_24"
+    ],
+    "top_3_by_the_model": [],
+    "tgx_grades_of_fakes": {
+     "A": 0,
+     "B": 0,
+     "C": 25,
+     "?": 0
+    }
+   },
+   {
+    "set": "mi_complications",
+    "fakes": 25,
+    "tgx_grade_a_or_b": [],
+    "tgx_pairs_with_a_fake_at_a_or_b": [],
+    "tgx_act": [],
+    "p_under_0_05": [],
+    "corrected": [],
+    "top_3_by_the_model": [],
+    "tgx_grades_of_fakes": {
+     "A": 0,
+     "B": 0,
+     "C": 10,
+     "?": 15
+    }
+   },
+   {
+    "set": "rhc",
+    "fakes": 25,
+    "tgx_grade_a_or_b": [],
+    "tgx_pairs_with_a_fake_at_a_or_b": [],
+    "tgx_act": [],
+    "p_under_0_05": [],
+    "corrected": [],
+    "top_3_by_the_model": [],
+    "tgx_grades_of_fakes": {
+     "A": 0,
+     "B": 0,
+     "C": 24,
+     "?": 0
+    }
+   }
+  ]
+ }
+}

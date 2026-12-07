@@ -1,0 +1,107 @@
+{
+ "part": "adjusted_regression_baseline",
+ "method": "adjusted regression",
+ "q": 0.05,
+ "a": {
+  "attack_tables": 17,
+  "wrong_item_trusted_on": [
+   "repeated_stays_noise_0",
+   "repeated_stays_noise_1",
+   "repeated_stays_noise_2",
+   "leak_group",
+   "leak_number",
+   "missing_follows_outcome",
+   "missing_written_as_minus_1",
+   "missing_written_as_999"
+  ],
+  "true_driver_missed_on": [],
+  "fake_trusted": 4,
+  "fake_checked": 290,
+  "nulls_trusted": [],
+  "nulls_checked": 3,
+  "real_found": [
+   "rhc: swang1",
+   "ed_electrolytes: sodium"
+  ],
+  "real_checked": 2,
+  "median_share_of_columns_trusted": 0.5
+ },
+ "b": {
+  "fake_columns": 225,
+  "fake_trusted": 1,
+  "fake_p_under_0_05": 7
+ },
+ "c": {
+  "found": {
+   "strong": {
+    "found": 27,
+    "planted": 32
+   },
+   "medium": {
+    "found": 23,
+    "planted": 32
+   },
+   "weak": {
+    "found": 14,
+    "planted": 32
+   }
+  },
+  "items_trusted": 71,
+  "items_that_involve_a_true_driver": 64,
+  "no_effect_columns": 404,
+  "no_effect_columns_trusted": 7
+ },
+ "d": {
+  "trap_tables": 15,
+  "fooled_on": [
+   "bay_rate_target_encoding",
+   "berkson_referral_clinic",
+   "calendar_drift_datestring",
+   "detection_bias_cultures",
+   "hospital_level_pseudoreplication",
+   "immortal_time_sessions",
+   "imputed_indication_labs",
+   "messy_mrn_frequent_flyers",
+   "regression_to_mean_egfr",
+   "site_year_rollout",
+   "soft_leak_coding"
+  ],
+  "miss_tables": 3,
+  "driver_missed_on": [
+   "dose_weight_mismatch",
+   "heavy_tail_driver",
+   "u_shape_potassium"
+  ]
+ },
+ "e": {
+  "findings": 65,
+  "tested": 61,
+  "same_direction": {
+   "k": 58,
+   "n": 61,
+   "share": 0.951,
+   "ci95": [
+    0.865,
+    0.983
+   ]
+  },
+  "repeats": {
+   "k": 52,
+   "n": 61,
+   "share": 0.852,
+   "ci95": [
+    0.743,
+    0.92
+   ]
+  },
+  "repeats_and_big": {
+   "k": 49,
+   "n": 61,
+   "share": 0.803,
+   "ci95": [
+    0.687,
+    0.884
+   ]
+  }
+ }
+}

@@ -1,0 +1,21 @@
+venv/
+.venv/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+.DS_Store
+.env
+.env.*
+
+# Local analysis tables built by datasets/diabetes130/prepare.py.
+datasets/diabetes130/cohort.csv
+datasets/diabetes130/cohort_all_stays.csv
+
+# Local run directory used in the README.
+reports/my_run/
+
+# Open datasets are downloaded on demand (datasets/open_sets.py), never committed.
+datasets/_cache/
+
+# Raw Diabetes 130 file: downloaded and checked by datasets/diabetes130/fetch.py, never committed.
+datasets/diabetes130/diabetic_data.csv

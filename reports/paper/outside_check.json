@@ -1,0 +1,7055 @@
+{
+ "made": "paper/outside_check.py",
+ "engine": "TGX 1.0 (with the fixes of 20 Nov 2026)",
+ "rules": "THE RULES, WRITTEN BEFORE ANY RESULT WAS SEEN (19 Nov 2026). They are not to be changed after a run.\n\n1. The tables. Every open set of datasets/open_sets.py that has a real date, or a real site, is used:\n     time: ist (month of randomisation), crash2 (date of randomisation), rhc (date of admission)\n     site: ist (country), china_diabetes (site), maternity_ke_ug (facility)\n   icu2012 is left out: its sets a and b are a random cut of the same hospitals, not another place.\n   The other sets have no date and no site.\n\n2. The split.\n     time: the rows are put in date order. The inside rows are the earliest 70%; every row with the same date as\n           the last of them goes inside too, so no date sits on both sides. The outside rows are all later rows.\n     site: the sites are put in name order, shuffled once with seed 7, and added to the inside one by one until\n           the inside holds at least 70% of the rows. The outside rows are every other site.\n\n3. The grades are fixed first. The whole engine (explorer, Judge, Decision) runs on the inside rows only, with\n   the same call the scorecard uses. Its grades and its Act / Watch / Ignore list are saved before the outside\n   rows are opened. Each side is cleaned on its own by the engine's cleaning (engine/common.py).\n\n4. The outside test, the same for every finding whatever its grade. The link is measured on the outside rows\n   with the Judge's own plain measurement (no adjustment): for a group, that group against everyone else with a\n   value; for a number column, the column itself; for a pair, the pair term the Judge named. The group, the pair\n   term and the direction are the ones fixed on the inside rows.\n     \"same direction\"  the link points the same way on the outside rows.\n     \"REPEATS\"         same direction, and one-sided p < 0.05 on the outside rows. THIS IS THE MAIN RESULT.\n     \"repeats and is big enough\"  repeats, and the odds ratio on the outside rows is 1.3 or more (or 0.77 or\n                       less), measured the way the Judge measures size: top quarter against bottom quarter for a\n                       number column (cut-offs from the inside rows), the group or the pair term otherwise.\n\n5. What cannot be tested is counted apart, never as a failure and never as a success:\n     - a finding the engine graded without naming a direction (grade ?, \"not enough data\");\n     - a finding about the split column itself (the date, or the site), and for a site split any group that\n       does not exist outside;\n     - a group the engine pooled from rare values (\"other (rare)\"): it is not one nameable group;\n     - a group or pair cell with fewer than 10 patients with the outcome, or fewer than 10 without, on the\n       outside rows;\n     - a model that cannot be fitted on the outside rows.\n   The shuffled (fake) columns the Judge adds are not real findings: they are left out and counted apart.\n\n6. The result is the share that repeats, per grade (A, B, C) and per decision (Act, Watch, Ignore), over all runs\n   together and per run, with a 95% Wilson interval. For comparison, the same share for what a usual analysis\n   would have trusted on the inside rows: p < 0.05, corrected p (q < 0.05), and the explorer's top 3.\n\n7. Whatever the rates are, they are reported.\n\nKnown limits, also written first. ist is used twice (time and country), so its findings are not independent\nacross those two runs. A repeat on later patients of the same trial or other sites of the same study is weaker\nthan a repeat in another hospital system. A link that repeats is still a link, not a proven cause. A grade C\nfinding can repeat (many are real but small, or explained by a third factor): the grades are about trust for a\ndecision, not only about repeating. Totals only: no row is written.",
+ "pooled": {
+  "Grade A": {
+   "findings": 36,
+   "tested": 34,
+   "same_direction": {
+    "k": 34,
+    "n": 34,
+    "share": 1.0,
+    "ci95": [
+     0.898,
+     1.0
+    ]
+   },
+   "repeats": {
+    "k": 32,
+    "n": 34,
+    "share": 0.941,
+    "ci95": [
+     0.809,
+     0.984
+    ]
+   },
+   "repeats_and_big": {
+    "k": 31,
+    "n": 34,
+    "share": 0.912,
+    "ci95": [
+     0.77,
+     0.97
+    ]
+   }
+  },
+  "Grade B": {
+   "findings": 23,
+   "tested": 22,
+   "same_direction": {
+    "k": 21,
+    "n": 22,
+    "share": 0.955,
+    "ci95": [
+     0.782,
+     0.992
+    ]
+   },
+   "repeats": {
+    "k": 19,
+    "n": 22,
+    "share": 0.864,
+    "ci95": [
+     0.667,
+     0.953
+    ]
+   },
+   "repeats_and_big": {
+    "k": 18,
+    "n": 22,
+    "share": 0.818,
+    "ci95": [
+     0.615,
+     0.927
+    ]
+   }
+  },
+  "Grade C": {
+   "findings": 166,
+   "tested": 150,
+   "same_direction": {
+    "k": 119,
+    "n": 150,
+    "share": 0.793,
+    "ci95": [
+     0.722,
+     0.85
+    ]
+   },
+   "repeats": {
+    "k": 73,
+    "n": 150,
+    "share": 0.487,
+    "ci95": [
+     0.408,
+     0.566
+    ]
+   },
+   "repeats_and_big": {
+    "k": 49,
+    "n": 150,
+    "share": 0.327,
+    "ci95": [
+     0.257,
+     0.405
+    ]
+   }
+  },
+  "Grade ?": {
+   "findings": 9,
+   "tested": 2,
+   "same_direction": {
+    "k": 2,
+    "n": 2,
+    "share": 1.0,
+    "ci95": [
+     0.342,
+     1.0
+    ]
+   },
+   "repeats": {
+    "k": 1,
+    "n": 2,
+    "share": 0.5,
+    "ci95": [
+     0.095,
+     0.905
+    ]
+   },
+   "repeats_and_big": {
+    "k": 0,
+    "n": 2,
+    "share": 0.0,
+    "ci95": [
+     0.0,
+     0.658
+    ]
+   }
+  },
+  "Act": {
+   "findings": 34,
+   "tested": 33,
+   "same_direction": {
+    "k": 33,
+    "n": 33,
+    "share": 1.0,
+    "ci95": [
+     0.896,
+     1.0
+    ]
+   },
+   "repeats": {
+    "k": 32,
+    "n": 33,
+    "share": 0.97,
+    "ci95": [
+     0.847,
+     0.995
+    ]
+   },
+   "repeats_and_big": {
+    "k": 31,
+    "n": 33,
+    "share": 0.939,
+    "ci95": [
+     0.804,
+     0.983
+    ]
+   }
+  },
+  "Watch": {
+   "findings": 27,
+   "tested": 25,
+   "same_direction": {
+    "k": 24,
+    "n": 25,
+    "share": 0.96,
+    "ci95": [
+     0.805,
+     0.993
+    ]
+   },
+   "repeats": {
+    "k": 20,
+    "n": 25,
+    "share": 0.8,
+    "ci95": [
+     0.609,
+     0.911
+    ]
+   },
+   "repeats_and_big": {
+    "k": 18,
+    "n": 25,
+    "share": 0.72,
+    "ci95": [
+     0.524,
+     0.857
+    ]
+   }
+  },
+  "Ignore": {
+   "findings": 173,
+   "tested": 150,
+   "same_direction": {
+    "k": 119,
+    "n": 150,
+    "share": 0.793,
+    "ci95": [
+     0.722,
+     0.85
+    ]
+   },
+   "repeats": {
+    "k": 73,
+    "n": 150,
+    "share": 0.487,
+    "ci95": [
+     0.408,
+     0.566
+    ]
+   },
+   "repeats_and_big": {
+    "k": 49,
+    "n": 150,
+    "share": 0.327,
+    "ci95": [
+     0.257,
+     0.405
+    ]
+   }
+  },
+  "p < 0.05": {
+   "findings": 165,
+   "tested": 149,
+   "same_direction": {
+    "k": 138,
+    "n": 149,
+    "share": 0.926,
+    "ci95": [
+     0.873,
+     0.958
+    ]
+   },
+   "repeats": {
+    "k": 115,
+    "n": 149,
+    "share": 0.772,
+    "ci95": [
+     0.698,
+     0.832
+    ]
+   },
+   "repeats_and_big": {
+    "k": 94,
+    "n": 149,
+    "share": 0.631,
+    "ci95": [
+     0.551,
+     0.704
+    ]
+   }
+  },
+  "corrected p (q < 0.05)": {
+   "findings": 147,
+   "tested": 135,
+   "same_direction": {
+    "k": 124,
+    "n": 135,
+    "share": 0.919,
+    "ci95": [
+     0.86,
+     0.954
+    ]
+   },
+   "repeats": {
+    "k": 108,
+    "n": 135,
+    "share": 0.8,
+    "ci95": [
+     0.725,
+     0.859
+    ]
+   },
+   "repeats_and_big": {
+    "k": 90,
+    "n": 135,
+    "share": 0.667,
+    "ci95": [
+     0.584,
+     0.741
+    ]
+   }
+  },
+  "explorer's top 3": {
+   "findings": 18,
+   "tested": 15,
+   "same_direction": {
+    "k": 15,
+    "n": 15,
+    "share": 1.0,
+    "ci95": [
+     0.796,
+     1.0
+    ]
+   },
+   "repeats": {
+    "k": 14,
+    "n": 15,
+    "share": 0.933,
+    "ci95": [
+     0.702,
+     0.988
+    ]
+   },
+   "repeats_and_big": {
+    "k": 14,
+    "n": 15,
+    "share": 0.933,
+    "ci95": [
+     0.702,
+     0.988
+    ]
+   }
+  },
+  "every finding": {
+   "findings": 234,
+   "tested": 208,
+   "same_direction": {
+    "k": 176,
+    "n": 208,
+    "share": 0.846,
+    "ci95": [
+     0.791,
+     0.889
+    ]
+   },
+   "repeats": {
+    "k": 125,
+    "n": 208,
+    "share": 0.601,
+    "ci95": [
+     0.533,
+     0.665
+    ]
+   },
+   "repeats_and_big": {
+    "k": 98,
+    "n": 208,
+    "share": 0.471,
+    "ci95": [
+     0.404,
+     0.539
+    ]
+   }
+  }
+ },
+ "by_split": {
+  "time": {
+   "Grade A": {
+    "findings": 17,
+    "tested": 17,
+    "same_direction": {
+     "k": 17,
+     "n": 17,
+     "share": 1.0,
+     "ci95": [
+      0.816,
+      1.0
+     ]
+    },
+    "repeats": {
+     "k": 16,
+     "n": 17,
+     "share": 0.941,
+     "ci95": [
+      0.73,
+      0.99
+     ]
+    },
+    "repeats_and_big": {
+     "k": 16,
+     "n": 17,
+     "share": 0.941,
+     "ci95": [
+      0.73,
+      0.99
+     ]
+    }
+   },
+   "Grade B": {
+    "findings": 11,
+    "tested": 11,
+    "same_direction": {
+     "k": 10,
+     "n": 11,
+     "share": 0.909,
+     "ci95": [
+      0.623,
+      0.984
+     ]
+    },
+    "repeats": {
+     "k": 10,
+     "n": 11,
+     "share": 0.909,
+     "ci95": [
+      0.623,
+      0.984
+     ]
+    },
+    "repeats_and_big": {
+     "k": 9,
+     "n": 11,
+     "share": 0.818,
+     "ci95": [
+      0.523,
+      0.949
+     ]
+    }
+   },
+   "Grade C": {
+    "findings": 99,
+    "tested": 94,
+    "same_direction": {
+     "k": 72,
+     "n": 94,
+     "share": 0.766,
+     "ci95": [
+      0.671,
+      0.84
+     ]
+    },
+    "repeats": {
+     "k": 45,
+     "n": 94,
+     "share": 0.479,
+     "ci95": [
+      0.381,
+      0.579
+     ]
+    },
+    "repeats_and_big": {
+     "k": 31,
+     "n": 94,
+     "share": 0.33,
+     "ci95": [
+      0.243,
+      0.43
+     ]
+    }
+   },
+   "Grade ?": {
+    "findings": 8,
+    "tested": 2,
+    "same_direction": {
+     "k": 2,
+     "n": 2,
+     "share": 1.0,
+     "ci95": [
+      0.342,
+      1.0
+     ]
+    },
+    "repeats": {
+     "k": 1,
+     "n": 2,
+     "share": 0.5,
+     "ci95": [
+      0.095,
+      0.905
+     ]
+    },
+    "repeats_and_big": {
+     "k": 0,
+     "n": 2,
+     "share": 0.0,
+     "ci95": [
+      0.0,
+      0.658
+     ]
+    }
+   },
+   "Act": {
+    "findings": 17,
+    "tested": 17,
+    "same_direction": {
+     "k": 17,
+     "n": 17,
+     "share": 1.0,
+     "ci95": [
+      0.816,
+      1.0
+     ]
+    },
+    "repeats": {
+     "k": 16,
+     "n": 17,
+     "share": 0.941,
+     "ci95": [
+      0.73,
+      0.99
+     ]
+    },
+    "repeats_and_big": {
+     "k": 16,
+     "n": 17,
+     "share": 0.941,
+     "ci95": [
+      0.73,
+      0.99
+     ]
+    }
+   },
+   "Watch": {
+    "findings": 13,
+    "tested": 13,
+    "same_direction": {
+     "k": 12,
+     "n": 13,
+     "share": 0.923,
+     "ci95": [
+      0.667,
+      0.986
+     ]
+    },
+    "repeats": {
+     "k": 11,
+     "n": 13,
+     "share": 0.846,
+     "ci95": [
+      0.578,
+      0.957
+     ]
+    },
+    "repeats_and_big": {
+     "k": 9,
+     "n": 13,
+     "share": 0.692,
+     "ci95": [
+      0.424,
+      0.873
+     ]
+    }
+   },
+   "Ignore": {
+    "findings": 105,
+    "tested": 94,
+    "same_direction": {
+     "k": 72,
+     "n": 94,
+     "share": 0.766,
+     "ci95": [
+      0.671,
+      0.84
+     ]
+    },
+    "repeats": {
+     "k": 45,
+     "n": 94,
+     "share": 0.479,
+     "ci95": [
+      0.381,
+      0.579
+     ]
+    },
+    "repeats_and_big": {
+     "k": 31,
+     "n": 94,
+     "share": 0.33,
+     "ci95": [
+      0.243,
+      0.43
+     ]
+    }
+   },
+   "p < 0.05": {
+    "findings": 84,
+    "tested": 81,
+    "same_direction": {
+     "k": 75,
+     "n": 81,
+     "share": 0.926,
+     "ci95": [
+      0.848,
+      0.966
+     ]
+    },
+    "repeats": {
+     "k": 65,
+     "n": 81,
+     "share": 0.802,
+     "ci95": [
+      0.703,
+      0.875
+     ]
+    },
+    "repeats_and_big": {
+     "k": 54,
+     "n": 81,
+     "share": 0.667,
+     "ci95": [
+      0.559,
+      0.76
+     ]
+    }
+   },
+   "corrected p (q < 0.05)": {
+    "findings": 73,
+    "tested": 72,
+    "same_direction": {
+     "k": 66,
+     "n": 72,
+     "share": 0.917,
+     "ci95": [
+      0.83,
+      0.961
+     ]
+    },
+    "repeats": {
+     "k": 60,
+     "n": 72,
+     "share": 0.833,
+     "ci95": [
+      0.731,
+      0.902
+     ]
+    },
+    "repeats_and_big": {
+     "k": 52,
+     "n": 72,
+     "share": 0.722,
+     "ci95": [
+      0.61,
+      0.812
+     ]
+    }
+   },
+   "explorer's top 3": {
+    "findings": 9,
+    "tested": 8,
+    "same_direction": {
+     "k": 8,
+     "n": 8,
+     "share": 1.0,
+     "ci95": [
+      0.676,
+      1.0
+     ]
+    },
+    "repeats": {
+     "k": 7,
+     "n": 8,
+     "share": 0.875,
+     "ci95": [
+      0.529,
+      0.978
+     ]
+    },
+    "repeats_and_big": {
+     "k": 7,
+     "n": 8,
+     "share": 0.875,
+     "ci95": [
+      0.529,
+      0.978
+     ]
+    }
+   },
+   "every finding": {
+    "findings": 135,
+    "tested": 124,
+    "same_direction": {
+     "k": 101,
+     "n": 124,
+     "share": 0.815,
+     "ci95": [
+      0.737,
+      0.873
+     ]
+    },
+    "repeats": {
+     "k": 72,
+     "n": 124,
+     "share": 0.581,
+     "ci95": [
+      0.493,
+      0.664
+     ]
+    },
+    "repeats_and_big": {
+     "k": 56,
+     "n": 124,
+     "share": 0.452,
+     "ci95": [
+      0.367,
+      0.539
+     ]
+    }
+   }
+  },
+  "site": {
+   "Grade A": {
+    "findings": 19,
+    "tested": 17,
+    "same_direction": {
+     "k": 17,
+     "n": 17,
+     "share": 1.0,
+     "ci95": [
+      0.816,
+      1.0
+     ]
+    },
+    "repeats": {
+     "k": 16,
+     "n": 17,
+     "share": 0.941,
+     "ci95": [
+      0.73,
+      0.99
+     ]
+    },
+    "repeats_and_big": {
+     "k": 15,
+     "n": 17,
+     "share": 0.882,
+     "ci95": [
+      0.657,
+      0.967
+     ]
+    }
+   },
+   "Grade B": {
+    "findings": 12,
+    "tested": 11,
+    "same_direction": {
+     "k": 11,
+     "n": 11,
+     "share": 1.0,
+     "ci95": [
+      0.741,
+      1.0
+     ]
+    },
+    "repeats": {
+     "k": 9,
+     "n": 11,
+     "share": 0.818,
+     "ci95": [
+      0.523,
+      0.949
+     ]
+    },
+    "repeats_and_big": {
+     "k": 9,
+     "n": 11,
+     "share": 0.818,
+     "ci95": [
+      0.523,
+      0.949
+     ]
+    }
+   },
+   "Grade C": {
+    "findings": 67,
+    "tested": 56,
+    "same_direction": {
+     "k": 47,
+     "n": 56,
+     "share": 0.839,
+     "ci95": [
+      0.722,
+      0.913
+     ]
+    },
+    "repeats": {
+     "k": 28,
+     "n": 56,
+     "share": 0.5,
+     "ci95": [
+      0.373,
+      0.627
+     ]
+    },
+    "repeats_and_big": {
+     "k": 18,
+     "n": 56,
+     "share": 0.321,
+     "ci95": [
+      0.214,
+      0.452
+     ]
+    }
+   },
+   "Grade ?": {
+    "findings": 1,
+    "tested": 0,
+    "same_direction": {
+     "k": 0,
+     "n": 0,
+     "share": null,
+     "ci95": null
+    },
+    "repeats": {
+     "k": 0,
+     "n": 0,
+     "share": null,
+     "ci95": null
+    },
+    "repeats_and_big": {
+     "k": 0,
+     "n": 0,
+     "share": null,
+     "ci95": null
+    }
+   },
+   "Act": {
+    "findings": 17,
+    "tested": 16,
+    "same_direction": {
+     "k": 16,
+     "n": 16,
+     "share": 1.0,
+     "ci95": [
+      0.806,
+      1.0
+     ]
+    },
+    "repeats": {
+     "k": 16,
+     "n": 16,
+     "share": 1.0,
+     "ci95": [
+      0.806,
+      1.0
+     ]
+    },
+    "repeats_and_big": {
+     "k": 15,
+     "n": 16,
+     "share": 0.938,
+     "ci95": [
+      0.717,
+      0.989
+     ]
+    }
+   },
+   "Watch": {
+    "findings": 14,
+    "tested": 12,
+    "same_direction": {
+     "k": 12,
+     "n": 12,
+     "share": 1.0,
+     "ci95": [
+      0.758,
+      1.0
+     ]
+    },
+    "repeats": {
+     "k": 9,
+     "n": 12,
+     "share": 0.75,
+     "ci95": [
+      0.468,
+      0.911
+     ]
+    },
+    "repeats_and_big": {
+     "k": 9,
+     "n": 12,
+     "share": 0.75,
+     "ci95": [
+      0.468,
+      0.911
+     ]
+    }
+   },
+   "Ignore": {
+    "findings": 68,
+    "tested": 56,
+    "same_direction": {
+     "k": 47,
+     "n": 56,
+     "share": 0.839,
+     "ci95": [
+      0.722,
+      0.913
+     ]
+    },
+    "repeats": {
+     "k": 28,
+     "n": 56,
+     "share": 0.5,
+     "ci95": [
+      0.373,
+      0.627
+     ]
+    },
+    "repeats_and_big": {
+     "k": 18,
+     "n": 56,
+     "share": 0.321,
+     "ci95": [
+      0.214,
+      0.452
+     ]
+    }
+   },
+   "p < 0.05": {
+    "findings": 81,
+    "tested": 68,
+    "same_direction": {
+     "k": 63,
+     "n": 68,
+     "share": 0.926,
+     "ci95": [
+      0.839,
+      0.968
+     ]
+    },
+    "repeats": {
+     "k": 50,
+     "n": 68,
+     "share": 0.735,
+     "ci95": [
+      0.62,
+      0.826
+     ]
+    },
+    "repeats_and_big": {
+     "k": 40,
+     "n": 68,
+     "share": 0.588,
+     "ci95": [
+      0.47,
+      0.697
+     ]
+    }
+   },
+   "corrected p (q < 0.05)": {
+    "findings": 74,
+    "tested": 63,
+    "same_direction": {
+     "k": 58,
+     "n": 63,
+     "share": 0.921,
+     "ci95": [
+      0.827,
+      0.966
+     ]
+    },
+    "repeats": {
+     "k": 48,
+     "n": 63,
+     "share": 0.762,
+     "ci95": [
+      0.644,
+      0.85
+     ]
+    },
+    "repeats_and_big": {
+     "k": 38,
+     "n": 63,
+     "share": 0.603,
+     "ci95": [
+      0.48,
+      0.715
+     ]
+    }
+   },
+   "explorer's top 3": {
+    "findings": 9,
+    "tested": 7,
+    "same_direction": {
+     "k": 7,
+     "n": 7,
+     "share": 1.0,
+     "ci95": [
+      0.646,
+      1.0
+     ]
+    },
+    "repeats": {
+     "k": 7,
+     "n": 7,
+     "share": 1.0,
+     "ci95": [
+      0.646,
+      1.0
+     ]
+    },
+    "repeats_and_big": {
+     "k": 7,
+     "n": 7,
+     "share": 1.0,
+     "ci95": [
+      0.646,
+      1.0
+     ]
+    }
+   },
+   "every finding": {
+    "findings": 99,
+    "tested": 84,
+    "same_direction": {
+     "k": 75,
+     "n": 84,
+     "share": 0.893,
+     "ci95": [
+      0.809,
+      0.943
+     ]
+    },
+    "repeats": {
+     "k": 53,
+     "n": 84,
+     "share": 0.631,
+     "ci95": [
+      0.524,
+      0.726
+     ]
+    },
+    "repeats_and_big": {
+     "k": 42,
+     "n": 84,
+     "share": 0.5,
+     "ci95": [
+      0.395,
+      0.605
+     ]
+    }
+   }
+  }
+ },
+ "not_tested": {
+  "too few outside rows in the group": 3,
+  "about the split column itself": 13,
+  "a group pooled from rare values": 2,
+  "the engine named no direction (not enough data)": 6,
+  "too few outside rows in the pair cell": 2
+ },
+ "shuffled_columns": {
+  "C": 18
+ },
+ "runs": [
+  {
+   "run": "ist_time",
+   "set": "ist",
+   "split": "time",
+   "split_column": "randomised_month",
+   "outcome": "dead_14d",
+   "span": {
+    "inside": "1991-01-01 to 1995-07-01",
+    "outside": "1995-08-01 to 1996-05-01"
+   },
+   "rows_inside": 13735,
+   "rows_outside": 5700,
+   "outcome_rate_inside": 0.0932,
+   "outcome_rate_outside": 0.0879,
+   "grades": {
+    "A": 6,
+    "B": 5,
+    "C": 30,
+    "?": 1
+   },
+   "shuffled_columns": {
+    "shuffled_RCONSC": "C",
+    "shuffled_COUNTRY": "C",
+    "shuffled_STYPE": "C"
+   },
+   "top3": [
+    "RCONSC",
+    "COUNTRY",
+    "STYPE"
+   ],
+   "results": {
+    "Grade A": {
+     "findings": 6,
+     "tested": 6,
+     "same_direction": {
+      "k": 6,
+      "n": 6,
+      "share": 1.0,
+      "ci95": [
+       0.61,
+       1.0
+      ]
+     },
+     "repeats": {
+      "k": 6,
+      "n": 6,
+      "share": 1.0,
+      "ci95": [
+       0.61,
+       1.0
+      ]
+     },
+     "repeats_and_big": {
+      "k": 6,
+      "n": 6,
+      "share": 1.0,
+      "ci95": [
+       0.61,
+       1.0
+      ]
+     }
+    },
+    "Grade B": {
+     "findings": 5,
+     "tested": 5,
+     "same_direction": {
+      "k": 5,
+      "n": 5,
+      "share": 1.0,
+      "ci95": [
+       0.566,
+       1.0
+      ]
+     },
+     "repeats": {
+      "k": 5,
+      "n": 5,
+      "share": 1.0,
+      "ci95": [
+       0.566,
+       1.0
+      ]
+     },
+     "repeats_and_big": {
+      "k": 5,
+      "n": 5,
+      "share": 1.0,
+      "ci95": [
+       0.566,
+       1.0
+      ]
+     }
+    },
+    "Grade C": {
+     "findings": 27,
+     "tested": 22,
+     "same_direction": {
+      "k": 18,
+      "n": 22,
+      "share": 0.818,
+      "ci95": [
+       0.615,
+       0.927
+      ]
+     },
+     "repeats": {
+      "k": 10,
+      "n": 22,
+      "share": 0.455,
+      "ci95": [
+       0.269,
+       0.653
+      ]
+     },
+     "repeats_and_big": {
+      "k": 9,
+      "n": 22,
+      "share": 0.409,
+      "ci95": [
+       0.233,
+       0.613
+      ]
+     }
+    },
+    "Grade ?": {
+     "findings": 1,
+     "tested": 0,
+     "same_direction": {
+      "k": 0,
+      "n": 0,
+      "share": null,
+      "ci95": null
+     },
+     "repeats": {
+      "k": 0,
+      "n": 0,
+      "share": null,
+      "ci95": null
+     },
+     "repeats_and_big": {
+      "k": 0,
+      "n": 0,
+      "share": null,
+      "ci95": null
+     }
+    },
+    "Act": {
+     "findings": 6,
+     "tested": 6,
+     "same_direction": {
+      "k": 6,
+      "n": 6,
+      "share": 1.0,
+      "ci95": [
+       0.61,
+       1.0
+      ]
+     },
+     "repeats": {
+      "k": 6,
+      "n": 6,
+      "share": 1.0,
+      "ci95": [
+       0.61,
+       1.0
+      ]
+     },
+     "repeats_and_big": {
+      "k": 6,
+      "n": 6,
+      "share": 1.0,
+      "ci95": [
+       0.61,
+       1.0
+      ]
+     }
+    },
+    "Watch": {
+     "findings": 5,
+     "tested": 5,
+     "same_direction": {
+      "k": 5,
+      "n": 5,
+      "share": 1.0,
+      "ci95": [
+       0.566,
+       1.0
+      ]
+     },
+     "repeats": {
+      "k": 5,
+      "n": 5,
+      "share": 1.0,
+      "ci95": [
+       0.566,
+       1.0
+      ]
+     },
+     "repeats_and_big": {
+      "k": 5,
+      "n": 5,
+      "share": 1.0,
+      "ci95": [
+       0.566,
+       1.0
+      ]
+     }
+    },
+    "Ignore": {
+     "findings": 28,
+     "tested": 22,
+     "same_direction": {
+      "k": 18,
+      "n": 22,
+      "share": 0.818,
+      "ci95": [
+       0.615,
+       0.927
+      ]
+     },
+     "repeats": {
+      "k": 10,
+      "n": 22,
+      "share": 0.455,
+      "ci95": [
+       0.269,
+       0.653
+      ]
+     },
+     "repeats_and_big": {
+      "k": 9,
+      "n": 22,
+      "share": 0.409,
+      "ci95": [
+       0.233,
+       0.613
+      ]
+     }
+    },
+    "p < 0.05": {
+     "findings": 25,
+     "tested": 22,
+     "same_direction": {
+      "k": 22,
+      "n": 22,
+      "share": 1.0,
+      "ci95": [
+       0.851,
+       1.0
+      ]
+     },
+     "repeats": {
+      "k": 20,
+      "n": 22,
+      "share": 0.909,
+      "ci95": [
+       0.722,
+       0.975
+      ]
+     },
+     "repeats_and_big": {
+      "k": 19,
+      "n": 22,
+      "share": 0.864,
+      "ci95": [
+       0.667,
+       0.953
+      ]
+     }
+    },
+    "corrected p (q < 0.05)": {
+     "findings": 21,
+     "tested": 20,
+     "same_direction": {
+      "k": 20,
+      "n": 20,
+      "share": 1.0,
+      "ci95": [
+       0.839,
+       1.0
+      ]
+     },
+     "repeats": {
+      "k": 19,
+      "n": 20,
+      "share": 0.95,
+      "ci95": [
+       0.764,
+       0.991
+      ]
+     },
+     "repeats_and_big": {
+      "k": 18,
+      "n": 20,
+      "share": 0.9,
+      "ci95": [
+       0.699,
+       0.972
+      ]
+     }
+    },
+    "explorer's top 3": {
+     "findings": 3,
+     "tested": 2,
+     "same_direction": {
+      "k": 2,
+      "n": 2,
+      "share": 1.0,
+      "ci95": [
+       0.342,
+       1.0
+      ]
+     },
+     "repeats": {
+      "k": 2,
+      "n": 2,
+      "share": 1.0,
+      "ci95": [
+       0.342,
+       1.0
+      ]
+     },
+     "repeats_and_big": {
+      "k": 2,
+      "n": 2,
+      "share": 1.0,
+      "ci95": [
+       0.342,
+       1.0
+      ]
+     }
+    },
+    "every finding": {
+     "findings": 39,
+     "tested": 33,
+     "same_direction": {
+      "k": 29,
+      "n": 33,
+      "share": 0.879,
+      "ci95": [
+       0.727,
+       0.952
+      ]
+     },
+     "repeats": {
+      "k": 21,
+      "n": 33,
+      "share": 0.636,
+      "ci95": [
+       0.466,
+       0.778
+      ]
+     },
+     "repeats_and_big": {
+      "k": 20,
+      "n": 33,
+      "share": 0.606,
+      "ci95": [
+       0.437,
+       0.753
+      ]
+     }
+    }
+   },
+   "findings": [
+    {
+     "finding": "RDELAY",
+     "kind": "main",
+     "grade": "A",
+     "decision": "Act",
+     "p_inside": 0.0,
+     "q_inside": 0.0,
+     "tested": true,
+     "rows_outside": 5700,
+     "same_direction": true,
+     "repeats": true,
+     "repeats_and_big": true,
+     "p_one_sided_outside": 1e-06,
+     "odds_ratio_inside": 0.809,
+     "odds_ratio_outside": 0.79,
+     "size_odds_ratio_outside": 0.525
+    },
+    {
+     "finding": "RCONSC",
+     "kind": "main",
+     "grade": "A",
+     "decision": "Act",
+     "p_inside": 0.0,
+     "q_inside": 0.0,
+     "tested": true,
+     "rows_outside": 5700,
+     "same_direction": true,
+     "repeats": true,
+     "repeats_and_big": true,
+     "p_one_sided_outside": 0.0,
+     "odds_ratio_inside": 15.63,
+     "odds_ratio_outside": 14.991,
+     "size_odds_ratio_outside": 14.991
+    },
+    {
+     "finding": "AGE",
+     "kind": "main",
+     "grade": "A",
+     "decision": "Act",
+     "p_inside": 0.0,
+     "q_inside": 0.0,
+     "tested": true,
+     "rows_outside": 5700,
+     "same_direction": true,
+     "repeats": true,
+     "repeats_and_big": true,
+     "p_one_sided_outside": 0.0,
+     "odds_ratio_inside": 1.663,
+     "odds_ratio_outside": 1.573,
+     "size_odds_ratio_outside": 3.042
+    },
+    {
+     "finding": "RATRIAL",
+     "kind": "main",
+     "grade": "A",
+     "decision": "Act",
+     "p_inside": 0.0,
+     "q_inside": 0.0,
+     "tested": true,
+     "rows_outside": 5700,
+     "same_direction": true,
+     "repeats": true,
+     "repeats_and_big": true,
+     "p_one_sided_outside": 0.0,
+     "odds_ratio_inside": 2.608,
+     "odds_ratio_outside": 2.221,
+     "size_odds_ratio_outside": 2.221
+    },
+    {
+     "finding": "RDEF3",
+     "kind": "main",
+     "grade": "A",
+     "decision": "Act",
+     "p_inside": 0.0,
+     "q_inside": 0.0,
+     "tested": true,
+     "rows_outside": 5700,
+     "same_direction": true,
+     "repeats": true,
+     "repeats_and_big": true,
+     "p_one_sided_outside": 0.0,
+     "odds_ratio_inside": 0.333,
+     "odds_ratio_outside": 0.31,
+     "size_odds_ratio_outside": 0.31
+    },
+    {
+     "finding": "RDEF4",
+     "kind": "main",
+     "grade": "A",
+     "decision": "Act",
+     "p_inside": 0.0,
+     "q_inside": 0.0,
+     "tested": true,
+     "rows_outside": 5700,
+     "same_direction": true,
+     "repeats": true,
+     "repeats_and_big": true,
+     "p_one_sided_outside": 0.0,
+     "odds_ratio_inside": 6.282,
+     "odds_ratio_outside": 7.268,
+     "size_odds_ratio_outside": 7.268
+    },
+    {
+     "finding": "RDEF5",
+     "kind": "main",
+     "grade": "B",
+     "decision": "Watch",
+     "p_inside": 0.0,
+     "q_inside": 0.0,
+     "tested": true,
+     "rows_outside": 5700,
+     "same_direction": true,
+     "repeats": true,
+     "repeats_and_big": true,
+     "p_one_sided_outside": 0.0,
+     "odds_ratio_inside": 0.195,
+     "odds_ratio_outside": 0.208,
+     "size_odds_ratio_outside": 0.208
+    },
+    {
+     "finding": "RDEF6",
+     "kind": "main",
+     "grade": "B",
+     "decision": "Watch",
+     "p_inside": 0.0,
+     "q_inside": 0.0,
+     "tested": true,
+     "rows_outside": 5700,
+     "same_direction": true,
+     "repeats": true,
+     "repeats_and_big": true,
+     "p_one_sided_outside": 0.0,
+     "odds_ratio_inside": 0.216,
+     "odds_ratio_outside": 0.209,
+     "size_odds_ratio_outside": 0.209
+    },
+    {
+     "finding": "RDEF7",
+     "kind": "main",
+     "grade": "B",
+     "decision": "Watch",
+     "p_inside": 0.0,
+     "q_inside": 0.0,
+     "tested": true,
+     "rows_outside": 5700,
+     "same_direction": true,
+     "repeats": true,
+     "repeats_and_big": true,
+     "p_one_sided_outside": 0.0,
+     "odds_ratio_inside": 3.866,
+     "odds_ratio_outside": 2.883,
+     "size_odds_ratio_outside": 2.883
+    },
+    {
+     "finding": "STYPE",
+     "kind": "main",
+     "grade": "B",
+     "decision": "Watch",
+     "p_inside": 0.0,
+     "q_inside": 0.0,
+     "tested": true,
+     "rows_outside": 5700,
+     "same_direction": true,
+     "repeats": true,
+     "repeats_and_big": true,
+     "p_one_sided_outside": 0.0,
+     "odds_ratio_inside": 0.195,
+     "odds_ratio_outside": 0.125,
+     "size_odds_ratio_outside": 0.125
+    },
+    {
+     "finding": "AGE x RDEF5",
+     "kind": "pair",
+     "grade": "B",
+     "decision": "Watch",
+     "p_inside": 0.0001,
+     "q_inside": 0.0005,
+     "tested": true,
+     "rows_outside": 5700,
+     "same_direction": true,
+     "repeats": true,
+     "repeats_and_big": true,
+     "p_one_sided_outside": 5.7e-05,
+     "odds_ratio_inside": 0.661,
+     "odds_ratio_outside": 0.624,
+     "size_odds_ratio_outside": 0.624
+    },
+    {
+     "finding": "RVISINF",
+     "kind": "main",
+     "grade": "C",
+     "decision": "Ignore",
+     "p_inside": 0.0,
+     "q_inside": 0.0,
+     "tested": true,
+     "rows_outside": 5700,
+     "same_direction": true,
+     "repeats": true,
+     "repeats_and_big": true,
+     "p_one_sided_outside": 3.4e-05,
+     "odds_ratio_inside": 1.474,
+     "odds_ratio_outside": 1.462,
+     "size_odds_ratio_outside": 1.462
+    },
+    {
+     "finding": "RDEF1",
+     "kind": "main",
+     "grade": "C",
+     "decision": "Ignore",
+     "p_inside": 0.0,
+     "q_inside": 0.0,
+     "tested": true,
+     "rows_outside": 5700,
+     "same_direction": true,
+     "repeats": true,
+     "repeats_and_big": true,
+     "p_one_sided_outside": 0.000666,
+     "odds_ratio_inside": 3.723,
+     "odds_ratio_outside": 2.64,
+     "size_odds_ratio_outside": 2.64
+    },
+    {
+     "finding": "RDEF2",
+     "kind": "main",
+     "grade": "C",
+     "decision": "Ignore",
+     "p_inside": 0.0,
+     "q_inside": 0.0,
+     "tested": true,
+     "rows_outside": 5700,
+     "same_direction": true,
+     "repeats": true,
+     "repeats_and_big": true,
+     "p_one_sided_outside": 0.0,
+     "odds_ratio_inside": 0.355,
+     "odds_ratio_outside": 0.309,
+     "size_odds_ratio_outside": 0.309
+    },
+    {
+     "finding": "RDEF8",
+     "kind": "main",
+     "grade": "C",
+     "decision": "Ignore",
+     "p_inside": 0.0,
+     "q_inside": 0.0,
+     "tested": true,
+     "rows_outside": 5700,
+     "same_direction": true,
+     "repeats": true,
+     "repeats_and_big": true,
+     "p_one_sided_outside": 0.0,
+     "odds_ratio_inside": 3.193,
+     "odds_ratio_outside": 3.325,
+     "size_odds_ratio_outside": 3.325
+    },
+    {
+     "finding": "COUNTRY",
+     "kind": "main",
+     "grade": "C",
+     "decision": "Ignore",
+     "p_inside": 0.0,
+     "q_inside": 0.0,
+     "tested": false,
+     "why_not": "too few outside rows in the group"
+    },
+    {
+     "finding": "SEX",
+     "kind": "main",
+     "grade": "C",
+     "decision": "Ignore",
+     "p_inside": 0.0011,
+     "q_inside": 0.0038,
+     "tested": true,
+     "rows_outside": 5700,
+     "same_direction": true,
+     "repeats": true,
+     "repeats_and_big": false,
+     "p_one_sided_outside": 0.006724,
+     "odds_ratio_inside": 1.23,
+     "odds_ratio_outside": 1.26,
+     "size_odds_ratio_outside": 1.26
+    },
+    {
+     "finding": "RSLEEP",
+     "kind": "main",
+     "grade": "C",
+     "decision": "Ignore",
+     "p_inside": 0.0237,
+     "q_inside": 0.0766,
+     "tested": true,
+     "rows_outside": 5700,
+     "same_direction": true,
+     "repeats": false,
+     "repeats_and_big": false,
+     "p_one_sided_outside": 0.422014,
+     "odds_ratio_inside": 0.857,
+     "odds_ratio_outside": 0.98,
+     "size_odds_ratio_outside": 0.98
+    },
+    {
+     "finding": "RASP3",
+     "kind": "main",
+     "grade": "C",
+     "decision": "Ignore",
+     "p_inside": 0.0691,
+     "q_inside": 0.1888,
+     "tested": true,
+     "rows_outside": 5700,
+     "same_direction": true,
+     "repeats": false,
+     "repeats_and_big": false,
+     "p_one_sided_outside": 0.07902,
+     "odds_ratio_inside": 1.155,
+     "odds_ratio_outside": 1.183,
+     "size_odds_ratio_outside": 1.183
+    },
+    {
+     "finding": "RXHEP",
+     "kind": "main",
+     "grade": "C",
+     "decision": "Ignore",
+     "p_inside": 0.1892,
+     "q_inside": 0.4479,
+     "tested": true,
+     "rows_outside": 5700,
+     "same_direction": false,
+     "repeats": false,
+     "repeats_and_big": false,
+     "p_one_sided_outside": 0.764059,
+     "odds_ratio_inside": 0.991,
+     "odds_ratio_outside": 1.08,
+     "size_odds_ratio_outside": 1.08
+    },
+    {
+     "finding": "RXASP",
+     "kind": "main",
+     "grade": "C",
+     "decision": "Ignore",
+     "p_inside": 0.226,
+     "q_inside": 0.5175,
+     "tested": true,
+     "rows_outside": 5700,
+     "same_direction": false,
+     "repeats": false,
+     "repeats_and_big": false,
+     "p_one_sided_outside": 0.552554,
+     "odds_ratio_inside": 0.933,
+     "odds_ratio_outside": 1.012,
+     "size_odds_ratio_outside": 1.012
+    },
+    {
+     "finding": "RSBP",
+     "kind": "main",
+     "grade": "C",
+     "decision": "Ignore",
+     "p_inside": 0.3264,
+     "q_inside": 0.7241,
+     "tested": true,
+     "rows_outside": 5700,
+     "same_direction": true,
+     "repeats": false,
+     "repeats_and_big": false,
+     "p_one_sided_outside": 0.360491,
+     "odds_ratio_inside": 0.939,
+     "odds_ratio_outside": 0.983,
+     "size_odds_ratio_outside": 0.982
+    },
+    {
+     "finding": "RCT",
+     "kind": "main",
+     "grade": "C",
+     "decision": "Ignore",
+     "p_inside": 0.3439,
+     "q_inside": 0.7399,
+     "tested": true,
+     "rows_outside": 5700,
+     "same_direction": true,
+     "repeats": false,
+     "repeats_and_big": false,
+     "p_one_sided_outside": 0.08513,
+     "odds_ratio_inside": 0.916,
+     "odds_ratio_outside": 0.868,
+     "size_odds_ratio_outside": 0.868
+    },
+    {
+     "finding": "RHEP24",
+     "kind": "main",
+     "grade": "C",
+     "decision": "Ignore",
+     "p_inside": 0.906,
+     "q_inside": 1.0,
+     "tested": true,
+     "rows_outside": 5700,
+     "same_direction": false,
+     "repeats": false,
+     "repeats_and_big": false,
+     "p_one_sided_outside": 0.530226,
+     "odds_ratio_inside": 0.966,
+     "odds_ratio_outside": 0.978,
+     "size_odds_ratio_outside": 0.978
+    },
+    {
+     "finding": "randomised_month",
+     "kind": "main",
+     "grade": "C",
+     "decision": "Ignore",
+     "p_inside": 0.7083,
+     "q_inside": 1.0,
+     "tested": false,
+     "why_not": "about the split column itself"
+    },
+    {
+     "finding": "RCONSC x RDEF6",
+     "kind": "pair",
+     "grade": "C",
+     "decision": "Ignore",
+     "p_inside": 0.0,
+     "q_inside": 0.0001,
+     "tested": true,
+     "rows_outside": 5700,
+     "same_direction": true,
+     "repeats": true,
+     "repeats_and_big": true,
+     "p_one_sided_outside": 0.000469,
+     "odds_ratio_inside": 0.543,
+     "odds_ratio_outside": 0.434,
+     "size_odds_ratio_outside": 0.434
+    },
+    {
+     "finding": "AGE x RDEF1",
+     "kind": "pair",
+     "grade": "C",
+     "decision": "Ignore",
+     "p_inside": 0.0002,
+     "q_inside": 0.0007,
+     "tested": true,
+     "rows_outside": 5700,
+     "same_direction": true,
+     "repeats": false,
+     "repeats_and_big": false,
+     "p_one_sided_outside": 0.276257,
+     "odds_ratio_inside": 0.582,
+     "odds_ratio_outside": 0.779,
+     "size_odds_ratio_outside": 0.779
+    },
+    {
+     "finding": "RCONSC x RDEF5",
+     "kind": "pair",
+     "grade": "C",
+     "decision": "Ignore",
+     "p_inside": 0.0008,
+     "q_inside": 0.0029,
+     "tested": true,
+     "rows_outside": 5700,
+     "same_direction": true,
+     "repeats": true,
+     "repeats_and_big": true,
+     "p_one_sided_outside": 0.001505,
+     "odds_ratio_inside": 0.586,
+     "odds_ratio_outside": 0.466,
+     "size_odds_ratio_outside": 0.466
+    },
+    {
+     "finding": "RCONSC x AGE",
+     "kind": "pair",
+     "grade": "C",
+     "decision": "Ignore",
+     "p_inside": 0.005,
+     "q_inside": 0.0167,
+     "tested": true,
+     "rows_outside": 5700,
+     "same_direction": true,
+     "repeats": true,
+     "repeats_and_big": true,
+     "p_one_sided_outside": 0.003096,
+     "odds_ratio_inside": 0.812,
+     "odds_ratio_outside": 0.731,
+     "size_odds_ratio_outside": 0.731
+    },
+    {
+     "finding": "AGE x RDEF6",
+     "kind": "pair",
+     "grade": "C",
+     "decision": "Ignore",
+     "p_inside": 0.0434,
+     "q_inside": 0.134,
+     "tested": true,
+     "rows_outside": 5700,
+     "same_direction": true,
+     "repeats": true,
+     "repeats_and_big": true,
+     "p_one_sided_outside": 3.3e-05,
+     "odds_ratio_inside": 0.769,
+     "odds_ratio_outside": 0.618,
+     "size_odds_ratio_outside": 0.618
+    },
+    {
+     "finding": "STYPE x COUNTRY",
+     "kind": "pair",
+     "grade": "C",
+     "decision": "Ignore",
+     "p_inside": 0.0479,
+     "q_inside": 0.1359,
+     "tested": false,
+     "why_not": "a group pooled from rare values"
+    },
+    {
+     "finding": "AGE x COUNTRY",
+     "kind": "pair",
+     "grade": "C",
+     "decision": "Ignore",
+     "p_inside": 0.0471,
+     "q_inside": 0.1359,
+     "tested": false,
+     "why_not": "a group pooled from rare values"
+    },
+    {
+     "finding": "RCONSC x RDEF1",
+     "kind": "pair",
+     "grade": "C",
+     "decision": "Ignore",
+     "p_inside": 0.0767,
+     "q_inside": 0.2017,
+     "tested": true,
+     "rows_outside": 5700,
+     "same_direction": true,
+     "repeats": false,
+     "repeats_and_big": false,
+     "p_one_sided_outside": 0.058683,
+     "odds_ratio_inside": 1.403,
+     "odds_ratio_outside": 1.604,
+     "size_odds_ratio_outside": 1.604
+    },
+    {
+     "finding": "AGE x STYPE",
+     "kind": "pair",
+     "grade": "C",
+     "decision": "Ignore",
+     "p_inside": 0.0879,
+     "q_inside": 0.2229,
+     "tested": true,
+     "rows_outside": 5700,
+     "same_direction": true,
+     "repeats": false,
+     "repeats_and_big": false,
+     "p_one_sided_outside": 0.291002,
+     "odds_ratio_inside": 0.856,
+     "odds_ratio_outside": 0.938,
+     "size_odds_ratio_outside": 0.938
+    },
+    {
+     "finding": "RCONSC x RDEF3",
+     "kind": "pair",
+     "grade": "C",
+     "decision": "Ignore",
+     "p_inside": 0.1124,
+     "q_inside": 0.2752,
+     "tested": true,
+     "rows_outside": 5700,
+     "same_direction": false,
+     "repeats": false,
+     "repeats_and_big": false,
+     "p_one_sided_outside": 0.646248,
+     "odds_ratio_inside": 1.462,
+     "odds_ratio_outside": 0.879,
+     "size_odds_ratio_outside": 0.879
+    },
+    {
+     "finding": "AGE x RDEF3",
+     "kind": "pair",
+     "grade": "C",
+     "decision": "Ignore",
+     "p_inside": 0.483,
+     "q_inside": 1.0,
+     "tested": true,
+     "rows_outside": 5700,
+     "same_direction": true,
+     "repeats": false,
+     "repeats_and_big": false,
+     "p_one_sided_outside": 0.447967,
+     "odds_ratio_inside": 1.013,
+     "odds_ratio_outside": 1.024,
+     "size_odds_ratio_outside": 1.024
+    },
+    {
+     "finding": "AGE x RATRIAL",
+     "kind": "pair",
+     "grade": "C",
+     "decision": "Ignore",
+     "p_inside": 0.5016,
+     "q_inside": 1.0,
+     "tested": true,
+     "rows_outside": 5700,
+     "same_direction": true,
+     "repeats": true,
+     "repeats_and_big": true,
+     "p_one_sided_outside": 0.006092,
+     "odds_ratio_inside": 0.911,
+     "odds_ratio_outside": 0.719,
+     "size_odds_ratio_outside": 0.719
+    },
+    {
+     "finding": "AGE x randomised_month",
+     "kind": "pair",
+     "grade": "C",
+     "decision": "Ignore",
+     "p_inside": 0.7034,
+     "q_inside": 1.0,
+     "tested": false,
+     "why_not": "about the split column itself"
+    },
+    {
+     "finding": "RCONSC x randomised_month",
+     "kind": "pair",
+     "grade": "?",
+     "decision": "Ignore",
+     "p_inside": null,
+     "q_inside": null,
+     "tested": false,
+     "why_not": "the engine named no direction (not enough data)"
+    }
+   ]
+  },
+  {
+   "run": "crash2_time",
+   "set": "crash2",
+   "split": "time",
+   "split_column": "randomised_date",
+   "outcome": "died",
+   "span": {
+    "inside": "2005-05-19 to 2009-01-01",
+    "outside": "2009-01-02 to 2010-01-23"
+   },
+   "rows_inside": 14159,
+   "rows_outside": 6048,
+   "outcome_rate_inside": 0.1556,
+   "outcome_rate_outside": 0.146,
+   "grades": {
+    "A": 5,
+    "B": 2,
+    "C": 22,
+    "?": 1
+   },
+   "shuffled_columns": {
+    "shuffled_gcs": "C",
+    "shuffled_sbp": "C",
+    "shuffled_rr": "C"
+   },
+   "top3": [
+    "gcs",
+    "sbp",
+    "rr"
+   ],
+   "results": {
+    "Grade A": {
+     "findings": 5,
+     "tested": 5,
+     "same_direction": {
+      "k": 5,
+      "n": 5,
+      "share": 1.0,
+      "ci95": [
+       0.566,
+       1.0
+      ]
+     },
+     "repeats": {
+      "k": 4,
+      "n": 5,
+      "share": 0.8,
+      "ci95": [
+       0.376,
+       0.964
+      ]
+     },
+     "repeats_and_big": {
+      "k": 4,
+      "n": 5,
+      "share": 0.8,
+      "ci95": [
+       0.376,
+       0.964
+      ]
+     }
+    },
+    "Grade B": {
+     "findings": 2,
+     "tested": 2,
+     "same_direction": {
+      "k": 2,
+      "n": 2,
+      "share": 1.0,
+      "ci95": [
+       0.342,
+       1.0
+      ]
+     },
+     "repeats": {
+      "k": 2,
+      "n": 2,
+      "share": 1.0,
+      "ci95": [
+       0.342,
+       1.0
+      ]
+     },
+     "repeats_and_big": {
+      "k": 2,
+      "n": 2,
+      "share": 1.0,
+      "ci95": [
+       0.342,
+       1.0
+      ]
+     }
+    },
+    "Grade C": {
+     "findings": 19,
+     "tested": 19,
+     "same_direction": {
+      "k": 11,
+      "n": 19,
+      "share": 0.579,
+      "ci95": [
+       0.363,
+       0.769
+      ]
+     },
+     "repeats": {
+      "k": 9,
+      "n": 19,
+      "share": 0.474,
+      "ci95": [
+       0.273,
+       0.683
+      ]
+     },
+     "repeats_and_big": {
+      "k": 4,
+      "n": 19,
+      "share": 0.211,
+      "ci95": [
+       0.085,
+       0.433
+      ]
+     }
+    },
+    "Grade ?": {
+     "findings": 1,
+     "tested": 1,
+     "same_direction": {
+      "k": 1,
+      "n": 1,
+      "share": 1.0,
+      "ci95": [
+       0.207,
+       1.0
+      ]
+     },
+     "repeats": {
+      "k": 0,
+      "n": 1,
+      "share": 0.0,
+      "ci95": [
+       0.0,
+       0.793
+      ]
+     },
+     "repeats_and_big": {
+      "k": 0,
+      "n": 1,
+      "share": 0.0,
+      "ci95": [
+       0.0,
+       0.793
+      ]
+     }
+    },
+    "Act": {
+     "findings": 5,
+     "tested": 5,
+     "same_direction": {
+      "k": 5,
+      "n": 5,
+      "share": 1.0,
+      "ci95": [
+       0.566,
+       1.0
+      ]
+     },
+     "repeats": {
+      "k": 4,
+      "n": 5,
+      "share": 0.8,
+      "ci95": [
+       0.376,
+       0.964
+      ]
+     },
+     "repeats_and_big": {
+      "k": 4,
+      "n": 5,
+      "share": 0.8,
+      "ci95": [
+       0.376,
+       0.964
+      ]
+     }
+    },
+    "Watch": {
+     "findings": 3,
+     "tested": 3,
+     "same_direction": {
+      "k": 3,
+      "n": 3,
+      "share": 1.0,
+      "ci95": [
+       0.439,
+       1.0
+      ]
+     },
+     "repeats": {
+      "k": 2,
+      "n": 3,
+      "share": 0.667,
+      "ci95": [
+       0.208,
+       0.939
+      ]
+     },
+     "repeats_and_big": {
+      "k": 2,
+      "n": 3,
+      "share": 0.667,
+      "ci95": [
+       0.208,
+       0.939
+      ]
+     }
+    },
+    "Ignore": {
+     "findings": 19,
+     "tested": 19,
+     "same_direction": {
+      "k": 11,
+      "n": 19,
+      "share": 0.579,
+      "ci95": [
+       0.363,
+       0.769
+      ]
+     },
+     "repeats": {
+      "k": 9,
+      "n": 19,
+      "share": 0.474,
+      "ci95": [
+       0.273,
+       0.683
+      ]
+     },
+     "repeats_and_big": {
+      "k": 4,
+      "n": 19,
+      "share": 0.211,
+      "ci95": [
+       0.085,
+       0.433
+      ]
+     }
+    },
+    "p < 0.05": {
+     "findings": 21,
+     "tested": 21,
+     "same_direction": {
+      "k": 18,
+      "n": 21,
+      "share": 0.857,
+      "ci95": [
+       0.654,
+       0.95
+      ]
+     },
+     "repeats": {
+      "k": 14,
+      "n": 21,
+      "share": 0.667,
+      "ci95": [
+       0.454,
+       0.828
+      ]
+     },
+     "repeats_and_big": {
+      "k": 10,
+      "n": 21,
+      "share": 0.476,
+      "ci95": [
+       0.283,
+       0.676
+      ]
+     }
+    },
+    "corrected p (q < 0.05)": {
+     "findings": 21,
+     "tested": 21,
+     "same_direction": {
+      "k": 18,
+      "n": 21,
+      "share": 0.857,
+      "ci95": [
+       0.654,
+       0.95
+      ]
+     },
+     "repeats": {
+      "k": 14,
+      "n": 21,
+      "share": 0.667,
+      "ci95": [
+       0.454,
+       0.828
+      ]
+     },
+     "repeats_and_big": {
+      "k": 10,
+      "n": 21,
+      "share": 0.476,
+      "ci95": [
+       0.283,
+       0.676
+      ]
+     }
+    },
+    "explorer's top 3": {
+     "findings": 3,
+     "tested": 3,
+     "same_direction": {
+      "k": 3,
+      "n": 3,
+      "share": 1.0,
+      "ci95": [
+       0.439,
+       1.0
+      ]
+     },
+     "repeats": {
+      "k": 2,
+      "n": 3,
+      "share": 0.667,
+      "ci95": [
+       0.208,
+       0.939
+      ]
+     },
+     "repeats_and_big": {
+      "k": 2,
+      "n": 3,
+      "share": 0.667,
+      "ci95": [
+       0.208,
+       0.939
+      ]
+     }
+    },
+    "every finding": {
+     "findings": 27,
+     "tested": 27,
+     "same_direction": {
+      "k": 19,
+      "n": 27,
+      "share": 0.704,
+      "ci95": [
+       0.515,
+       0.841
+      ]
+     },
+     "repeats": {
+      "k": 15,
+      "n": 27,
+      "share": 0.556,
+      "ci95": [
+       0.373,
+       0.724
+      ]
+     },
+     "repeats_and_big": {
+      "k": 10,
+      "n": 27,
+      "share": 0.37,
+      "ci95": [
+       0.215,
+       0.558
+      ]
+     }
+    }
+   },
+   "findings": [
+    {
+     "finding": "age",
+     "kind": "main",
+     "grade": "A",
+     "decision": "Act",
+     "p_inside": 0.0,
+     "q_inside": 0.0,
+     "tested": true,
+     "rows_outside": 6048,
+     "same_direction": true,
+     "repeats": true,
+     "repeats_and_big": true,
+     "p_one_sided_outside": 0.0,
+     "odds_ratio_inside": 1.31,
+     "odds_ratio_outside": 1.265,
+     "size_odds_ratio_outside": 1.753
+    },
+    {
+     "finding": "sbp",
+     "kind": "main",
+     "grade": "A",
+     "decision": "Act",
+     "p_inside": 0.0,
+     "q_inside": 0.0,
+     "tested": true,
+     "rows_outside": 6048,
+     "same_direction": true,
+     "repeats": true,
+     "repeats_and_big": true,
+     "p_one_sided_outside": 0.0,
+     "odds_ratio_inside": 0.658,
+     "odds_ratio_outside": 0.682,
+     "size_odds_ratio_outside": 0.302
+    },
+    {
+     "finding": "rr",
+     "kind": "main",
+     "grade": "A",
+     "decision": "Act",
+     "p_inside": 0.0,
+     "q_inside": 0.0,
+     "tested": true,
+     "rows_outside": 6048,
+     "same_direction": true,
+     "repeats": false,
+     "repeats_and_big": false,
+     "p_one_sided_outside": 0.165081,
+     "odds_ratio_inside": 1.258,
+     "odds_ratio_outside": 1.035,
+     "size_odds_ratio_outside": 1.365
+    },
+    {
+     "finding": "gcsmotor",
+     "kind": "main",
+     "grade": "A",
+     "decision": "Act",
+     "p_inside": 0.0,
+     "q_inside": 0.0,
+     "tested": true,
+     "rows_outside": 6048,
+     "same_direction": true,
+     "repeats": true,
+     "repeats_and_big": true,
+     "p_one_sided_outside": 0.0,
+     "odds_ratio_inside": 0.554,
+     "odds_ratio_outside": 0.545,
+     "size_odds_ratio_outside": 0.208
+    },
+    {
+     "finding": "gcs",
+     "kind": "main",
+     "grade": "A",
+     "decision": "Act",
+     "p_inside": 0.0,
+     "q_inside": 0.0,
+     "tested": true,
+     "rows_outside": 6048,
+     "same_direction": true,
+     "repeats": true,
+     "repeats_and_big": true,
+     "p_one_sided_outside": 0.0,
+     "odds_ratio_inside": 0.362,
+     "odds_ratio_outside": 0.374,
+     "size_odds_ratio_outside": 0.128
+    },
+    {
+     "finding": "cc",
+     "kind": "main",
+     "grade": "B",
+     "decision": "Watch",
+     "p_inside": 0.0,
+     "q_inside": 0.0,
+     "tested": true,
+     "rows_outside": 6048,
+     "same_direction": true,
+     "repeats": true,
+     "repeats_and_big": true,
+     "p_one_sided_outside": 0.0,
+     "odds_ratio_inside": 1.395,
+     "odds_ratio_outside": 1.483,
+     "size_odds_ratio_outside": 2.817
+    },
+    {
+     "finding": "hr",
+     "kind": "main",
+     "grade": "B",
+     "decision": "Watch",
+     "p_inside": 0.0,
+     "q_inside": 0.0,
+     "tested": true,
+     "rows_outside": 6048,
+     "same_direction": true,
+     "repeats": true,
+     "repeats_and_big": true,
+     "p_one_sided_outside": 0.0,
+     "odds_ratio_inside": 1.333,
+     "odds_ratio_outside": 1.32,
+     "size_odds_ratio_outside": 2.384
+    },
+    {
+     "finding": "injurytype",
+     "kind": "main",
+     "grade": "C",
+     "decision": "Ignore",
+     "p_inside": 0.0,
+     "q_inside": 0.0,
+     "tested": true,
+     "rows_outside": 6048,
+     "same_direction": true,
+     "repeats": true,
+     "repeats_and_big": true,
+     "p_one_sided_outside": 1e-05,
+     "odds_ratio_inside": 0.529,
+     "odds_ratio_outside": 0.71,
+     "size_odds_ratio_outside": 0.71
+    },
+    {
+     "finding": "gcseye",
+     "kind": "main",
+     "grade": "C",
+     "decision": "Ignore",
+     "p_inside": 0.0,
+     "q_inside": 0.0,
+     "tested": true,
+     "rows_outside": 6048,
+     "same_direction": true,
+     "repeats": true,
+     "repeats_and_big": true,
+     "p_one_sided_outside": 0.0,
+     "odds_ratio_inside": 0.518,
+     "odds_ratio_outside": 0.521,
+     "size_odds_ratio_outside": 0.178
+    },
+    {
+     "finding": "gcsverbal",
+     "kind": "main",
+     "grade": "C",
+     "decision": "Ignore",
+     "p_inside": 0.0,
+     "q_inside": 0.0,
+     "tested": true,
+     "rows_outside": 6048,
+     "same_direction": true,
+     "repeats": true,
+     "repeats_and_big": true,
+     "p_one_sided_outside": 0.0,
+     "odds_ratio_inside": 0.497,
+     "odds_ratio_outside": 0.491,
+     "size_odds_ratio_outside": 0.154
+    },
+    {
+     "finding": "sex",
+     "kind": "main",
+     "grade": "C",
+     "decision": "Ignore",
+     "p_inside": 0.0108,
+     "q_inside": 0.0309,
+     "tested": true,
+     "rows_outside": 6047,
+     "same_direction": false,
+     "repeats": false,
+     "repeats_and_big": false,
+     "p_one_sided_outside": 0.943345,
+     "odds_ratio_inside": 1.167,
+     "odds_ratio_outside": 0.853,
+     "size_odds_ratio_outside": 0.853
+    },
+    {
+     "finding": "injurytime",
+     "kind": "main",
+     "grade": "C",
+     "decision": "Ignore",
+     "p_inside": 0.9284,
+     "q_inside": 1.0,
+     "tested": true,
+     "rows_outside": 6048,
+     "same_direction": false,
+     "repeats": false,
+     "repeats_and_big": false,
+     "p_one_sided_outside": 0.720479,
+     "odds_ratio_inside": 0.993,
+     "odds_ratio_outside": 0.976,
+     "size_odds_ratio_outside": 0.944
+    },
+    {
+     "finding": "sbp x gcs",
+     "kind": "pair",
+     "grade": "C",
+     "decision": "Ignore",
+     "p_inside": 0.0,
+     "q_inside": 0.0,
+     "tested": true,
+     "rows_outside": 6048,
+     "same_direction": true,
+     "repeats": true,
+     "repeats_and_big": true,
+     "p_one_sided_outside": 0.0,
+     "odds_ratio_inside": 0.79,
+     "odds_ratio_outside": 0.763,
+     "size_odds_ratio_outside": 0.763
+    },
+    {
+     "finding": "sbp x gcseye",
+     "kind": "pair",
+     "grade": "C",
+     "decision": "Ignore",
+     "p_inside": 0.0,
+     "q_inside": 0.0,
+     "tested": true,
+     "rows_outside": 6048,
+     "same_direction": true,
+     "repeats": true,
+     "repeats_and_big": false,
+     "p_one_sided_outside": 0.0,
+     "odds_ratio_inside": 0.838,
+     "odds_ratio_outside": 0.799,
+     "size_odds_ratio_outside": 0.799
+    },
+    {
+     "finding": "injurytype x sbp",
+     "kind": "pair",
+     "grade": "C",
+     "decision": "Ignore",
+     "p_inside": 0.0,
+     "q_inside": 0.0,
+     "tested": true,
+     "rows_outside": 6048,
+     "same_direction": true,
+     "repeats": false,
+     "repeats_and_big": false,
+     "p_one_sided_outside": 0.314869,
+     "odds_ratio_inside": 0.712,
+     "odds_ratio_outside": 0.942,
+     "size_odds_ratio_outside": 0.942
+    },
+    {
+     "finding": "sbp x gcsverbal",
+     "kind": "pair",
+     "grade": "C",
+     "decision": "Ignore",
+     "p_inside": 0.0,
+     "q_inside": 0.0,
+     "tested": true,
+     "rows_outside": 6048,
+     "same_direction": true,
+     "repeats": true,
+     "repeats_and_big": false,
+     "p_one_sided_outside": 0.0,
+     "odds_ratio_inside": 0.838,
+     "odds_ratio_outside": 0.803,
+     "size_odds_ratio_outside": 0.803
+    },
+    {
+     "finding": "rr x gcs",
+     "kind": "pair",
+     "grade": "C",
+     "decision": "Ignore",
+     "p_inside": 0.0,
+     "q_inside": 0.0001,
+     "tested": true,
+     "rows_outside": 6048,
+     "same_direction": true,
+     "repeats": true,
+     "repeats_and_big": false,
+     "p_one_sided_outside": 0.0,
+     "odds_ratio_inside": 1.127,
+     "odds_ratio_outside": 1.164,
+     "size_odds_ratio_outside": 1.164
+    },
+    {
+     "finding": "sbp x gcsmotor",
+     "kind": "pair",
+     "grade": "C",
+     "decision": "Ignore",
+     "p_inside": 0.0004,
+     "q_inside": 0.0016,
+     "tested": true,
+     "rows_outside": 6048,
+     "same_direction": true,
+     "repeats": true,
+     "repeats_and_big": false,
+     "p_one_sided_outside": 2e-06,
+     "odds_ratio_inside": 0.921,
+     "odds_ratio_outside": 0.861,
+     "size_odds_ratio_outside": 0.861
+    },
+    {
+     "finding": "sbp x rr",
+     "kind": "pair",
+     "grade": "C",
+     "decision": "Ignore",
+     "p_inside": 0.0015,
+     "q_inside": 0.0052,
+     "tested": true,
+     "rows_outside": 6048,
+     "same_direction": false,
+     "repeats": false,
+     "repeats_and_big": false,
+     "p_one_sided_outside": 0.830645,
+     "odds_ratio_inside": 1.097,
+     "odds_ratio_outside": 0.967,
+     "size_odds_ratio_outside": 0.967
+    },
+    {
+     "finding": "hr x gcsmotor",
+     "kind": "pair",
+     "grade": "C",
+     "decision": "Ignore",
+     "p_inside": 0.0027,
+     "q_inside": 0.0085,
+     "tested": true,
+     "rows_outside": 6048,
+     "same_direction": false,
+     "repeats": false,
+     "repeats_and_big": false,
+     "p_one_sided_outside": 0.987258,
+     "odds_ratio_inside": 0.952,
+     "odds_ratio_outside": 1.069,
+     "size_odds_ratio_outside": 1.069
+    },
+    {
+     "finding": "age x hr",
+     "kind": "pair",
+     "grade": "C",
+     "decision": "Ignore",
+     "p_inside": 0.0094,
+     "q_inside": 0.0281,
+     "tested": true,
+     "rows_outside": 6048,
+     "same_direction": true,
+     "repeats": false,
+     "repeats_and_big": false,
+     "p_one_sided_outside": 0.09368,
+     "odds_ratio_inside": 0.913,
+     "odds_ratio_outside": 0.959,
+     "size_odds_ratio_outside": 0.959
+    },
+    {
+     "finding": "injurytime x hr",
+     "kind": "pair",
+     "grade": "C",
+     "decision": "Ignore",
+     "p_inside": 0.0817,
+     "q_inside": 0.2131,
+     "tested": true,
+     "rows_outside": 6048,
+     "same_direction": false,
+     "repeats": false,
+     "repeats_and_big": false,
+     "p_one_sided_outside": 0.812081,
+     "odds_ratio_inside": 0.979,
+     "odds_ratio_outside": 1.036,
+     "size_odds_ratio_outside": 1.036
+    },
+    {
+     "finding": "age x rr",
+     "kind": "pair",
+     "grade": "C",
+     "decision": "Ignore",
+     "p_inside": 0.1348,
+     "q_inside": 0.3234,
+     "tested": true,
+     "rows_outside": 6048,
+     "same_direction": false,
+     "repeats": false,
+     "repeats_and_big": false,
+     "p_one_sided_outside": 0.978287,
+     "odds_ratio_inside": 1.0,
+     "odds_ratio_outside": 0.937,
+     "size_odds_ratio_outside": 0.937
+    },
+    {
+     "finding": "hr x gcsverbal",
+     "kind": "pair",
+     "grade": "C",
+     "decision": "Ignore",
+     "p_inside": 0.1484,
+     "q_inside": 0.3424,
+     "tested": true,
+     "rows_outside": 6048,
+     "same_direction": false,
+     "repeats": false,
+     "repeats_and_big": false,
+     "p_one_sided_outside": 0.998756,
+     "odds_ratio_inside": 0.979,
+     "odds_ratio_outside": 1.109,
+     "size_odds_ratio_outside": 1.109
+    },
+    {
+     "finding": "hr x gcseye",
+     "kind": "pair",
+     "grade": "C",
+     "decision": "Ignore",
+     "p_inside": 0.3167,
+     "q_inside": 0.7037,
+     "tested": true,
+     "rows_outside": 6048,
+     "same_direction": false,
+     "repeats": false,
+     "repeats_and_big": false,
+     "p_one_sided_outside": 0.999736,
+     "odds_ratio_inside": 0.99,
+     "odds_ratio_outside": 1.124,
+     "size_odds_ratio_outside": 1.124
+    },
+    {
+     "finding": "rr x hr",
+     "kind": "pair",
+     "grade": "C",
+     "decision": "Ignore",
+     "p_inside": 0.4773,
+     "q_inside": 0.9875,
+     "tested": true,
+     "rows_outside": 6048,
+     "same_direction": true,
+     "repeats": true,
+     "repeats_and_big": false,
+     "p_one_sided_outside": 0.032956,
+     "odds_ratio_inside": 1.036,
+     "odds_ratio_outside": 1.052,
+     "size_odds_ratio_outside": 1.052
+    },
+    {
+     "finding": "injurytype x gcs",
+     "kind": "pair",
+     "grade": "?",
+     "decision": "Watch",
+     "p_inside": 0.0017,
+     "q_inside": 0.0055,
+     "tested": true,
+     "rows_outside": 6048,
+     "same_direction": true,
+     "repeats": false,
+     "repeats_and_big": false,
+     "p_one_sided_outside": 0.411734,
+     "odds_ratio_inside": 0.806,
+     "odds_ratio_outside": 0.976,
+     "size_odds_ratio_outside": 0.976
+    }
+   ]
+  },
+  {
+   "run": "rhc_time",
+   "set": "rhc",
+   "split": "time",
+   "split_column": "admitted_date",
+   "outcome": "dead_30d",
+   "span": {
+    "inside": "1989-06-11 to 1992-12-06",
+    "outside": "1992-12-07 to 1994-01-23"
+   },
+   "rows_inside": 4016,
+   "rows_outside": 1719,
+   "outcome_rate_inside": 0.3446,
+   "outcome_rate_outside": 0.3106,
+   "grades": {
+    "A": 6,
+    "B": 4,
+    "C": 56,
+    "?": 6
+   },
+   "shuffled_columns": {
+    "shuffled_adld3p": "C",
+    "shuffled_surv2md1": "C",
+    "shuffled_dnr1": "C"
+   },
+   "top3": [
+    "adld3p",
+    "surv2md1",
+    "dnr1"
+   ],
+   "results": {
+    "Grade A": {
+     "findings": 6,
+     "tested": 6,
+     "same_direction": {
+      "k": 6,
+      "n": 6,
+      "share": 1.0,
+      "ci95": [
+       0.61,
+       1.0
+      ]
+     },
+     "repeats": {
+      "k": 6,
+      "n": 6,
+      "share": 1.0,
+      "ci95": [
+       0.61,
+       1.0
+      ]
+     },
+     "repeats_and_big": {
+      "k": 6,
+      "n": 6,
+      "share": 1.0,
+      "ci95": [
+       0.61,
+       1.0
+      ]
+     }
+    },
+    "Grade B": {
+     "findings": 4,
+     "tested": 4,
+     "same_direction": {
+      "k": 3,
+      "n": 4,
+      "share": 0.75,
+      "ci95": [
+       0.301,
+       0.954
+      ]
+     },
+     "repeats": {
+      "k": 3,
+      "n": 4,
+      "share": 0.75,
+      "ci95": [
+       0.301,
+       0.954
+      ]
+     },
+     "repeats_and_big": {
+      "k": 2,
+      "n": 4,
+      "share": 0.5,
+      "ci95": [
+       0.15,
+       0.85
+      ]
+     }
+    },
+    "Grade C": {
+     "findings": 53,
+     "tested": 53,
+     "same_direction": {
+      "k": 43,
+      "n": 53,
+      "share": 0.811,
+      "ci95": [
+       0.686,
+       0.894
+      ]
+     },
+     "repeats": {
+      "k": 26,
+      "n": 53,
+      "share": 0.491,
+      "ci95": [
+       0.361,
+       0.621
+      ]
+     },
+     "repeats_and_big": {
+      "k": 18,
+      "n": 53,
+      "share": 0.34,
+      "ci95": [
+       0.227,
+       0.474
+      ]
+     }
+    },
+    "Grade ?": {
+     "findings": 6,
+     "tested": 1,
+     "same_direction": {
+      "k": 1,
+      "n": 1,
+      "share": 1.0,
+      "ci95": [
+       0.207,
+       1.0
+      ]
+     },
+     "repeats": {
+      "k": 1,
+      "n": 1,
+      "share": 1.0,
+      "ci95": [
+       0.207,
+       1.0
+      ]
+     },
+     "repeats_and_big": {
+      "k": 0,
+      "n": 1,
+      "share": 0.0,
+      "ci95": [
+       0.0,
+       0.793
+      ]
+     }
+    },
+    "Act": {
+     "findings": 6,
+     "tested": 6,
+     "same_direction": {
+      "k": 6,
+      "n": 6,
+      "share": 1.0,
+      "ci95": [
+       0.61,
+       1.0
+      ]
+     },
+     "repeats": {
+      "k": 6,
+      "n": 6,
+      "share": 1.0,
+      "ci95": [
+       0.61,
+       1.0
+      ]
+     },
+     "repeats_and_big": {
+      "k": 6,
+      "n": 6,
+      "share": 1.0,
+      "ci95": [
+       0.61,
+       1.0
+      ]
+     }
+    },
+    "Watch": {
+     "findings": 5,
+     "tested": 5,
+     "same_direction": {
+      "k": 4,
+      "n": 5,
+      "share": 0.8,
+      "ci95": [
+       0.376,
+       0.964
+      ]
+     },
+     "repeats": {
+      "k": 4,
+      "n": 5,
+      "share": 0.8,
+      "ci95": [
+       0.376,
+       0.964
+      ]
+     },
+     "repeats_and_big": {
+      "k": 2,
+      "n": 5,
+      "share": 0.4,
+      "ci95": [
+       0.118,
+       0.769
+      ]
+     }
+    },
+    "Ignore": {
+     "findings": 58,
+     "tested": 53,
+     "same_direction": {
+      "k": 43,
+      "n": 53,
+      "share": 0.811,
+      "ci95": [
+       0.686,
+       0.894
+      ]
+     },
+     "repeats": {
+      "k": 26,
+      "n": 53,
+      "share": 0.491,
+      "ci95": [
+       0.361,
+       0.621
+      ]
+     },
+     "repeats_and_big": {
+      "k": 18,
+      "n": 53,
+      "share": 0.34,
+      "ci95": [
+       0.227,
+       0.474
+      ]
+     }
+    },
+    "p < 0.05": {
+     "findings": 38,
+     "tested": 38,
+     "same_direction": {
+      "k": 35,
+      "n": 38,
+      "share": 0.921,
+      "ci95": [
+       0.792,
+       0.973
+      ]
+     },
+     "repeats": {
+      "k": 31,
+      "n": 38,
+      "share": 0.816,
+      "ci95": [
+       0.666,
+       0.908
+      ]
+     },
+     "repeats_and_big": {
+      "k": 25,
+      "n": 38,
+      "share": 0.658,
+      "ci95": [
+       0.499,
+       0.788
+      ]
+     }
+    },
+    "corrected p (q < 0.05)": {
+     "findings": 31,
+     "tested": 31,
+     "same_direction": {
+      "k": 28,
+      "n": 31,
+      "share": 0.903,
+      "ci95": [
+       0.751,
+       0.967
+      ]
+     },
+     "repeats": {
+      "k": 27,
+      "n": 31,
+      "share": 0.871,
+      "ci95": [
+       0.711,
+       0.949
+      ]
+     },
+     "repeats_and_big": {
+      "k": 24,
+      "n": 31,
+      "share": 0.774,
+      "ci95": [
+       0.602,
+       0.886
+      ]
+     }
+    },
+    "explorer's top 3": {
+     "findings": 3,
+     "tested": 3,
+     "same_direction": {
+      "k": 3,
+      "n": 3,
+      "share": 1.0,
+      "ci95": [
+       0.439,
+       1.0
+      ]
+     },
+     "repeats": {
+      "k": 3,
+      "n": 3,
+      "share": 1.0,
+      "ci95": [
+       0.439,
+       1.0
+      ]
+     },
+     "repeats_and_big": {
+      "k": 3,
+      "n": 3,
+      "share": 1.0,
+      "ci95": [
+       0.439,
+       1.0
+      ]
+     }
+    },
+    "every finding": {
+     "findings": 69,
+     "tested": 64,
+     "same_direction": {
+      "k": 53,
+      "n": 64,
+      "share": 0.828,
+      "ci95": [
+       0.718,
+       0.901
+      ]
+     },
+     "repeats": {
+      "k": 36,
+      "n": 64,
+      "share": 0.562,
+      "ci95": [
+       0.441,
+       0.677
+      ]
+     },
+     "repeats_and_big": {
+      "k": 26,
+      "n": 64,
+      "share": 0.406,
+      "ci95": [
+       0.295,
+       0.529
+      ]
+     }
+    }
+   },
+   "findings": [
+    {
+     "finding": "cat1",
+     "kind": "main",
+     "grade": "A",
+     "decision": "Act",
+     "p_inside": 0.0,
+     "q_inside": 0.0,
+     "tested": true,
+     "rows_outside": 1719,
+     "same_direction": true,
+     "repeats": true,
+     "repeats_and_big": true,
+     "p_one_sided_outside": 0.0,
+     "odds_ratio_inside": 4.332,
+     "odds_ratio_outside": 4.302,
+     "size_odds_ratio_outside": 4.302
+    },
+    {
+     "finding": "surv2md1",
+     "kind": "main",
+     "grade": "A",
+     "decision": "Act",
+     "p_inside": 0.0,
+     "q_inside": 0.0,
+     "tested": true,
+     "rows_outside": 1719,
+     "same_direction": true,
+     "repeats": true,
+     "repeats_and_big": true,
+     "p_one_sided_outside": 0.0,
+     "odds_ratio_inside": 0.398,
+     "odds_ratio_outside": 0.439,
+     "size_odds_ratio_outside": 0.101
+    },
+    {
+     "finding": "aps1",
+     "kind": "main",
+     "grade": "A",
+     "decision": "Act",
+     "p_inside": 0.0,
+     "q_inside": 0.0,
+     "tested": true,
+     "rows_outside": 1719,
+     "same_direction": true,
+     "repeats": true,
+     "repeats_and_big": true,
+     "p_one_sided_outside": 0.0,
+     "odds_ratio_inside": 1.654,
+     "odds_ratio_outside": 1.607,
+     "size_odds_ratio_outside": 2.869
+    },
+    {
+     "finding": "bili1",
+     "kind": "main",
+     "grade": "A",
+     "decision": "Act",
+     "p_inside": 0.0,
+     "q_inside": 0.0,
+     "tested": true,
+     "rows_outside": 1719,
+     "same_direction": true,
+     "repeats": true,
+     "repeats_and_big": true,
+     "p_one_sided_outside": 0.0,
+     "odds_ratio_inside": 1.439,
+     "odds_ratio_outside": 1.528,
+     "size_odds_ratio_outside": 1.407
+    },
+    {
+     "finding": "dnr1",
+     "kind": "main",
+     "grade": "A",
+     "decision": "Act",
+     "p_inside": 0.0,
+     "q_inside": 0.0,
+     "tested": true,
+     "rows_outside": 1719,
+     "same_direction": true,
+     "repeats": true,
+     "repeats_and_big": true,
+     "p_one_sided_outside": 0.0,
+     "odds_ratio_inside": 4.015,
+     "odds_ratio_outside": 2.908,
+     "size_odds_ratio_outside": 2.908
+    },
+    {
+     "finding": "hema",
+     "kind": "main",
+     "grade": "A",
+     "decision": "Act",
+     "p_inside": 0.0,
+     "q_inside": 0.0,
+     "tested": true,
+     "rows_outside": 1719,
+     "same_direction": true,
+     "repeats": true,
+     "repeats_and_big": true,
+     "p_one_sided_outside": 0.005051,
+     "odds_ratio_inside": 2.194,
+     "odds_ratio_outside": 2.098,
+     "size_odds_ratio_outside": 2.098
+    },
+    {
+     "finding": "swang1",
+     "kind": "main",
+     "grade": "B",
+     "decision": "Watch",
+     "p_inside": 0.0,
+     "q_inside": 0.0,
+     "tested": true,
+     "rows_outside": 1719,
+     "same_direction": true,
+     "repeats": true,
+     "repeats_and_big": false,
+     "p_one_sided_outside": 0.047402,
+     "odds_ratio_inside": 1.464,
+     "odds_ratio_outside": 1.197,
+     "size_odds_ratio_outside": 1.197
+    },
+    {
+     "finding": "adld3p",
+     "kind": "main",
+     "grade": "B",
+     "decision": "Watch",
+     "p_inside": 0.0,
+     "q_inside": 0.0,
+     "tested": true,
+     "rows_outside": 1719,
+     "same_direction": true,
+     "repeats": true,
+     "repeats_and_big": true,
+     "p_one_sided_outside": 5e-06,
+     "odds_ratio_inside": 0.65,
+     "odds_ratio_outside": 0.575,
+     "size_odds_ratio_outside": 0.168
+    },
+    {
+     "finding": "pafi1",
+     "kind": "main",
+     "grade": "B",
+     "decision": "Watch",
+     "p_inside": 0.0001,
+     "q_inside": 0.0004,
+     "tested": true,
+     "rows_outside": 1719,
+     "same_direction": false,
+     "repeats": false,
+     "repeats_and_big": false,
+     "p_one_sided_outside": 0.722517,
+     "odds_ratio_inside": 0.863,
+     "odds_ratio_outside": 1.032,
+     "size_odds_ratio_outside": 0.954
+    },
+    {
+     "finding": "das2d3pc",
+     "kind": "main",
+     "grade": "B",
+     "decision": "Watch",
+     "p_inside": 0.0087,
+     "q_inside": 0.0271,
+     "tested": true,
+     "rows_outside": 1719,
+     "same_direction": true,
+     "repeats": true,
+     "repeats_and_big": true,
+     "p_one_sided_outside": 8.5e-05,
+     "odds_ratio_inside": 0.891,
+     "odds_ratio_outside": 0.817,
+     "size_odds_ratio_outside": 0.542
+    },
+    {
+     "finding": "ca",
+     "kind": "main",
+     "grade": "C",
+     "decision": "Ignore",
+     "p_inside": 0.0,
+     "q_inside": 0.0,
+     "tested": true,
+     "rows_outside": 1719,
+     "same_direction": true,
+     "repeats": true,
+     "repeats_and_big": true,
+     "p_one_sided_outside": 1e-06,
+     "odds_ratio_inside": 0.562,
+     "odds_ratio_outside": 0.575,
+     "size_odds_ratio_outside": 0.575
+    },
+    {
+     "finding": "malighx",
+     "kind": "main",
+     "grade": "C",
+     "decision": "Ignore",
+     "p_inside": 0.0,
+     "q_inside": 0.0,
+     "tested": true,
+     "rows_outside": 1719,
+     "same_direction": true,
+     "repeats": true,
+     "repeats_and_big": true,
+     "p_one_sided_outside": 3e-06,
+     "odds_ratio_inside": 1.725,
+     "odds_ratio_outside": 1.715,
+     "size_odds_ratio_outside": 1.715
+    },
+    {
+     "finding": "age",
+     "kind": "main",
+     "grade": "C",
+     "decision": "Ignore",
+     "p_inside": 0.0,
+     "q_inside": 0.0,
+     "tested": true,
+     "rows_outside": 1719,
+     "same_direction": true,
+     "repeats": true,
+     "repeats_and_big": true,
+     "p_one_sided_outside": 0.000174,
+     "odds_ratio_inside": 1.243,
+     "odds_ratio_outside": 1.22,
+     "size_odds_ratio_outside": 1.627
+    },
+    {
+     "finding": "scoma1",
+     "kind": "main",
+     "grade": "C",
+     "decision": "Ignore",
+     "p_inside": 0.0,
+     "q_inside": 0.0,
+     "tested": true,
+     "rows_outside": 1719,
+     "same_direction": true,
+     "repeats": true,
+     "repeats_and_big": true,
+     "p_one_sided_outside": 0.0,
+     "odds_ratio_inside": 1.6,
+     "odds_ratio_outside": 1.606,
+     "size_odds_ratio_outside": 2.662
+    },
+    {
+     "finding": "meanbp1",
+     "kind": "main",
+     "grade": "C",
+     "decision": "Ignore",
+     "p_inside": 0.0,
+     "q_inside": 0.0,
+     "tested": true,
+     "rows_outside": 1719,
+     "same_direction": true,
+     "repeats": true,
+     "repeats_and_big": true,
+     "p_one_sided_outside": 0.000507,
+     "odds_ratio_inside": 0.805,
+     "odds_ratio_outside": 0.843,
+     "size_odds_ratio_outside": 0.567
+    },
+    {
+     "finding": "urin1",
+     "kind": "main",
+     "grade": "C",
+     "decision": "Ignore",
+     "p_inside": 0.0,
+     "q_inside": 0.0,
+     "tested": true,
+     "rows_outside": 1719,
+     "same_direction": true,
+     "repeats": true,
+     "repeats_and_big": true,
+     "p_one_sided_outside": 0.0,
+     "odds_ratio_inside": 0.836,
+     "odds_ratio_outside": 0.795,
+     "size_odds_ratio_outside": 0.607
+    },
+    {
+     "finding": "cat2",
+     "kind": "main",
+     "grade": "C",
+     "decision": "Ignore",
+     "p_inside": 0.0,
+     "q_inside": 0.0001,
+     "tested": true,
+     "rows_outside": 363,
+     "same_direction": true,
+     "repeats": true,
+     "repeats_and_big": true,
+     "p_one_sided_outside": 0.002082,
+     "odds_ratio_inside": 0.439,
+     "odds_ratio_outside": 0.509,
+     "size_odds_ratio_outside": 0.509
+    },
+    {
+     "finding": "income",
+     "kind": "main",
+     "grade": "C",
+     "decision": "Ignore",
+     "p_inside": 0.0,
+     "q_inside": 0.0002,
+     "tested": true,
+     "rows_outside": 1719,
+     "same_direction": true,
+     "repeats": true,
+     "repeats_and_big": false,
+     "p_one_sided_outside": 0.018095,
+     "odds_ratio_inside": 1.268,
+     "odds_ratio_outside": 1.246,
+     "size_odds_ratio_outside": 1.246
+    },
+    {
+     "finding": "neuro",
+     "kind": "main",
+     "grade": "C",
+     "decision": "Ignore",
+     "p_inside": 0.0002,
+     "q_inside": 0.0011,
+     "tested": true,
+     "rows_outside": 1719,
+     "same_direction": true,
+     "repeats": true,
+     "repeats_and_big": true,
+     "p_one_sided_outside": 0.005118,
+     "odds_ratio_inside": 1.587,
+     "odds_ratio_outside": 1.49,
+     "size_odds_ratio_outside": 1.49
+    },
+    {
+     "finding": "ninsclas",
+     "kind": "main",
+     "grade": "C",
+     "decision": "Ignore",
+     "p_inside": 0.0003,
+     "q_inside": 0.0017,
+     "tested": true,
+     "rows_outside": 1719,
+     "same_direction": true,
+     "repeats": true,
+     "repeats_and_big": true,
+     "p_one_sided_outside": 0.04772,
+     "odds_ratio_inside": 0.687,
+     "odds_ratio_outside": 0.755,
+     "size_odds_ratio_outside": 0.755
+    },
+    {
+     "finding": "crea1",
+     "kind": "main",
+     "grade": "C",
+     "decision": "Ignore",
+     "p_inside": 0.0005,
+     "q_inside": 0.0027,
+     "tested": true,
+     "rows_outside": 1719,
+     "same_direction": true,
+     "repeats": true,
+     "repeats_and_big": true,
+     "p_one_sided_outside": 0.037615,
+     "odds_ratio_inside": 1.128,
+     "odds_ratio_outside": 1.088,
+     "size_odds_ratio_outside": 1.778
+    },
+    {
+     "finding": "cardiohx",
+     "kind": "main",
+     "grade": "C",
+     "decision": "Ignore",
+     "p_inside": 0.0009,
+     "q_inside": 0.004,
+     "tested": true,
+     "rows_outside": 1719,
+     "same_direction": true,
+     "repeats": true,
+     "repeats_and_big": true,
+     "p_one_sided_outside": 0.001233,
+     "odds_ratio_inside": 0.722,
+     "odds_ratio_outside": 0.644,
+     "size_odds_ratio_outside": 0.644
+    },
+    {
+     "finding": "ph1",
+     "kind": "main",
+     "grade": "C",
+     "decision": "Ignore",
+     "p_inside": 0.0011,
+     "q_inside": 0.0046,
+     "tested": true,
+     "rows_outside": 1719,
+     "same_direction": false,
+     "repeats": false,
+     "repeats_and_big": false,
+     "p_one_sided_outside": 0.900586,
+     "odds_ratio_inside": 0.891,
+     "odds_ratio_outside": 1.075,
+     "size_odds_ratio_outside": 1.197
+    },
+    {
+     "finding": "hema1",
+     "kind": "main",
+     "grade": "C",
+     "decision": "Ignore",
+     "p_inside": 0.0013,
+     "q_inside": 0.0051,
+     "tested": true,
+     "rows_outside": 1719,
+     "same_direction": true,
+     "repeats": true,
+     "repeats_and_big": true,
+     "p_one_sided_outside": 0.000322,
+     "odds_ratio_inside": 0.841,
+     "odds_ratio_outside": 0.835,
+     "size_odds_ratio_outside": 0.613
+    },
+    {
+     "finding": "alb1",
+     "kind": "main",
+     "grade": "C",
+     "decision": "Ignore",
+     "p_inside": 0.0016,
+     "q_inside": 0.0059,
+     "tested": true,
+     "rows_outside": 1719,
+     "same_direction": true,
+     "repeats": true,
+     "repeats_and_big": true,
+     "p_one_sided_outside": 0.000103,
+     "odds_ratio_inside": 0.838,
+     "odds_ratio_outside": 0.804,
+     "size_odds_ratio_outside": 0.74
+    },
+    {
+     "finding": "paco21",
+     "kind": "main",
+     "grade": "C",
+     "decision": "Ignore",
+     "p_inside": 0.0016,
+     "q_inside": 0.0059,
+     "tested": true,
+     "rows_outside": 1719,
+     "same_direction": true,
+     "repeats": true,
+     "repeats_and_big": true,
+     "p_one_sided_outside": 0.0,
+     "odds_ratio_inside": 0.849,
+     "odds_ratio_outside": 0.72,
+     "size_odds_ratio_outside": 0.465
+    },
+    {
+     "finding": "gastr",
+     "kind": "main",
+     "grade": "C",
+     "decision": "Ignore",
+     "p_inside": 0.0028,
+     "q_inside": 0.01,
+     "tested": true,
+     "rows_outside": 1719,
+     "same_direction": true,
+     "repeats": true,
+     "repeats_and_big": true,
+     "p_one_sided_outside": 0.007273,
+     "odds_ratio_inside": 1.476,
+     "odds_ratio_outside": 1.398,
+     "size_odds_ratio_outside": 1.398
+    },
+    {
+     "finding": "dementhx",
+     "kind": "main",
+     "grade": "C",
+     "decision": "Ignore",
+     "p_inside": 0.0051,
+     "q_inside": 0.0178,
+     "tested": true,
+     "rows_outside": 1719,
+     "same_direction": true,
+     "repeats": false,
+     "repeats_and_big": false,
+     "p_one_sided_outside": 0.054698,
+     "odds_ratio_inside": 1.388,
+     "odds_ratio_outside": 1.31,
+     "size_odds_ratio_outside": 1.31
+    },
+    {
+     "finding": "liverhx",
+     "kind": "main",
+     "grade": "C",
+     "decision": "Ignore",
+     "p_inside": 0.0086,
+     "q_inside": 0.0271,
+     "tested": true,
+     "rows_outside": 1719,
+     "same_direction": true,
+     "repeats": true,
+     "repeats_and_big": true,
+     "p_one_sided_outside": 1.7e-05,
+     "odds_ratio_inside": 1.571,
+     "odds_ratio_outside": 2.236,
+     "size_odds_ratio_outside": 2.236
+    },
+    {
+     "finding": "seps",
+     "kind": "main",
+     "grade": "C",
+     "decision": "Ignore",
+     "p_inside": 0.0221,
+     "q_inside": 0.0669,
+     "tested": true,
+     "rows_outside": 1719,
+     "same_direction": true,
+     "repeats": true,
+     "repeats_and_big": false,
+     "p_one_sided_outside": 0.031838,
+     "odds_ratio_inside": 1.288,
+     "odds_ratio_outside": 1.278,
+     "size_odds_ratio_outside": 1.278
+    },
+    {
+     "finding": "chfhx",
+     "kind": "main",
+     "grade": "C",
+     "decision": "Ignore",
+     "p_inside": 0.0233,
+     "q_inside": 0.0686,
+     "tested": true,
+     "rows_outside": 1719,
+     "same_direction": true,
+     "repeats": true,
+     "repeats_and_big": true,
+     "p_one_sided_outside": 0.000371,
+     "odds_ratio_inside": 0.698,
+     "odds_ratio_outside": 0.597,
+     "size_odds_ratio_outside": 0.597
+    },
+    {
+     "finding": "resp",
+     "kind": "main",
+     "grade": "C",
+     "decision": "Ignore",
+     "p_inside": 0.0269,
+     "q_inside": 0.0768,
+     "tested": true,
+     "rows_outside": 1719,
+     "same_direction": true,
+     "repeats": false,
+     "repeats_and_big": false,
+     "p_one_sided_outside": 0.200094,
+     "odds_ratio_inside": 0.804,
+     "odds_ratio_outside": 0.912,
+     "size_odds_ratio_outside": 0.912
+    },
+    {
+     "finding": "psychhx",
+     "kind": "main",
+     "grade": "C",
+     "decision": "Ignore",
+     "p_inside": 0.0295,
+     "q_inside": 0.0817,
+     "tested": true,
+     "rows_outside": 1719,
+     "same_direction": true,
+     "repeats": false,
+     "repeats_and_big": false,
+     "p_one_sided_outside": 0.059754,
+     "odds_ratio_inside": 0.647,
+     "odds_ratio_outside": 0.735,
+     "size_odds_ratio_outside": 0.735
+    },
+    {
+     "finding": "card",
+     "kind": "main",
+     "grade": "C",
+     "decision": "Ignore",
+     "p_inside": 0.0462,
+     "q_inside": 0.1179,
+     "tested": true,
+     "rows_outside": 1719,
+     "same_direction": true,
+     "repeats": true,
+     "repeats_and_big": false,
+     "p_one_sided_outside": 0.022275,
+     "odds_ratio_inside": 0.804,
+     "odds_ratio_outside": 0.791,
+     "size_odds_ratio_outside": 0.791
+    },
+    {
+     "finding": "resp1",
+     "kind": "main",
+     "grade": "C",
+     "decision": "Ignore",
+     "p_inside": 0.063,
+     "q_inside": 0.1528,
+     "tested": true,
+     "rows_outside": 1719,
+     "same_direction": false,
+     "repeats": false,
+     "repeats_and_big": false,
+     "p_one_sided_outside": 0.811335,
+     "odds_ratio_inside": 0.916,
+     "odds_ratio_outside": 1.047,
+     "size_odds_ratio_outside": 1.194
+    },
+    {
+     "finding": "wblc1",
+     "kind": "main",
+     "grade": "C",
+     "decision": "Ignore",
+     "p_inside": 0.111,
+     "q_inside": 0.2377,
+     "tested": true,
+     "rows_outside": 1719,
+     "same_direction": true,
+     "repeats": false,
+     "repeats_and_big": false,
+     "p_one_sided_outside": 0.051994,
+     "odds_ratio_inside": 1.06,
+     "odds_ratio_outside": 1.078,
+     "size_odds_ratio_outside": 1.094
+    },
+    {
+     "finding": "temp1",
+     "kind": "main",
+     "grade": "C",
+     "decision": "Ignore",
+     "p_inside": 0.1127,
+     "q_inside": 0.2377,
+     "tested": true,
+     "rows_outside": 1719,
+     "same_direction": true,
+     "repeats": true,
+     "repeats_and_big": false,
+     "p_one_sided_outside": 0.030211,
+     "odds_ratio_inside": 0.941,
+     "odds_ratio_outside": 0.908,
+     "size_odds_ratio_outside": 0.795
+    },
+    {
+     "finding": "edu",
+     "kind": "main",
+     "grade": "C",
+     "decision": "Ignore",
+     "p_inside": 0.1245,
+     "q_inside": 0.2569,
+     "tested": true,
+     "rows_outside": 1719,
+     "same_direction": true,
+     "repeats": false,
+     "repeats_and_big": false,
+     "p_one_sided_outside": 0.169769,
+     "odds_ratio_inside": 0.974,
+     "odds_ratio_outside": 0.952,
+     "size_odds_ratio_outside": 0.827
+    },
+    {
+     "finding": "sex",
+     "kind": "main",
+     "grade": "C",
+     "decision": "Ignore",
+     "p_inside": 0.1413,
+     "q_inside": 0.2855,
+     "tested": true,
+     "rows_outside": 1719,
+     "same_direction": false,
+     "repeats": false,
+     "repeats_and_big": false,
+     "p_one_sided_outside": 0.727857,
+     "odds_ratio_inside": 0.937,
+     "odds_ratio_outside": 1.066,
+     "size_odds_ratio_outside": 1.066
+    },
+    {
+     "finding": "pot1",
+     "kind": "main",
+     "grade": "C",
+     "decision": "Ignore",
+     "p_inside": 0.1853,
+     "q_inside": 0.3669,
+     "tested": true,
+     "rows_outside": 1719,
+     "same_direction": true,
+     "repeats": false,
+     "repeats_and_big": false,
+     "p_one_sided_outside": 0.445608,
+     "odds_ratio_inside": 1.037,
+     "odds_ratio_outside": 1.007,
+     "size_odds_ratio_outside": 0.968
+    },
+    {
+     "finding": "renal",
+     "kind": "main",
+     "grade": "C",
+     "decision": "Ignore",
+     "p_inside": 0.2161,
+     "q_inside": 0.4193,
+     "tested": true,
+     "rows_outside": 1719,
+     "same_direction": true,
+     "repeats": false,
+     "repeats_and_big": false,
+     "p_one_sided_outside": 0.287301,
+     "odds_ratio_inside": 1.192,
+     "odds_ratio_outside": 1.181,
+     "size_odds_ratio_outside": 1.181
+    },
+    {
+     "finding": "meta",
+     "kind": "main",
+     "grade": "C",
+     "decision": "Ignore",
+     "p_inside": 0.2642,
+     "q_inside": 0.4928,
+     "tested": true,
+     "rows_outside": 1719,
+     "same_direction": true,
+     "repeats": false,
+     "repeats_and_big": false,
+     "p_one_sided_outside": 0.397867,
+     "odds_ratio_inside": 0.84,
+     "odds_ratio_outside": 0.922,
+     "size_odds_ratio_outside": 0.922
+    },
+    {
+     "finding": "immunhx",
+     "kind": "main",
+     "grade": "C",
+     "decision": "Ignore",
+     "p_inside": 0.2722,
+     "q_inside": 0.4982,
+     "tested": true,
+     "rows_outside": 1719,
+     "same_direction": true,
+     "repeats": false,
+     "repeats_and_big": false,
+     "p_one_sided_outside": 0.470095,
+     "odds_ratio_inside": 1.035,
+     "odds_ratio_outside": 1.009,
+     "size_odds_ratio_outside": 1.009
+    },
+    {
+     "finding": "wtkilo1",
+     "kind": "main",
+     "grade": "C",
+     "decision": "Ignore",
+     "p_inside": 0.2992,
+     "q_inside": 0.5296,
+     "tested": true,
+     "rows_outside": 1719,
+     "same_direction": true,
+     "repeats": false,
+     "repeats_and_big": false,
+     "p_one_sided_outside": 0.189711,
+     "odds_ratio_inside": 0.929,
+     "odds_ratio_outside": 0.959,
+     "size_odds_ratio_outside": 0.882
+    },
+    {
+     "finding": "chrpulhx",
+     "kind": "main",
+     "grade": "C",
+     "decision": "Ignore",
+     "p_inside": 0.3406,
+     "q_inside": 0.59,
+     "tested": true,
+     "rows_outside": 1719,
+     "same_direction": true,
+     "repeats": true,
+     "repeats_and_big": true,
+     "p_one_sided_outside": 0.000118,
+     "odds_ratio_inside": 0.818,
+     "odds_ratio_outside": 0.586,
+     "size_odds_ratio_outside": 0.586
+    },
+    {
+     "finding": "race",
+     "kind": "main",
+     "grade": "C",
+     "decision": "Ignore",
+     "p_inside": 0.4679,
+     "q_inside": 0.7693,
+     "tested": true,
+     "rows_outside": 1719,
+     "same_direction": false,
+     "repeats": false,
+     "repeats_and_big": false,
+     "p_one_sided_outside": 0.992734,
+     "odds_ratio_inside": 1.115,
+     "odds_ratio_outside": 0.748,
+     "size_odds_ratio_outside": 0.748
+    },
+    {
+     "finding": "transhx",
+     "kind": "main",
+     "grade": "C",
+     "decision": "Ignore",
+     "p_inside": 0.5163,
+     "q_inside": 0.8347,
+     "tested": true,
+     "rows_outside": 1719,
+     "same_direction": true,
+     "repeats": false,
+     "repeats_and_big": false,
+     "p_one_sided_outside": 0.327412,
+     "odds_ratio_inside": 0.961,
+     "odds_ratio_outside": 0.937,
+     "size_odds_ratio_outside": 0.937
+    },
+    {
+     "finding": "renalhx",
+     "kind": "main",
+     "grade": "C",
+     "decision": "Ignore",
+     "p_inside": 0.8933,
+     "q_inside": 1.0,
+     "tested": true,
+     "rows_outside": 1719,
+     "same_direction": false,
+     "repeats": false,
+     "repeats_and_big": false,
+     "p_one_sided_outside": 0.881552,
+     "odds_ratio_inside": 0.949,
+     "odds_ratio_outside": 1.316,
+     "size_odds_ratio_outside": 1.316
+    },
+    {
+     "finding": "hrt1",
+     "kind": "main",
+     "grade": "C",
+     "decision": "Ignore",
+     "p_inside": 0.9607,
+     "q_inside": 1.0,
+     "tested": true,
+     "rows_outside": 1719,
+     "same_direction": true,
+     "repeats": false,
+     "repeats_and_big": false,
+     "p_one_sided_outside": 0.326686,
+     "odds_ratio_inside": 1.043,
+     "odds_ratio_outside": 0.977,
+     "size_odds_ratio_outside": 1.161
+    },
+    {
+     "finding": "sod1",
+     "kind": "main",
+     "grade": "C",
+     "decision": "Ignore",
+     "p_inside": 0.9963,
+     "q_inside": 1.0,
+     "tested": true,
+     "rows_outside": 1719,
+     "same_direction": true,
+     "repeats": true,
+     "repeats_and_big": false,
+     "p_one_sided_outside": 0.024929,
+     "odds_ratio_inside": 1.009,
+     "odds_ratio_outside": 1.106,
+     "size_odds_ratio_outside": 1.227
+    },
+    {
+     "finding": "pafi1 x adld3p",
+     "kind": "pair",
+     "grade": "C",
+     "decision": "Ignore",
+     "p_inside": 0.0058,
+     "q_inside": 0.0193,
+     "tested": true,
+     "rows_outside": 1719,
+     "same_direction": false,
+     "repeats": false,
+     "repeats_and_big": false,
+     "p_one_sided_outside": 0.536838,
+     "odds_ratio_inside": 1.123,
+     "odds_ratio_outside": 0.988,
+     "size_odds_ratio_outside": 0.988
+    },
+    {
+     "finding": "scoma1 x adld3p",
+     "kind": "pair",
+     "grade": "C",
+     "decision": "Ignore",
+     "p_inside": 0.0323,
+     "q_inside": 0.0869,
+     "tested": true,
+     "rows_outside": 1719,
+     "same_direction": true,
+     "repeats": false,
+     "repeats_and_big": false,
+     "p_one_sided_outside": 0.293262,
+     "odds_ratio_inside": 0.583,
+     "odds_ratio_outside": 0.922,
+     "size_odds_ratio_outside": 0.922
+    },
+    {
+     "finding": "surv2md1 x scoma1",
+     "kind": "pair",
+     "grade": "C",
+     "decision": "Ignore",
+     "p_inside": 0.0377,
+     "q_inside": 0.0989,
+     "tested": true,
+     "rows_outside": 1719,
+     "same_direction": true,
+     "repeats": true,
+     "repeats_and_big": false,
+     "p_one_sided_outside": 0.01082,
+     "odds_ratio_inside": 1.104,
+     "odds_ratio_outside": 1.134,
+     "size_odds_ratio_outside": 1.134
+    },
+    {
+     "finding": "dnr1 x urin1",
+     "kind": "pair",
+     "grade": "C",
+     "decision": "Ignore",
+     "p_inside": 0.0595,
+     "q_inside": 0.1481,
+     "tested": true,
+     "rows_outside": 1719,
+     "same_direction": true,
+     "repeats": false,
+     "repeats_and_big": false,
+     "p_one_sided_outside": 0.108808,
+     "odds_ratio_inside": 1.246,
+     "odds_ratio_outside": 1.167,
+     "size_odds_ratio_outside": 1.167
+    },
+    {
+     "finding": "surv2md1 x income",
+     "kind": "pair",
+     "grade": "C",
+     "decision": "Ignore",
+     "p_inside": 0.077,
+     "q_inside": 0.1778,
+     "tested": true,
+     "rows_outside": 1719,
+     "same_direction": true,
+     "repeats": false,
+     "repeats_and_big": false,
+     "p_one_sided_outside": 0.45237,
+     "odds_ratio_inside": 1.206,
+     "odds_ratio_outside": 1.019,
+     "size_odds_ratio_outside": 1.019
+    },
+    {
+     "finding": "cat1 x surv2md1",
+     "kind": "pair",
+     "grade": "C",
+     "decision": "Ignore",
+     "p_inside": 0.1014,
+     "q_inside": 0.2288,
+     "tested": true,
+     "rows_outside": 1719,
+     "same_direction": false,
+     "repeats": false,
+     "repeats_and_big": false,
+     "p_one_sided_outside": 0.767899,
+     "odds_ratio_inside": 1.336,
+     "odds_ratio_outside": 0.758,
+     "size_odds_ratio_outside": 0.758
+    },
+    {
+     "finding": "scoma1 x income",
+     "kind": "pair",
+     "grade": "C",
+     "decision": "Ignore",
+     "p_inside": 0.1093,
+     "q_inside": 0.2377,
+     "tested": true,
+     "rows_outside": 1719,
+     "same_direction": true,
+     "repeats": true,
+     "repeats_and_big": false,
+     "p_one_sided_outside": 0.047071,
+     "odds_ratio_inside": 0.816,
+     "odds_ratio_outside": 0.782,
+     "size_odds_ratio_outside": 0.782
+    },
+    {
+     "finding": "surv2md1 x ninsclas",
+     "kind": "pair",
+     "grade": "C",
+     "decision": "Ignore",
+     "p_inside": 0.3912,
+     "q_inside": 0.6658,
+     "tested": true,
+     "rows_outside": 1719,
+     "same_direction": false,
+     "repeats": false,
+     "repeats_and_big": false,
+     "p_one_sided_outside": 0.795137,
+     "odds_ratio_inside": 1.225,
+     "odds_ratio_outside": 0.689,
+     "size_odds_ratio_outside": 0.689
+    },
+    {
+     "finding": "surv2md1 x pafi1",
+     "kind": "pair",
+     "grade": "C",
+     "decision": "Ignore",
+     "p_inside": 0.452,
+     "q_inside": 0.7559,
+     "tested": true,
+     "rows_outside": 1719,
+     "same_direction": true,
+     "repeats": true,
+     "repeats_and_big": false,
+     "p_one_sided_outside": 0.02861,
+     "odds_ratio_inside": 0.942,
+     "odds_ratio_outside": 0.888,
+     "size_odds_ratio_outside": 0.888
+    },
+    {
+     "finding": "pafi1 x urin1",
+     "kind": "pair",
+     "grade": "C",
+     "decision": "Ignore",
+     "p_inside": 0.5495,
+     "q_inside": 0.8597,
+     "tested": true,
+     "rows_outside": 1719,
+     "same_direction": false,
+     "repeats": false,
+     "repeats_and_big": false,
+     "p_one_sided_outside": 0.863854,
+     "odds_ratio_inside": 1.027,
+     "odds_ratio_outside": 0.951,
+     "size_odds_ratio_outside": 0.951
+    },
+    {
+     "finding": "pafi1 x income",
+     "kind": "pair",
+     "grade": "C",
+     "decision": "Ignore",
+     "p_inside": 0.5485,
+     "q_inside": 0.8597,
+     "tested": true,
+     "rows_outside": 1719,
+     "same_direction": false,
+     "repeats": false,
+     "repeats_and_big": false,
+     "p_one_sided_outside": 0.703099,
+     "odds_ratio_inside": 1.201,
+     "odds_ratio_outside": 0.926,
+     "size_odds_ratio_outside": 0.926
+    },
+    {
+     "finding": "pafi1 x swang1",
+     "kind": "pair",
+     "grade": "C",
+     "decision": "Ignore",
+     "p_inside": 0.6033,
+     "q_inside": 0.9288,
+     "tested": true,
+     "rows_outside": 1719,
+     "same_direction": true,
+     "repeats": false,
+     "repeats_and_big": false,
+     "p_one_sided_outside": 0.100311,
+     "odds_ratio_inside": 0.947,
+     "odds_ratio_outside": 0.859,
+     "size_odds_ratio_outside": 0.859
+    },
+    {
+     "finding": "surv2md1 x adld3p",
+     "kind": "pair",
+     "grade": "C",
+     "decision": "Ignore",
+     "p_inside": 0.654,
+     "q_inside": 0.9913,
+     "tested": true,
+     "rows_outside": 1719,
+     "same_direction": true,
+     "repeats": false,
+     "repeats_and_big": false,
+     "p_one_sided_outside": 0.209652,
+     "odds_ratio_inside": 1.026,
+     "odds_ratio_outside": 0.908,
+     "size_odds_ratio_outside": 0.908
+    },
+    {
+     "finding": "gibledhx",
+     "kind": "main",
+     "grade": "?",
+     "decision": "Ignore",
+     "p_inside": null,
+     "q_inside": null,
+     "tested": false,
+     "why_not": "the engine named no direction (not enough data)"
+    },
+    {
+     "finding": "amihx",
+     "kind": "main",
+     "grade": "?",
+     "decision": "Ignore",
+     "p_inside": null,
+     "q_inside": null,
+     "tested": false,
+     "why_not": "the engine named no direction (not enough data)"
+    },
+    {
+     "finding": "trauma",
+     "kind": "main",
+     "grade": "?",
+     "decision": "Ignore",
+     "p_inside": null,
+     "q_inside": null,
+     "tested": false,
+     "why_not": "the engine named no direction (not enough data)"
+    },
+    {
+     "finding": "ortho",
+     "kind": "main",
+     "grade": "?",
+     "decision": "Ignore",
+     "p_inside": null,
+     "q_inside": null,
+     "tested": false,
+     "why_not": "the engine named no direction (not enough data)"
+    },
+    {
+     "finding": "scoma1 x pafi1",
+     "kind": "pair",
+     "grade": "?",
+     "decision": "Watch",
+     "p_inside": 0.001,
+     "q_inside": 0.0042,
+     "tested": true,
+     "rows_outside": 1719,
+     "same_direction": true,
+     "repeats": true,
+     "repeats_and_big": false,
+     "p_one_sided_outside": 0.023948,
+     "odds_ratio_inside": 1.117,
+     "odds_ratio_outside": 1.111,
+     "size_odds_ratio_outside": 1.111
+    },
+    {
+     "finding": "swang1 x dnr1",
+     "kind": "pair",
+     "grade": "?",
+     "decision": "Ignore",
+     "p_inside": null,
+     "q_inside": null,
+     "tested": false,
+     "why_not": "the engine named no direction (not enough data)"
+    }
+   ]
+  },
+  {
+   "run": "ist_site",
+   "set": "ist",
+   "split": "site",
+   "split_column": "COUNTRY",
+   "outcome": "dead_14d",
+   "span": {
+    "inside": "19 of 36 sites",
+    "outside": "17 sites"
+   },
+   "rows_inside": 13628,
+   "rows_outside": 5807,
+   "outcome_rate_inside": 0.0993,
+   "outcome_rate_outside": 0.0737,
+   "grades": {
+    "A": 7,
+    "B": 6,
+    "C": 29,
+    "?": 0
+   },
+   "shuffled_columns": {
+    "shuffled_RCONSC": "C",
+    "shuffled_STYPE": "C",
+    "shuffled_AGE": "C"
+   },
+   "top3": [
+    "RCONSC",
+    "STYPE",
+    "AGE"
+   ],
+   "results": {
+    "Grade A": {
+     "findings": 7,
+     "tested": 7,
+     "same_direction": {
+      "k": 7,
+      "n": 7,
+      "share": 1.0,
+      "ci95": [
+       0.646,
+       1.0
+      ]
+     },
+     "repeats": {
+      "k": 7,
+      "n": 7,
+      "share": 1.0,
+      "ci95": [
+       0.646,
+       1.0
+      ]
+     },
+     "repeats_and_big": {
+      "k": 7,
+      "n": 7,
+      "share": 1.0,
+      "ci95": [
+       0.646,
+       1.0
+      ]
+     }
+    },
+    "Grade B": {
+     "findings": 6,
+     "tested": 6,
+     "same_direction": {
+      "k": 6,
+      "n": 6,
+      "share": 1.0,
+      "ci95": [
+       0.61,
+       1.0
+      ]
+     },
+     "repeats": {
+      "k": 4,
+      "n": 6,
+      "share": 0.667,
+      "ci95": [
+       0.3,
+       0.903
+      ]
+     },
+     "repeats_and_big": {
+      "k": 4,
+      "n": 6,
+      "share": 0.667,
+      "ci95": [
+       0.3,
+       0.903
+      ]
+     }
+    },
+    "Grade C": {
+     "findings": 26,
+     "tested": 23,
+     "same_direction": {
+      "k": 19,
+      "n": 23,
+      "share": 0.826,
+      "ci95": [
+       0.629,
+       0.93
+      ]
+     },
+     "repeats": {
+      "k": 7,
+      "n": 23,
+      "share": 0.304,
+      "ci95": [
+       0.156,
+       0.509
+      ]
+     },
+     "repeats_and_big": {
+      "k": 7,
+      "n": 23,
+      "share": 0.304,
+      "ci95": [
+       0.156,
+       0.509
+      ]
+     }
+    },
+    "Grade ?": {
+     "findings": 0,
+     "tested": 0,
+     "same_direction": {
+      "k": 0,
+      "n": 0,
+      "share": null,
+      "ci95": null
+     },
+     "repeats": {
+      "k": 0,
+      "n": 0,
+      "share": null,
+      "ci95": null
+     },
+     "repeats_and_big": {
+      "k": 0,
+      "n": 0,
+      "share": null,
+      "ci95": null
+     }
+    },
+    "Act": {
+     "findings": 7,
+     "tested": 7,
+     "same_direction": {
+      "k": 7,
+      "n": 7,
+      "share": 1.0,
+      "ci95": [
+       0.646,
+       1.0
+      ]
+     },
+     "repeats": {
+      "k": 7,
+      "n": 7,
+      "share": 1.0,
+      "ci95": [
+       0.646,
+       1.0
+      ]
+     },
+     "repeats_and_big": {
+      "k": 7,
+      "n": 7,
+      "share": 1.0,
+      "ci95": [
+       0.646,
+       1.0
+      ]
+     }
+    },
+    "Watch": {
+     "findings": 6,
+     "tested": 6,
+     "same_direction": {
+      "k": 6,
+      "n": 6,
+      "share": 1.0,
+      "ci95": [
+       0.61,
+       1.0
+      ]
+     },
+     "repeats": {
+      "k": 4,
+      "n": 6,
+      "share": 0.667,
+      "ci95": [
+       0.3,
+       0.903
+      ]
+     },
+     "repeats_and_big": {
+      "k": 4,
+      "n": 6,
+      "share": 0.667,
+      "ci95": [
+       0.3,
+       0.903
+      ]
+     }
+    },
+    "Ignore": {
+     "findings": 26,
+     "tested": 23,
+     "same_direction": {
+      "k": 19,
+      "n": 23,
+      "share": 0.826,
+      "ci95": [
+       0.629,
+       0.93
+      ]
+     },
+     "repeats": {
+      "k": 7,
+      "n": 23,
+      "share": 0.304,
+      "ci95": [
+       0.156,
+       0.509
+      ]
+     },
+     "repeats_and_big": {
+      "k": 7,
+      "n": 23,
+      "share": 0.304,
+      "ci95": [
+       0.156,
+       0.509
+      ]
+     }
+    },
+    "p < 0.05": {
+     "findings": 25,
+     "tested": 24,
+     "same_direction": {
+      "k": 23,
+      "n": 24,
+      "share": 0.958,
+      "ci95": [
+       0.798,
+       0.993
+      ]
+     },
+     "repeats": {
+      "k": 17,
+      "n": 24,
+      "share": 0.708,
+      "ci95": [
+       0.508,
+       0.851
+      ]
+     },
+     "repeats_and_big": {
+      "k": 17,
+      "n": 24,
+      "share": 0.708,
+      "ci95": [
+       0.508,
+       0.851
+      ]
+     }
+    },
+    "corrected p (q < 0.05)": {
+     "findings": 22,
+     "tested": 21,
+     "same_direction": {
+      "k": 20,
+      "n": 21,
+      "share": 0.952,
+      "ci95": [
+       0.773,
+       0.992
+      ]
+     },
+     "repeats": {
+      "k": 16,
+      "n": 21,
+      "share": 0.762,
+      "ci95": [
+       0.549,
+       0.894
+      ]
+     },
+     "repeats_and_big": {
+      "k": 16,
+      "n": 21,
+      "share": 0.762,
+      "ci95": [
+       0.549,
+       0.894
+      ]
+     }
+    },
+    "explorer's top 3": {
+     "findings": 3,
+     "tested": 3,
+     "same_direction": {
+      "k": 3,
+      "n": 3,
+      "share": 1.0,
+      "ci95": [
+       0.439,
+       1.0
+      ]
+     },
+     "repeats": {
+      "k": 3,
+      "n": 3,
+      "share": 1.0,
+      "ci95": [
+       0.439,
+       1.0
+      ]
+     },
+     "repeats_and_big": {
+      "k": 3,
+      "n": 3,
+      "share": 1.0,
+      "ci95": [
+       0.439,
+       1.0
+      ]
+     }
+    },
+    "every finding": {
+     "findings": 39,
+     "tested": 36,
+     "same_direction": {
+      "k": 32,
+      "n": 36,
+      "share": 0.889,
+      "ci95": [
+       0.747,
+       0.956
+      ]
+     },
+     "repeats": {
+      "k": 18,
+      "n": 36,
+      "share": 0.5,
+      "ci95": [
+       0.345,
+       0.655
+      ]
+     },
+     "repeats_and_big": {
+      "k": 18,
+      "n": 36,
+      "share": 0.5,
+      "ci95": [
+       0.345,
+       0.655
+      ]
+     }
+    }
+   },
+   "findings": [
+    {
+     "finding": "RDELAY",
+     "kind": "main",
+     "grade": "A",
+     "decision": "Act",
+     "p_inside": 0.0,
+     "q_inside": 0.0,
+     "tested": true,
+     "rows_outside": 5807,
+     "same_direction": true,
+     "repeats": true,
+     "repeats_and_big": true,
+     "p_one_sided_outside": 3.6e-05,
+     "odds_ratio_inside": 0.804,
+     "odds_ratio_outside": 0.809,
+     "size_odds_ratio_outside": 0.586
+    },
+    {
+     "finding": "RCONSC",
+     "kind": "main",
+     "grade": "A",
+     "decision": "Act",
+     "p_inside": 0.0,
+     "q_inside": 0.0,
+     "tested": true,
+     "rows_outside": 5807,
+     "same_direction": true,
+     "repeats": true,
+     "repeats_and_big": true,
+     "p_one_sided_outside": 0.0,
+     "odds_ratio_inside": 16.061,
+     "odds_ratio_outside": 16.035,
+     "size_odds_ratio_outside": 16.035
+    },
+    {
+     "finding": "AGE",
+     "kind": "main",
+     "grade": "A",
+     "decision": "Act",
+     "p_inside": 0.0,
+     "q_inside": 0.0,
+     "tested": true,
+     "rows_outside": 5807,
+     "same_direction": true,
+     "repeats": true,
+     "repeats_and_big": true,
+     "p_one_sided_outside": 0.0,
+     "odds_ratio_inside": 1.694,
+     "odds_ratio_outside": 1.45,
+     "size_odds_ratio_outside": 3.014
+    },
+    {
+     "finding": "RDEF1",
+     "kind": "main",
+     "grade": "A",
+     "decision": "Act",
+     "p_inside": 0.0,
+     "q_inside": 0.0,
+     "tested": true,
+     "rows_outside": 5807,
+     "same_direction": true,
+     "repeats": true,
+     "repeats_and_big": true,
+     "p_one_sided_outside": 6e-06,
+     "odds_ratio_inside": 0.35,
+     "odds_ratio_outside": 0.572,
+     "size_odds_ratio_outside": 0.572
+    },
+    {
+     "finding": "RDEF3",
+     "kind": "main",
+     "grade": "A",
+     "decision": "Act",
+     "p_inside": 0.0,
+     "q_inside": 0.0,
+     "tested": true,
+     "rows_outside": 5807,
+     "same_direction": true,
+     "repeats": true,
+     "repeats_and_big": true,
+     "p_one_sided_outside": 0.0,
+     "odds_ratio_inside": 0.289,
+     "odds_ratio_outside": 0.452,
+     "size_odds_ratio_outside": 0.452
+    },
+    {
+     "finding": "RDEF4",
+     "kind": "main",
+     "grade": "A",
+     "decision": "Act",
+     "p_inside": 0.0,
+     "q_inside": 0.0,
+     "tested": true,
+     "rows_outside": 5807,
+     "same_direction": true,
+     "repeats": true,
+     "repeats_and_big": true,
+     "p_one_sided_outside": 0.0,
+     "odds_ratio_inside": 6.643,
+     "odds_ratio_outside": 6.382,
+     "size_odds_ratio_outside": 6.382
+    },
+    {
+     "finding": "STYPE",
+     "kind": "main",
+     "grade": "A",
+     "decision": "Act",
+     "p_inside": 0.0,
+     "q_inside": 0.0,
+     "tested": true,
+     "rows_outside": 5807,
+     "same_direction": true,
+     "repeats": true,
+     "repeats_and_big": true,
+     "p_one_sided_outside": 0.0,
+     "odds_ratio_inside": 0.168,
+     "odds_ratio_outside": 0.185,
+     "size_odds_ratio_outside": 0.185
+    },
+    {
+     "finding": "RATRIAL",
+     "kind": "main",
+     "grade": "B",
+     "decision": "Watch",
+     "p_inside": 0.0,
+     "q_inside": 0.0,
+     "tested": true,
+     "rows_outside": 5697,
+     "same_direction": true,
+     "repeats": true,
+     "repeats_and_big": true,
+     "p_one_sided_outside": 0.0,
+     "odds_ratio_inside": 0.432,
+     "odds_ratio_outside": 0.343,
+     "size_odds_ratio_outside": 0.343
+    },
+    {
+     "finding": "RDEF5",
+     "kind": "main",
+     "grade": "B",
+     "decision": "Watch",
+     "p_inside": 0.0,
+     "q_inside": 0.0,
+     "tested": true,
+     "rows_outside": 5807,
+     "same_direction": true,
+     "repeats": true,
+     "repeats_and_big": true,
+     "p_one_sided_outside": 0.0,
+     "odds_ratio_inside": 0.206,
+     "odds_ratio_outside": 0.177,
+     "size_odds_ratio_outside": 0.177
+    },
+    {
+     "finding": "RDEF6",
+     "kind": "main",
+     "grade": "B",
+     "decision": "Watch",
+     "p_inside": 0.0,
+     "q_inside": 0.0,
+     "tested": true,
+     "rows_outside": 5807,
+     "same_direction": true,
+     "repeats": true,
+     "repeats_and_big": true,
+     "p_one_sided_outside": 0.0,
+     "odds_ratio_inside": 0.223,
+     "odds_ratio_outside": 0.182,
+     "size_odds_ratio_outside": 0.182
+    },
+    {
+     "finding": "AGE x RDEF5",
+     "kind": "pair",
+     "grade": "B",
+     "decision": "Watch",
+     "p_inside": 0.0001,
+     "q_inside": 0.0003,
+     "tested": true,
+     "rows_outside": 5807,
+     "same_direction": true,
+     "repeats": true,
+     "repeats_and_big": true,
+     "p_one_sided_outside": 2.5e-05,
+     "odds_ratio_inside": 0.693,
+     "odds_ratio_outside": 0.586,
+     "size_odds_ratio_outside": 0.586
+    },
+    {
+     "finding": "RCONSC x RDEF6",
+     "kind": "pair",
+     "grade": "B",
+     "decision": "Watch",
+     "p_inside": 0.0002,
+     "q_inside": 0.0007,
+     "tested": true,
+     "rows_outside": 5807,
+     "same_direction": true,
+     "repeats": false,
+     "repeats_and_big": false,
+     "p_one_sided_outside": 0.214341,
+     "odds_ratio_inside": 0.493,
+     "odds_ratio_outside": 0.776,
+     "size_odds_ratio_outside": 0.776
+    },
+    {
+     "finding": "RCONSC x RDEF5",
+     "kind": "pair",
+     "grade": "B",
+     "decision": "Watch",
+     "p_inside": 0.0067,
+     "q_inside": 0.023,
+     "tested": true,
+     "rows_outside": 5807,
+     "same_direction": true,
+     "repeats": false,
+     "repeats_and_big": false,
+     "p_one_sided_outside": 0.061689,
+     "odds_ratio_inside": 0.538,
+     "odds_ratio_outside": 0.596,
+     "size_odds_ratio_outside": 0.596
+    },
+    {
+     "finding": "RVISINF",
+     "kind": "main",
+     "grade": "C",
+     "decision": "Ignore",
+     "p_inside": 0.0,
+     "q_inside": 0.0,
+     "tested": true,
+     "rows_outside": 5807,
+     "same_direction": true,
+     "repeats": true,
+     "repeats_and_big": true,
+     "p_one_sided_outside": 4.3e-05,
+     "odds_ratio_inside": 1.534,
+     "odds_ratio_outside": 1.484,
+     "size_odds_ratio_outside": 1.484
+    },
+    {
+     "finding": "RDEF2",
+     "kind": "main",
+     "grade": "C",
+     "decision": "Ignore",
+     "p_inside": 0.0,
+     "q_inside": 0.0,
+     "tested": true,
+     "rows_outside": 5807,
+     "same_direction": true,
+     "repeats": true,
+     "repeats_and_big": true,
+     "p_one_sided_outside": 1.8e-05,
+     "odds_ratio_inside": 0.305,
+     "odds_ratio_outside": 0.46,
+     "size_odds_ratio_outside": 0.46
+    },
+    {
+     "finding": "RDEF7",
+     "kind": "main",
+     "grade": "C",
+     "decision": "Ignore",
+     "p_inside": 0.0,
+     "q_inside": 0.0,
+     "tested": true,
+     "rows_outside": 5807,
+     "same_direction": true,
+     "repeats": true,
+     "repeats_and_big": true,
+     "p_one_sided_outside": 0.0,
+     "odds_ratio_inside": 3.712,
+     "odds_ratio_outside": 3.308,
+     "size_odds_ratio_outside": 3.308
+    },
+    {
+     "finding": "RDEF8",
+     "kind": "main",
+     "grade": "C",
+     "decision": "Ignore",
+     "p_inside": 0.0,
+     "q_inside": 0.0,
+     "tested": true,
+     "rows_outside": 5807,
+     "same_direction": true,
+     "repeats": true,
+     "repeats_and_big": true,
+     "p_one_sided_outside": 0.0,
+     "odds_ratio_inside": 3.409,
+     "odds_ratio_outside": 3.037,
+     "size_odds_ratio_outside": 3.037
+    },
+    {
+     "finding": "RCT",
+     "kind": "main",
+     "grade": "C",
+     "decision": "Ignore",
+     "p_inside": 0.0029,
+     "q_inside": 0.0124,
+     "tested": true,
+     "rows_outside": 5807,
+     "same_direction": false,
+     "repeats": false,
+     "repeats_and_big": false,
+     "p_one_sided_outside": 0.856385,
+     "odds_ratio_inside": 0.785,
+     "odds_ratio_outside": 1.154,
+     "size_odds_ratio_outside": 1.154
+    },
+    {
+     "finding": "SEX",
+     "kind": "main",
+     "grade": "C",
+     "decision": "Ignore",
+     "p_inside": 0.0058,
+     "q_inside": 0.0221,
+     "tested": true,
+     "rows_outside": 5807,
+     "same_direction": true,
+     "repeats": false,
+     "repeats_and_big": false,
+     "p_one_sided_outside": 0.084546,
+     "odds_ratio_inside": 1.268,
+     "odds_ratio_outside": 1.148,
+     "size_odds_ratio_outside": 1.148
+    },
+    {
+     "finding": "COUNTRY",
+     "kind": "main",
+     "grade": "C",
+     "decision": "Ignore",
+     "p_inside": 0.0063,
+     "q_inside": 0.0225,
+     "tested": false,
+     "why_not": "about the split column itself"
+    },
+    {
+     "finding": "RSLEEP",
+     "kind": "main",
+     "grade": "C",
+     "decision": "Ignore",
+     "p_inside": 0.0759,
+     "q_inside": 0.2101,
+     "tested": true,
+     "rows_outside": 5807,
+     "same_direction": true,
+     "repeats": false,
+     "repeats_and_big": false,
+     "p_one_sided_outside": 0.350098,
+     "odds_ratio_inside": 0.875,
+     "odds_ratio_outside": 0.959,
+     "size_odds_ratio_outside": 0.959
+    },
+    {
+     "finding": "RXHEP",
+     "kind": "main",
+     "grade": "C",
+     "decision": "Ignore",
+     "p_inside": 0.1234,
+     "q_inside": 0.329,
+     "tested": true,
+     "rows_outside": 5807,
+     "same_direction": true,
+     "repeats": false,
+     "repeats_and_big": false,
+     "p_one_sided_outside": 0.286001,
+     "odds_ratio_inside": 0.929,
+     "odds_ratio_outside": 0.936,
+     "size_odds_ratio_outside": 0.936
+    },
+    {
+     "finding": "RSBP",
+     "kind": "main",
+     "grade": "C",
+     "decision": "Ignore",
+     "p_inside": 0.2574,
+     "q_inside": 0.5979,
+     "tested": true,
+     "rows_outside": 5807,
+     "same_direction": true,
+     "repeats": false,
+     "repeats_and_big": false,
+     "p_one_sided_outside": 0.256029,
+     "odds_ratio_inside": 0.949,
+     "odds_ratio_outside": 0.968,
+     "size_odds_ratio_outside": 0.982
+    },
+    {
+     "finding": "RASP3",
+     "kind": "main",
+     "grade": "C",
+     "decision": "Ignore",
+     "p_inside": 0.3669,
+     "q_inside": 0.7769,
+     "tested": true,
+     "rows_outside": 5697,
+     "same_direction": true,
+     "repeats": false,
+     "repeats_and_big": false,
+     "p_one_sided_outside": 0.083307,
+     "odds_ratio_inside": 0.889,
+     "odds_ratio_outside": 0.844,
+     "size_odds_ratio_outside": 0.844
+    },
+    {
+     "finding": "randomised_month",
+     "kind": "main",
+     "grade": "C",
+     "decision": "Ignore",
+     "p_inside": 0.3588,
+     "q_inside": 0.7769,
+     "tested": false,
+     "why_not": "too few outside rows in the group"
+    },
+    {
+     "finding": "RHEP24",
+     "kind": "main",
+     "grade": "C",
+     "decision": "Ignore",
+     "p_inside": 0.7916,
+     "q_inside": 1.0,
+     "tested": true,
+     "rows_outside": 5790,
+     "same_direction": false,
+     "repeats": false,
+     "repeats_and_big": false,
+     "p_one_sided_outside": 0.885407,
+     "odds_ratio_inside": 0.903,
+     "odds_ratio_outside": 1.429,
+     "size_odds_ratio_outside": 1.429
+    },
+    {
+     "finding": "RXASP",
+     "kind": "main",
+     "grade": "C",
+     "decision": "Ignore",
+     "p_inside": 0.6202,
+     "q_inside": 1.0,
+     "tested": true,
+     "rows_outside": 5807,
+     "same_direction": true,
+     "repeats": false,
+     "repeats_and_big": false,
+     "p_one_sided_outside": 0.49557,
+     "odds_ratio_inside": 1.063,
+     "odds_ratio_outside": 1.001,
+     "size_odds_ratio_outside": 1.001
+    },
+    {
+     "finding": "RDELAY x STYPE",
+     "kind": "pair",
+     "grade": "C",
+     "decision": "Ignore",
+     "p_inside": 0.0035,
+     "q_inside": 0.0141,
+     "tested": true,
+     "rows_outside": 5807,
+     "same_direction": true,
+     "repeats": false,
+     "repeats_and_big": false,
+     "p_one_sided_outside": 0.168195,
+     "odds_ratio_inside": 0.759,
+     "odds_ratio_outside": 0.854,
+     "size_odds_ratio_outside": 0.854
+    },
+    {
+     "finding": "RCONSC x AGE",
+     "kind": "pair",
+     "grade": "C",
+     "decision": "Ignore",
+     "p_inside": 0.0089,
+     "q_inside": 0.0292,
+     "tested": true,
+     "rows_outside": 5807,
+     "same_direction": true,
+     "repeats": true,
+     "repeats_and_big": true,
+     "p_one_sided_outside": 0.027169,
+     "odds_ratio_inside": 0.545,
+     "odds_ratio_outside": 0.674,
+     "size_odds_ratio_outside": 0.674
+    },
+    {
+     "finding": "RDELAY x RCONSC",
+     "kind": "pair",
+     "grade": "C",
+     "decision": "Ignore",
+     "p_inside": 0.0214,
+     "q_inside": 0.067,
+     "tested": true,
+     "rows_outside": 5807,
+     "same_direction": true,
+     "repeats": false,
+     "repeats_and_big": false,
+     "p_one_sided_outside": 0.247929,
+     "odds_ratio_inside": 1.303,
+     "odds_ratio_outside": 1.082,
+     "size_odds_ratio_outside": 1.082
+    },
+    {
+     "finding": "AGE x RDEF1",
+     "kind": "pair",
+     "grade": "C",
+     "decision": "Ignore",
+     "p_inside": 0.024,
+     "q_inside": 0.072,
+     "tested": true,
+     "rows_outside": 5807,
+     "same_direction": true,
+     "repeats": true,
+     "repeats_and_big": true,
+     "p_one_sided_outside": 0.033775,
+     "odds_ratio_inside": 1.339,
+     "odds_ratio_outside": 1.331,
+     "size_odds_ratio_outside": 1.331
+    },
+    {
+     "finding": "AGE x STYPE",
+     "kind": "pair",
+     "grade": "C",
+     "decision": "Ignore",
+     "p_inside": 0.0484,
+     "q_inside": 0.1395,
+     "tested": true,
+     "rows_outside": 5807,
+     "same_direction": true,
+     "repeats": false,
+     "repeats_and_big": false,
+     "p_one_sided_outside": 0.317454,
+     "odds_ratio_inside": 0.863,
+     "odds_ratio_outside": 0.942,
+     "size_odds_ratio_outside": 0.942
+    },
+    {
+     "finding": "AGE x RDEF6",
+     "kind": "pair",
+     "grade": "C",
+     "decision": "Ignore",
+     "p_inside": 0.1321,
+     "q_inside": 0.3398,
+     "tested": true,
+     "rows_outside": 5807,
+     "same_direction": true,
+     "repeats": true,
+     "repeats_and_big": true,
+     "p_one_sided_outside": 0.000143,
+     "odds_ratio_inside": 0.767,
+     "odds_ratio_outside": 0.621,
+     "size_odds_ratio_outside": 0.621
+    },
+    {
+     "finding": "AGE x RATRIAL",
+     "kind": "pair",
+     "grade": "C",
+     "decision": "Ignore",
+     "p_inside": 0.1733,
+     "q_inside": 0.4303,
+     "tested": true,
+     "rows_outside": 5807,
+     "same_direction": true,
+     "repeats": false,
+     "repeats_and_big": false,
+     "p_one_sided_outside": 0.158841,
+     "odds_ratio_inside": 0.838,
+     "odds_ratio_outside": 0.861,
+     "size_odds_ratio_outside": 0.861
+    },
+    {
+     "finding": "RCONSC x RDEF1",
+     "kind": "pair",
+     "grade": "C",
+     "decision": "Ignore",
+     "p_inside": 0.2233,
+     "q_inside": 0.5358,
+     "tested": true,
+     "rows_outside": 5807,
+     "same_direction": true,
+     "repeats": false,
+     "repeats_and_big": false,
+     "p_one_sided_outside": 0.078011,
+     "odds_ratio_inside": 1.451,
+     "odds_ratio_outside": 1.477,
+     "size_odds_ratio_outside": 1.477
+    },
+    {
+     "finding": "RDELAY x AGE",
+     "kind": "pair",
+     "grade": "C",
+     "decision": "Ignore",
+     "p_inside": 0.3613,
+     "q_inside": 0.7769,
+     "tested": true,
+     "rows_outside": 5807,
+     "same_direction": false,
+     "repeats": false,
+     "repeats_and_big": false,
+     "p_one_sided_outside": 0.76348,
+     "odds_ratio_inside": 1.063,
+     "odds_ratio_outside": 0.96,
+     "size_odds_ratio_outside": 0.96
+    },
+    {
+     "finding": "AGE x RDEF3",
+     "kind": "pair",
+     "grade": "C",
+     "decision": "Ignore",
+     "p_inside": 0.9575,
+     "q_inside": 1.0,
+     "tested": true,
+     "rows_outside": 5807,
+     "same_direction": false,
+     "repeats": false,
+     "repeats_and_big": false,
+     "p_one_sided_outside": 0.564152,
+     "odds_ratio_inside": 1.079,
+     "odds_ratio_outside": 0.975,
+     "size_odds_ratio_outside": 0.975
+    },
+    {
+     "finding": "RDELAY x randomised_month",
+     "kind": "pair",
+     "grade": "C",
+     "decision": "Ignore",
+     "p_inside": 0.5127,
+     "q_inside": 1.0,
+     "tested": true,
+     "rows_outside": 5807,
+     "same_direction": true,
+     "repeats": false,
+     "repeats_and_big": false,
+     "p_one_sided_outside": 0.282448,
+     "odds_ratio_inside": 0.655,
+     "odds_ratio_outside": 0.791,
+     "size_odds_ratio_outside": 0.791
+    },
+    {
+     "finding": "AGE x randomised_month",
+     "kind": "pair",
+     "grade": "C",
+     "decision": "Ignore",
+     "p_inside": 0.84,
+     "q_inside": 1.0,
+     "tested": false,
+     "why_not": "too few outside rows in the pair cell"
+    }
+   ]
+  },
+  {
+   "run": "china_diabetes_site",
+   "set": "china_diabetes",
+   "split": "site",
+   "split_column": "site",
+   "outcome": "diabetes",
+   "span": {
+    "inside": "10 of 15 sites",
+    "outside": "5 sites"
+   },
+   "rows_inside": 153962,
+   "rows_outside": 57871,
+   "outcome_rate_inside": 0.0209,
+   "outcome_rate_outside": 0.0166,
+   "grades": {
+    "A": 6,
+    "B": 5,
+    "C": 27,
+    "?": 0
+   },
+   "shuffled_columns": {
+    "shuffled_fasting_glucose": "C",
+    "shuffled_age": "C",
+    "shuffled_site": "C"
+   },
+   "top3": [
+    "fasting_glucose",
+    "age",
+    "site"
+   ],
+   "results": {
+    "Grade A": {
+     "findings": 6,
+     "tested": 5,
+     "same_direction": {
+      "k": 5,
+      "n": 5,
+      "share": 1.0,
+      "ci95": [
+       0.566,
+       1.0
+      ]
+     },
+     "repeats": {
+      "k": 5,
+      "n": 5,
+      "share": 1.0,
+      "ci95": [
+       0.566,
+       1.0
+      ]
+     },
+     "repeats_and_big": {
+      "k": 5,
+      "n": 5,
+      "share": 1.0,
+      "ci95": [
+       0.566,
+       1.0
+      ]
+     }
+    },
+    "Grade B": {
+     "findings": 5,
+     "tested": 4,
+     "same_direction": {
+      "k": 4,
+      "n": 4,
+      "share": 1.0,
+      "ci95": [
+       0.51,
+       1.0
+      ]
+     },
+     "repeats": {
+      "k": 4,
+      "n": 4,
+      "share": 1.0,
+      "ci95": [
+       0.51,
+       1.0
+      ]
+     },
+     "repeats_and_big": {
+      "k": 4,
+      "n": 4,
+      "share": 1.0,
+      "ci95": [
+       0.51,
+       1.0
+      ]
+     }
+    },
+    "Grade C": {
+     "findings": 24,
+     "tested": 20,
+     "same_direction": {
+      "k": 20,
+      "n": 20,
+      "share": 1.0,
+      "ci95": [
+       0.839,
+       1.0
+      ]
+     },
+     "repeats": {
+      "k": 18,
+      "n": 20,
+      "share": 0.9,
+      "ci95": [
+       0.699,
+       0.972
+      ]
+     },
+     "repeats_and_big": {
+      "k": 8,
+      "n": 20,
+      "share": 0.4,
+      "ci95": [
+       0.219,
+       0.613
+      ]
+     }
+    },
+    "Grade ?": {
+     "findings": 0,
+     "tested": 0,
+     "same_direction": {
+      "k": 0,
+      "n": 0,
+      "share": null,
+      "ci95": null
+     },
+     "repeats": {
+      "k": 0,
+      "n": 0,
+      "share": null,
+      "ci95": null
+     },
+     "repeats_and_big": {
+      "k": 0,
+      "n": 0,
+      "share": null,
+      "ci95": null
+     }
+    },
+    "Act": {
+     "findings": 6,
+     "tested": 5,
+     "same_direction": {
+      "k": 5,
+      "n": 5,
+      "share": 1.0,
+      "ci95": [
+       0.566,
+       1.0
+      ]
+     },
+     "repeats": {
+      "k": 5,
+      "n": 5,
+      "share": 1.0,
+      "ci95": [
+       0.566,
+       1.0
+      ]
+     },
+     "repeats_and_big": {
+      "k": 5,
+      "n": 5,
+      "share": 1.0,
+      "ci95": [
+       0.566,
+       1.0
+      ]
+     }
+    },
+    "Watch": {
+     "findings": 5,
+     "tested": 4,
+     "same_direction": {
+      "k": 4,
+      "n": 4,
+      "share": 1.0,
+      "ci95": [
+       0.51,
+       1.0
+      ]
+     },
+     "repeats": {
+      "k": 4,
+      "n": 4,
+      "share": 1.0,
+      "ci95": [
+       0.51,
+       1.0
+      ]
+     },
+     "repeats_and_big": {
+      "k": 4,
+      "n": 4,
+      "share": 1.0,
+      "ci95": [
+       0.51,
+       1.0
+      ]
+     }
+    },
+    "Ignore": {
+     "findings": 24,
+     "tested": 20,
+     "same_direction": {
+      "k": 20,
+      "n": 20,
+      "share": 1.0,
+      "ci95": [
+       0.839,
+       1.0
+      ]
+     },
+     "repeats": {
+      "k": 18,
+      "n": 20,
+      "share": 0.9,
+      "ci95": [
+       0.699,
+       0.972
+      ]
+     },
+     "repeats_and_big": {
+      "k": 8,
+      "n": 20,
+      "share": 0.4,
+      "ci95": [
+       0.219,
+       0.613
+      ]
+     }
+    },
+    "p < 0.05": {
+     "findings": 34,
+     "tested": 28,
+     "same_direction": {
+      "k": 28,
+      "n": 28,
+      "share": 1.0,
+      "ci95": [
+       0.879,
+       1.0
+      ]
+     },
+     "repeats": {
+      "k": 26,
+      "n": 28,
+      "share": 0.929,
+      "ci95": [
+       0.774,
+       0.98
+      ]
+     },
+     "repeats_and_big": {
+      "k": 17,
+      "n": 28,
+      "share": 0.607,
+      "ci95": [
+       0.424,
+       0.764
+      ]
+     }
+    },
+    "corrected p (q < 0.05)": {
+     "findings": 34,
+     "tested": 28,
+     "same_direction": {
+      "k": 28,
+      "n": 28,
+      "share": 1.0,
+      "ci95": [
+       0.879,
+       1.0
+      ]
+     },
+     "repeats": {
+      "k": 26,
+      "n": 28,
+      "share": 0.929,
+      "ci95": [
+       0.774,
+       0.98
+      ]
+     },
+     "repeats_and_big": {
+      "k": 17,
+      "n": 28,
+      "share": 0.607,
+      "ci95": [
+       0.424,
+       0.764
+      ]
+     }
+    },
+    "explorer's top 3": {
+     "findings": 3,
+     "tested": 2,
+     "same_direction": {
+      "k": 2,
+      "n": 2,
+      "share": 1.0,
+      "ci95": [
+       0.342,
+       1.0
+      ]
+     },
+     "repeats": {
+      "k": 2,
+      "n": 2,
+      "share": 1.0,
+      "ci95": [
+       0.342,
+       1.0
+      ]
+     },
+     "repeats_and_big": {
+      "k": 2,
+      "n": 2,
+      "share": 1.0,
+      "ci95": [
+       0.342,
+       1.0
+      ]
+     }
+    },
+    "every finding": {
+     "findings": 35,
+     "tested": 29,
+     "same_direction": {
+      "k": 29,
+      "n": 29,
+      "share": 1.0,
+      "ci95": [
+       0.883,
+       1.0
+      ]
+     },
+     "repeats": {
+      "k": 27,
+      "n": 29,
+      "share": 0.931,
+      "ci95": [
+       0.78,
+       0.981
+      ]
+     },
+     "repeats_and_big": {
+      "k": 17,
+      "n": 29,
+      "share": 0.586,
+      "ci95": [
+       0.407,
+       0.745
+      ]
+     }
+    }
+   },
+   "findings": [
+    {
+     "finding": "age",
+     "kind": "main",
+     "grade": "A",
+     "decision": "Act",
+     "p_inside": 0.0,
+     "q_inside": 0.0,
+     "tested": true,
+     "rows_outside": 57871,
+     "same_direction": true,
+     "repeats": true,
+     "repeats_and_big": true,
+     "p_one_sided_outside": 0.0,
+     "odds_ratio_inside": 2.245,
+     "odds_ratio_outside": 2.068,
+     "size_odds_ratio_outside": 10.525
+    },
+    {
+     "finding": "site",
+     "kind": "main",
+     "grade": "A",
+     "decision": "Act",
+     "p_inside": 0.0,
+     "q_inside": 0.0,
+     "tested": false,
+     "why_not": "about the split column itself"
+    },
+    {
+     "finding": "bmi",
+     "kind": "main",
+     "grade": "A",
+     "decision": "Act",
+     "p_inside": 0.0,
+     "q_inside": 0.0,
+     "tested": true,
+     "rows_outside": 57871,
+     "same_direction": true,
+     "repeats": true,
+     "repeats_and_big": true,
+     "p_one_sided_outside": 0.0,
+     "odds_ratio_inside": 2.109,
+     "odds_ratio_outside": 2.054,
+     "size_odds_ratio_outside": 10.35
+    },
+    {
+     "finding": "triglyceride",
+     "kind": "main",
+     "grade": "A",
+     "decision": "Act",
+     "p_inside": 0.0,
+     "q_inside": 0.0,
+     "tested": true,
+     "rows_outside": 57871,
+     "same_direction": true,
+     "repeats": true,
+     "repeats_and_big": true,
+     "p_one_sided_outside": 0.0,
+     "odds_ratio_inside": 1.372,
+     "odds_ratio_outside": 1.393,
+     "size_odds_ratio_outside": 10.099
+    },
+    {
+     "finding": "alt",
+     "kind": "main",
+     "grade": "A",
+     "decision": "Act",
+     "p_inside": 0.0,
+     "q_inside": 0.0,
+     "tested": true,
+     "rows_outside": 57871,
+     "same_direction": true,
+     "repeats": true,
+     "repeats_and_big": true,
+     "p_one_sided_outside": 0.0,
+     "odds_ratio_inside": 1.238,
+     "odds_ratio_outside": 1.223,
+     "size_odds_ratio_outside": 6.504
+    },
+    {
+     "finding": "family_history",
+     "kind": "main",
+     "grade": "A",
+     "decision": "Act",
+     "p_inside": 0.0,
+     "q_inside": 0.0,
+     "tested": true,
+     "rows_outside": 57871,
+     "same_direction": true,
+     "repeats": true,
+     "repeats_and_big": true,
+     "p_one_sided_outside": 1.7e-05,
+     "odds_ratio_inside": 1.963,
+     "odds_ratio_outside": 2.486,
+     "size_odds_ratio_outside": 2.486
+    },
+    {
+     "finding": "sex",
+     "kind": "main",
+     "grade": "B",
+     "decision": "Watch",
+     "p_inside": 0.0,
+     "q_inside": 0.0,
+     "tested": true,
+     "rows_outside": 57871,
+     "same_direction": true,
+     "repeats": true,
+     "repeats_and_big": true,
+     "p_one_sided_outside": 0.0,
+     "odds_ratio_inside": 0.462,
+     "odds_ratio_outside": 0.501,
+     "size_odds_ratio_outside": 0.501
+    },
+    {
+     "finding": "weight_kg",
+     "kind": "main",
+     "grade": "B",
+     "decision": "Watch",
+     "p_inside": 0.0,
+     "q_inside": 0.0,
+     "tested": true,
+     "rows_outside": 57871,
+     "same_direction": true,
+     "repeats": true,
+     "repeats_and_big": true,
+     "p_one_sided_outside": 0.0,
+     "odds_ratio_inside": 1.859,
+     "odds_ratio_outside": 1.752,
+     "size_odds_ratio_outside": 5.399
+    },
+    {
+     "finding": "sbp",
+     "kind": "main",
+     "grade": "B",
+     "decision": "Watch",
+     "p_inside": 0.0,
+     "q_inside": 0.0,
+     "tested": true,
+     "rows_outside": 57871,
+     "same_direction": true,
+     "repeats": true,
+     "repeats_and_big": true,
+     "p_one_sided_outside": 0.0,
+     "odds_ratio_inside": 1.886,
+     "odds_ratio_outside": 1.838,
+     "size_odds_ratio_outside": 5.829
+    },
+    {
+     "finding": "fasting_glucose",
+     "kind": "main",
+     "grade": "B",
+     "decision": "Watch",
+     "p_inside": 0.0,
+     "q_inside": 0.0,
+     "tested": true,
+     "rows_outside": 57871,
+     "same_direction": true,
+     "repeats": true,
+     "repeats_and_big": true,
+     "p_one_sided_outside": 0.0,
+     "odds_ratio_inside": 4.746,
+     "odds_ratio_outside": 5.91,
+     "size_odds_ratio_outside": 27.585
+    },
+    {
+     "finding": "site x fasting_glucose",
+     "kind": "pair",
+     "grade": "B",
+     "decision": "Watch",
+     "p_inside": 0.0,
+     "q_inside": 0.0,
+     "tested": false,
+     "why_not": "about the split column itself"
+    },
+    {
+     "finding": "dbp",
+     "kind": "main",
+     "grade": "C",
+     "decision": "Ignore",
+     "p_inside": 0.0,
+     "q_inside": 0.0,
+     "tested": true,
+     "rows_outside": 57871,
+     "same_direction": true,
+     "repeats": true,
+     "repeats_and_big": true,
+     "p_one_sided_outside": 0.0,
+     "odds_ratio_inside": 1.691,
+     "odds_ratio_outside": 1.665,
+     "size_odds_ratio_outside": 4.021
+    },
+    {
+     "finding": "cholesterol",
+     "kind": "main",
+     "grade": "C",
+     "decision": "Ignore",
+     "p_inside": 0.0,
+     "q_inside": 0.0,
+     "tested": true,
+     "rows_outside": 57871,
+     "same_direction": true,
+     "repeats": true,
+     "repeats_and_big": true,
+     "p_one_sided_outside": 0.0,
+     "odds_ratio_inside": 1.409,
+     "odds_ratio_outside": 1.399,
+     "size_odds_ratio_outside": 2.5
+    },
+    {
+     "finding": "hdl",
+     "kind": "main",
+     "grade": "C",
+     "decision": "Ignore",
+     "p_inside": 0.0,
+     "q_inside": 0.0,
+     "tested": true,
+     "rows_outside": 57871,
+     "same_direction": true,
+     "repeats": true,
+     "repeats_and_big": true,
+     "p_one_sided_outside": 0.0,
+     "odds_ratio_inside": 0.822,
+     "odds_ratio_outside": 0.708,
+     "size_odds_ratio_outside": 0.418
+    },
+    {
+     "finding": "ldl",
+     "kind": "main",
+     "grade": "C",
+     "decision": "Ignore",
+     "p_inside": 0.0,
+     "q_inside": 0.0,
+     "tested": true,
+     "rows_outside": 57871,
+     "same_direction": true,
+     "repeats": true,
+     "repeats_and_big": true,
+     "p_one_sided_outside": 0.0,
+     "odds_ratio_inside": 1.195,
+     "odds_ratio_outside": 1.171,
+     "size_odds_ratio_outside": 1.429
+    },
+    {
+     "finding": "ast",
+     "kind": "main",
+     "grade": "C",
+     "decision": "Ignore",
+     "p_inside": 0.0,
+     "q_inside": 0.0,
+     "tested": true,
+     "rows_outside": 57871,
+     "same_direction": true,
+     "repeats": true,
+     "repeats_and_big": true,
+     "p_one_sided_outside": 0.000241,
+     "odds_ratio_inside": 1.126,
+     "odds_ratio_outside": 1.042,
+     "size_odds_ratio_outside": 1.542
+    },
+    {
+     "finding": "bun",
+     "kind": "main",
+     "grade": "C",
+     "decision": "Ignore",
+     "p_inside": 0.0,
+     "q_inside": 0.0,
+     "tested": true,
+     "rows_outside": 57871,
+     "same_direction": true,
+     "repeats": true,
+     "repeats_and_big": true,
+     "p_one_sided_outside": 0.0,
+     "odds_ratio_inside": 1.289,
+     "odds_ratio_outside": 1.293,
+     "size_odds_ratio_outside": 2.222
+    },
+    {
+     "finding": "creatinine",
+     "kind": "main",
+     "grade": "C",
+     "decision": "Ignore",
+     "p_inside": 0.0,
+     "q_inside": 0.0,
+     "tested": true,
+     "rows_outside": 57871,
+     "same_direction": true,
+     "repeats": true,
+     "repeats_and_big": true,
+     "p_one_sided_outside": 0.0,
+     "odds_ratio_inside": 1.127,
+     "odds_ratio_outside": 1.157,
+     "size_odds_ratio_outside": 1.452
+    },
+    {
+     "finding": "smoking",
+     "kind": "main",
+     "grade": "C",
+     "decision": "Ignore",
+     "p_inside": 0.0,
+     "q_inside": 0.0,
+     "tested": true,
+     "rows_outside": 6725,
+     "same_direction": true,
+     "repeats": true,
+     "repeats_and_big": true,
+     "p_one_sided_outside": 0.013678,
+     "odds_ratio_inside": 0.408,
+     "odds_ratio_outside": 0.701,
+     "size_odds_ratio_outside": 0.701
+    },
+    {
+     "finding": "drinking",
+     "kind": "main",
+     "grade": "C",
+     "decision": "Ignore",
+     "p_inside": 0.0001,
+     "q_inside": 0.0002,
+     "tested": false,
+     "why_not": "too few outside rows in the group"
+    },
+    {
+     "finding": "height_cm",
+     "kind": "main",
+     "grade": "C",
+     "decision": "Ignore",
+     "p_inside": 0.0021,
+     "q_inside": 0.0044,
+     "tested": true,
+     "rows_outside": 57871,
+     "same_direction": true,
+     "repeats": false,
+     "repeats_and_big": false,
+     "p_one_sided_outside": 0.423904,
+     "odds_ratio_inside": 1.072,
+     "odds_ratio_outside": 1.006,
+     "size_odds_ratio_outside": 1.083
+    },
+    {
+     "finding": "age x fasting_glucose",
+     "kind": "pair",
+     "grade": "C",
+     "decision": "Ignore",
+     "p_inside": 0.0,
+     "q_inside": 0.0,
+     "tested": true,
+     "rows_outside": 57871,
+     "same_direction": true,
+     "repeats": true,
+     "repeats_and_big": false,
+     "p_one_sided_outside": 0.001656,
+     "odds_ratio_inside": 0.824,
+     "odds_ratio_outside": 0.91,
+     "size_odds_ratio_outside": 0.91
+    },
+    {
+     "finding": "age x bmi",
+     "kind": "pair",
+     "grade": "C",
+     "decision": "Ignore",
+     "p_inside": 0.0,
+     "q_inside": 0.0,
+     "tested": true,
+     "rows_outside": 57871,
+     "same_direction": true,
+     "repeats": true,
+     "repeats_and_big": false,
+     "p_one_sided_outside": 1e-06,
+     "odds_ratio_inside": 0.869,
+     "odds_ratio_outside": 0.898,
+     "size_odds_ratio_outside": 0.898
+    },
+    {
+     "finding": "bmi x fasting_glucose",
+     "kind": "pair",
+     "grade": "C",
+     "decision": "Ignore",
+     "p_inside": 0.0,
+     "q_inside": 0.0,
+     "tested": true,
+     "rows_outside": 57871,
+     "same_direction": true,
+     "repeats": true,
+     "repeats_and_big": false,
+     "p_one_sided_outside": 4e-06,
+     "odds_ratio_inside": 0.854,
+     "odds_ratio_outside": 0.867,
+     "size_odds_ratio_outside": 0.867
+    },
+    {
+     "finding": "age x triglyceride",
+     "kind": "pair",
+     "grade": "C",
+     "decision": "Ignore",
+     "p_inside": 0.0,
+     "q_inside": 0.0,
+     "tested": true,
+     "rows_outside": 57871,
+     "same_direction": true,
+     "repeats": true,
+     "repeats_and_big": false,
+     "p_one_sided_outside": 0.049753,
+     "odds_ratio_inside": 0.961,
+     "odds_ratio_outside": 0.969,
+     "size_odds_ratio_outside": 0.969
+    },
+    {
+     "finding": "age x weight_kg",
+     "kind": "pair",
+     "grade": "C",
+     "decision": "Ignore",
+     "p_inside": 0.0,
+     "q_inside": 0.0,
+     "tested": true,
+     "rows_outside": 57871,
+     "same_direction": true,
+     "repeats": true,
+     "repeats_and_big": false,
+     "p_one_sided_outside": 0.00073,
+     "odds_ratio_inside": 0.919,
+     "odds_ratio_outside": 0.93,
+     "size_odds_ratio_outside": 0.93
+    },
+    {
+     "finding": "weight_kg x creatinine",
+     "kind": "pair",
+     "grade": "C",
+     "decision": "Ignore",
+     "p_inside": 0.0,
+     "q_inside": 0.0,
+     "tested": true,
+     "rows_outside": 57871,
+     "same_direction": true,
+     "repeats": true,
+     "repeats_and_big": false,
+     "p_one_sided_outside": 0.000789,
+     "odds_ratio_inside": 0.835,
+     "odds_ratio_outside": 0.903,
+     "size_odds_ratio_outside": 0.903
+    },
+    {
+     "finding": "weight_kg x fasting_glucose",
+     "kind": "pair",
+     "grade": "C",
+     "decision": "Ignore",
+     "p_inside": 0.0,
+     "q_inside": 0.0,
+     "tested": true,
+     "rows_outside": 57871,
+     "same_direction": true,
+     "repeats": true,
+     "repeats_and_big": false,
+     "p_one_sided_outside": 2e-06,
+     "odds_ratio_inside": 0.883,
+     "odds_ratio_outside": 0.862,
+     "size_odds_ratio_outside": 0.862
+    },
+    {
+     "finding": "fasting_glucose x triglyceride",
+     "kind": "pair",
+     "grade": "C",
+     "decision": "Ignore",
+     "p_inside": 0.0,
+     "q_inside": 0.0,
+     "tested": true,
+     "rows_outside": 57871,
+     "same_direction": true,
+     "repeats": true,
+     "repeats_and_big": false,
+     "p_one_sided_outside": 0.0,
+     "odds_ratio_inside": 0.93,
+     "odds_ratio_outside": 0.912,
+     "size_odds_ratio_outside": 0.912
+    },
+    {
+     "finding": "weight_kg x bmi",
+     "kind": "pair",
+     "grade": "C",
+     "decision": "Ignore",
+     "p_inside": 0.0,
+     "q_inside": 0.0,
+     "tested": true,
+     "rows_outside": 57871,
+     "same_direction": true,
+     "repeats": true,
+     "repeats_and_big": false,
+     "p_one_sided_outside": 3e-06,
+     "odds_ratio_inside": 0.886,
+     "odds_ratio_outside": 0.923,
+     "size_odds_ratio_outside": 0.923
+    },
+    {
+     "finding": "alt x creatinine",
+     "kind": "pair",
+     "grade": "C",
+     "decision": "Ignore",
+     "p_inside": 0.0007,
+     "q_inside": 0.0016,
+     "tested": true,
+     "rows_outside": 57871,
+     "same_direction": true,
+     "repeats": false,
+     "repeats_and_big": false,
+     "p_one_sided_outside": 0.483316,
+     "odds_ratio_inside": 0.974,
+     "odds_ratio_outside": 0.999,
+     "size_odds_ratio_outside": 0.999
+    },
+    {
+     "finding": "age x site",
+     "kind": "pair",
+     "grade": "C",
+     "decision": "Ignore",
+     "p_inside": 0.0012,
+     "q_inside": 0.0026,
+     "tested": false,
+     "why_not": "about the split column itself"
+    },
+    {
+     "finding": "site x creatinine",
+     "kind": "pair",
+     "grade": "C",
+     "decision": "Ignore",
+     "p_inside": 0.0208,
+     "q_inside": 0.0428,
+     "tested": false,
+     "why_not": "about the split column itself"
+    },
+    {
+     "finding": "site x alt",
+     "kind": "pair",
+     "grade": "C",
+     "decision": "Ignore",
+     "p_inside": 0.0219,
+     "q_inside": 0.0438,
+     "tested": false,
+     "why_not": "about the split column itself"
+    },
+    {
+     "finding": "age x alt",
+     "kind": "pair",
+     "grade": "C",
+     "decision": "Ignore",
+     "p_inside": 0.5712,
+     "q_inside": 1.0,
+     "tested": true,
+     "rows_outside": 57871,
+     "same_direction": true,
+     "repeats": true,
+     "repeats_and_big": false,
+     "p_one_sided_outside": 0.026706,
+     "odds_ratio_inside": 1.007,
+     "odds_ratio_outside": 1.039,
+     "size_odds_ratio_outside": 1.039
+    }
+   ]
+  },
+  {
+   "run": "maternity_ke_ug_site",
+   "set": "maternity_ke_ug",
+   "split": "site",
+   "split_column": "facility",
+   "outcome": "stillbirth",
+   "span": {
+    "inside": "19 of 23 sites",
+    "outside": "4 sites"
+   },
+   "rows_inside": 34636,
+   "rows_outside": 14006,
+   "outcome_rate_inside": 0.0422,
+   "outcome_rate_outside": 0.0464,
+   "grades": {
+    "A": 6,
+    "B": 1,
+    "C": 20,
+    "?": 1
+   },
+   "shuffled_columns": {
+    "shuffled_birth_weight": "C",
+    "shuffled_facility": "C",
+    "shuffled_country": "C"
+   },
+   "top3": [
+    "birth_weight",
+    "facility",
+    "country"
+   ],
+   "results": {
+    "Grade A": {
+     "findings": 6,
+     "tested": 5,
+     "same_direction": {
+      "k": 5,
+      "n": 5,
+      "share": 1.0,
+      "ci95": [
+       0.566,
+       1.0
+      ]
+     },
+     "repeats": {
+      "k": 4,
+      "n": 5,
+      "share": 0.8,
+      "ci95": [
+       0.376,
+       0.964
+      ]
+     },
+     "repeats_and_big": {
+      "k": 3,
+      "n": 5,
+      "share": 0.6,
+      "ci95": [
+       0.231,
+       0.882
+      ]
+     }
+    },
+    "Grade B": {
+     "findings": 1,
+     "tested": 1,
+     "same_direction": {
+      "k": 1,
+      "n": 1,
+      "share": 1.0,
+      "ci95": [
+       0.207,
+       1.0
+      ]
+     },
+     "repeats": {
+      "k": 1,
+      "n": 1,
+      "share": 1.0,
+      "ci95": [
+       0.207,
+       1.0
+      ]
+     },
+     "repeats_and_big": {
+      "k": 1,
+      "n": 1,
+      "share": 1.0,
+      "ci95": [
+       0.207,
+       1.0
+      ]
+     }
+    },
+    "Grade C": {
+     "findings": 17,
+     "tested": 13,
+     "same_direction": {
+      "k": 8,
+      "n": 13,
+      "share": 0.615,
+      "ci95": [
+       0.355,
+       0.823
+      ]
+     },
+     "repeats": {
+      "k": 3,
+      "n": 13,
+      "share": 0.231,
+      "ci95": [
+       0.082,
+       0.503
+      ]
+     },
+     "repeats_and_big": {
+      "k": 3,
+      "n": 13,
+      "share": 0.231,
+      "ci95": [
+       0.082,
+       0.503
+      ]
+     }
+    },
+    "Grade ?": {
+     "findings": 1,
+     "tested": 0,
+     "same_direction": {
+      "k": 0,
+      "n": 0,
+      "share": null,
+      "ci95": null
+     },
+     "repeats": {
+      "k": 0,
+      "n": 0,
+      "share": null,
+      "ci95": null
+     },
+     "repeats_and_big": {
+      "k": 0,
+      "n": 0,
+      "share": null,
+      "ci95": null
+     }
+    },
+    "Act": {
+     "findings": 4,
+     "tested": 4,
+     "same_direction": {
+      "k": 4,
+      "n": 4,
+      "share": 1.0,
+      "ci95": [
+       0.51,
+       1.0
+      ]
+     },
+     "repeats": {
+      "k": 4,
+      "n": 4,
+      "share": 1.0,
+      "ci95": [
+       0.51,
+       1.0
+      ]
+     },
+     "repeats_and_big": {
+      "k": 3,
+      "n": 4,
+      "share": 0.75,
+      "ci95": [
+       0.301,
+       0.954
+      ]
+     }
+    },
+    "Watch": {
+     "findings": 3,
+     "tested": 2,
+     "same_direction": {
+      "k": 2,
+      "n": 2,
+      "share": 1.0,
+      "ci95": [
+       0.342,
+       1.0
+      ]
+     },
+     "repeats": {
+      "k": 1,
+      "n": 2,
+      "share": 0.5,
+      "ci95": [
+       0.095,
+       0.905
+      ]
+     },
+     "repeats_and_big": {
+      "k": 1,
+      "n": 2,
+      "share": 0.5,
+      "ci95": [
+       0.095,
+       0.905
+      ]
+     }
+    },
+    "Ignore": {
+     "findings": 18,
+     "tested": 13,
+     "same_direction": {
+      "k": 8,
+      "n": 13,
+      "share": 0.615,
+      "ci95": [
+       0.355,
+       0.823
+      ]
+     },
+     "repeats": {
+      "k": 3,
+      "n": 13,
+      "share": 0.231,
+      "ci95": [
+       0.082,
+       0.503
+      ]
+     },
+     "repeats_and_big": {
+      "k": 3,
+      "n": 13,
+      "share": 0.231,
+      "ci95": [
+       0.082,
+       0.503
+      ]
+     }
+    },
+    "p < 0.05": {
+     "findings": 22,
+     "tested": 16,
+     "same_direction": {
+      "k": 12,
+      "n": 16,
+      "share": 0.75,
+      "ci95": [
+       0.505,
+       0.898
+      ]
+     },
+     "repeats": {
+      "k": 7,
+      "n": 16,
+      "share": 0.438,
+      "ci95": [
+       0.231,
+       0.668
+      ]
+     },
+     "repeats_and_big": {
+      "k": 6,
+      "n": 16,
+      "share": 0.375,
+      "ci95": [
+       0.185,
+       0.614
+      ]
+     }
+    },
+    "corrected p (q < 0.05)": {
+     "findings": 18,
+     "tested": 14,
+     "same_direction": {
+      "k": 10,
+      "n": 14,
+      "share": 0.714,
+      "ci95": [
+       0.454,
+       0.883
+      ]
+     },
+     "repeats": {
+      "k": 6,
+      "n": 14,
+      "share": 0.429,
+      "ci95": [
+       0.214,
+       0.674
+      ]
+     },
+     "repeats_and_big": {
+      "k": 5,
+      "n": 14,
+      "share": 0.357,
+      "ci95": [
+       0.163,
+       0.612
+      ]
+     }
+    },
+    "explorer's top 3": {
+     "findings": 3,
+     "tested": 2,
+     "same_direction": {
+      "k": 2,
+      "n": 2,
+      "share": 1.0,
+      "ci95": [
+       0.342,
+       1.0
+      ]
+     },
+     "repeats": {
+      "k": 2,
+      "n": 2,
+      "share": 1.0,
+      "ci95": [
+       0.342,
+       1.0
+      ]
+     },
+     "repeats_and_big": {
+      "k": 2,
+      "n": 2,
+      "share": 1.0,
+      "ci95": [
+       0.342,
+       1.0
+      ]
+     }
+    },
+    "every finding": {
+     "findings": 25,
+     "tested": 19,
+     "same_direction": {
+      "k": 14,
+      "n": 19,
+      "share": 0.737,
+      "ci95": [
+       0.512,
+       0.882
+      ]
+     },
+     "repeats": {
+      "k": 8,
+      "n": 19,
+      "share": 0.421,
+      "ci95": [
+       0.231,
+       0.637
+      ]
+     },
+     "repeats_and_big": {
+      "k": 7,
+      "n": 19,
+      "share": 0.368,
+      "ci95": [
+       0.191,
+       0.59
+      ]
+     }
+    }
+   },
+   "findings": [
+    {
+     "finding": "country",
+     "kind": "main",
+     "grade": "A",
+     "decision": "Act",
+     "p_inside": 0.0,
+     "q_inside": 0.0,
+     "tested": true,
+     "rows_outside": 14006,
+     "same_direction": true,
+     "repeats": true,
+     "repeats_and_big": true,
+     "p_one_sided_outside": 0.001624,
+     "odds_ratio_inside": 0.439,
+     "odds_ratio_outside": 0.754,
+     "size_odds_ratio_outside": 0.754
+    },
+    {
+     "finding": "facility",
+     "kind": "main",
+     "grade": "A",
+     "decision": "Watch",
+     "p_inside": 0.0,
+     "q_inside": 0.0,
+     "tested": false,
+     "why_not": "about the split column itself"
+    },
+    {
+     "finding": "mother_age",
+     "kind": "main",
+     "grade": "A",
+     "decision": "Watch",
+     "p_inside": 0.0,
+     "q_inside": 0.0,
+     "tested": true,
+     "rows_outside": 13946,
+     "same_direction": true,
+     "repeats": false,
+     "repeats_and_big": false,
+     "p_one_sided_outside": 0.155589,
+     "odds_ratio_inside": 1.56,
+     "odds_ratio_outside": 1.162,
+     "size_odds_ratio_outside": 1.162
+    },
+    {
+     "finding": "gestational_age",
+     "kind": "main",
+     "grade": "A",
+     "decision": "Act",
+     "p_inside": 0.0,
+     "q_inside": 0.0,
+     "tested": true,
+     "rows_outside": 13543,
+     "same_direction": true,
+     "repeats": true,
+     "repeats_and_big": true,
+     "p_one_sided_outside": 0.0,
+     "odds_ratio_inside": 22.27,
+     "odds_ratio_outside": 48.078,
+     "size_odds_ratio_outside": 48.078
+    },
+    {
+     "finding": "birth_weight",
+     "kind": "main",
+     "grade": "A",
+     "decision": "Act",
+     "p_inside": 0.0,
+     "q_inside": 0.0,
+     "tested": true,
+     "rows_outside": 13674,
+     "same_direction": true,
+     "repeats": true,
+     "repeats_and_big": true,
+     "p_one_sided_outside": 0.0,
+     "odds_ratio_inside": 33.01,
+     "odds_ratio_outside": 49.68,
+     "size_odds_ratio_outside": 49.68
+    },
+    {
+     "finding": "delivery",
+     "kind": "main",
+     "grade": "A",
+     "decision": "Act",
+     "p_inside": 0.0,
+     "q_inside": 0.0,
+     "tested": true,
+     "rows_outside": 13747,
+     "same_direction": true,
+     "repeats": true,
+     "repeats_and_big": false,
+     "p_one_sided_outside": 0.006095,
+     "odds_ratio_inside": 0.472,
+     "odds_ratio_outside": 0.786,
+     "size_odds_ratio_outside": 0.786
+    },
+    {
+     "finding": "referred_in",
+     "kind": "main",
+     "grade": "B",
+     "decision": "Watch",
+     "p_inside": 0.0,
+     "q_inside": 0.0,
+     "tested": true,
+     "rows_outside": 10102,
+     "same_direction": true,
+     "repeats": true,
+     "repeats_and_big": true,
+     "p_one_sided_outside": 0.0,
+     "odds_ratio_inside": 0.425,
+     "odds_ratio_outside": 0.409,
+     "size_odds_ratio_outside": 0.409
+    },
+    {
+     "finding": "sex",
+     "kind": "main",
+     "grade": "C",
+     "decision": "Ignore",
+     "p_inside": 0.0,
+     "q_inside": 0.0,
+     "tested": true,
+     "rows_outside": 13678,
+     "same_direction": false,
+     "repeats": false,
+     "repeats_and_big": false,
+     "p_one_sided_outside": 0.813697,
+     "odds_ratio_inside": 1.0,
+     "odds_ratio_outside": 1.08,
+     "size_odds_ratio_outside": 1.08
+    },
+    {
+     "finding": "quarter",
+     "kind": "main",
+     "grade": "C",
+     "decision": "Ignore",
+     "p_inside": 0.0081,
+     "q_inside": 0.026,
+     "tested": true,
+     "rows_outside": 13973,
+     "same_direction": false,
+     "repeats": false,
+     "repeats_and_big": false,
+     "p_one_sided_outside": 0.622617,
+     "odds_ratio_inside": 0.838,
+     "odds_ratio_outside": 1.033,
+     "size_odds_ratio_outside": 1.033
+    },
+    {
+     "finding": "multiple_birth",
+     "kind": "main",
+     "grade": "C",
+     "decision": "Ignore",
+     "p_inside": 0.4084,
+     "q_inside": 0.9475,
+     "tested": true,
+     "rows_outside": 13858,
+     "same_direction": true,
+     "repeats": false,
+     "repeats_and_big": false,
+     "p_one_sided_outside": 0.053365,
+     "odds_ratio_inside": 1.206,
+     "odds_ratio_outside": 1.321,
+     "size_odds_ratio_outside": 1.321
+    },
+    {
+     "finding": "gestational_age x birth_weight",
+     "kind": "pair",
+     "grade": "C",
+     "decision": "Ignore",
+     "p_inside": 0.0,
+     "q_inside": 0.0,
+     "tested": true,
+     "rows_outside": 14006,
+     "same_direction": false,
+     "repeats": false,
+     "repeats_and_big": false,
+     "p_one_sided_outside": 0.940552,
+     "odds_ratio_inside": 2.16,
+     "odds_ratio_outside": 0.474,
+     "size_odds_ratio_outside": 0.474
+    },
+    {
+     "finding": "gestational_age x delivery",
+     "kind": "pair",
+     "grade": "C",
+     "decision": "Ignore",
+     "p_inside": 0.0,
+     "q_inside": 0.0,
+     "tested": true,
+     "rows_outside": 14006,
+     "same_direction": true,
+     "repeats": false,
+     "repeats_and_big": false,
+     "p_one_sided_outside": 0.065763,
+     "odds_ratio_inside": 1.059,
+     "odds_ratio_outside": 0.641,
+     "size_odds_ratio_outside": 0.641
+    },
+    {
+     "finding": "birth_weight x delivery",
+     "kind": "pair",
+     "grade": "C",
+     "decision": "Ignore",
+     "p_inside": 0.0,
+     "q_inside": 0.0,
+     "tested": true,
+     "rows_outside": 14006,
+     "same_direction": true,
+     "repeats": true,
+     "repeats_and_big": true,
+     "p_one_sided_outside": 0.042018,
+     "odds_ratio_inside": 1.588,
+     "odds_ratio_outside": 1.605,
+     "size_odds_ratio_outside": 1.605
+    },
+    {
+     "finding": "facility x birth_weight",
+     "kind": "pair",
+     "grade": "C",
+     "decision": "Ignore",
+     "p_inside": 0.0,
+     "q_inside": 0.0,
+     "tested": false,
+     "why_not": "about the split column itself"
+    },
+    {
+     "finding": "facility x sex",
+     "kind": "pair",
+     "grade": "C",
+     "decision": "Ignore",
+     "p_inside": 0.0,
+     "q_inside": 0.0,
+     "tested": false,
+     "why_not": "about the split column itself"
+    },
+    {
+     "finding": "country x delivery",
+     "kind": "pair",
+     "grade": "C",
+     "decision": "Ignore",
+     "p_inside": 0.0007,
+     "q_inside": 0.0025,
+     "tested": true,
+     "rows_outside": 14006,
+     "same_direction": false,
+     "repeats": false,
+     "repeats_and_big": false,
+     "p_one_sided_outside": 0.519084,
+     "odds_ratio_inside": 2.164,
+     "odds_ratio_outside": 0.989,
+     "size_odds_ratio_outside": 0.989
+    },
+    {
+     "finding": "sex x gestational_age",
+     "kind": "pair",
+     "grade": "C",
+     "decision": "Ignore",
+     "p_inside": 0.0007,
+     "q_inside": 0.0027,
+     "tested": true,
+     "rows_outside": 14006,
+     "same_direction": true,
+     "repeats": false,
+     "repeats_and_big": false,
+     "p_one_sided_outside": 0.256568,
+     "odds_ratio_inside": 0.809,
+     "odds_ratio_outside": 0.846,
+     "size_odds_ratio_outside": 0.846
+    },
+    {
+     "finding": "referred_in x birth_weight",
+     "kind": "pair",
+     "grade": "C",
+     "decision": "Ignore",
+     "p_inside": 0.006,
+     "q_inside": 0.0205,
+     "tested": true,
+     "rows_outside": 14006,
+     "same_direction": true,
+     "repeats": false,
+     "repeats_and_big": false,
+     "p_one_sided_outside": 0.272432,
+     "odds_ratio_inside": 0.465,
+     "odds_ratio_outside": 0.751,
+     "size_odds_ratio_outside": 0.751
+    },
+    {
+     "finding": "multiple_birth x delivery",
+     "kind": "pair",
+     "grade": "C",
+     "decision": "Ignore",
+     "p_inside": 0.0259,
+     "q_inside": 0.0792,
+     "tested": true,
+     "rows_outside": 14006,
+     "same_direction": true,
+     "repeats": false,
+     "repeats_and_big": false,
+     "p_one_sided_outside": 0.404851,
+     "odds_ratio_inside": 0.549,
+     "odds_ratio_outside": 0.909,
+     "size_odds_ratio_outside": 0.909
+    },
+    {
+     "finding": "country x birth_weight",
+     "kind": "pair",
+     "grade": "C",
+     "decision": "Ignore",
+     "p_inside": 0.0285,
+     "q_inside": 0.0827,
+     "tested": true,
+     "rows_outside": 14006,
+     "same_direction": true,
+     "repeats": true,
+     "repeats_and_big": true,
+     "p_one_sided_outside": 0.00226,
+     "odds_ratio_inside": 2.403,
+     "odds_ratio_outside": 3.216,
+     "size_odds_ratio_outside": 3.216
+    },
+    {
+     "finding": "facility x delivery",
+     "kind": "pair",
+     "grade": "C",
+     "decision": "Ignore",
+     "p_inside": 0.0412,
+     "q_inside": 0.1138,
+     "tested": false,
+     "why_not": "about the split column itself"
+    },
+    {
+     "finding": "multiple_birth x birth_weight",
+     "kind": "pair",
+     "grade": "C",
+     "decision": "Ignore",
+     "p_inside": 0.044,
+     "q_inside": 0.1161,
+     "tested": false,
+     "why_not": "too few outside rows in the pair cell"
+    },
+    {
+     "finding": "country x sex",
+     "kind": "pair",
+     "grade": "C",
+     "decision": "Ignore",
+     "p_inside": 0.0532,
+     "q_inside": 0.1341,
+     "tested": true,
+     "rows_outside": 14006,
+     "same_direction": false,
+     "repeats": false,
+     "repeats_and_big": false,
+     "p_one_sided_outside": 0.817194,
+     "odds_ratio_inside": 1.137,
+     "odds_ratio_outside": 0.834,
+     "size_odds_ratio_outside": 0.834
+    },
+    {
+     "finding": "mother_age x birth_weight",
+     "kind": "pair",
+     "grade": "C",
+     "decision": "Ignore",
+     "p_inside": 0.1494,
+     "q_inside": 0.3612,
+     "tested": true,
+     "rows_outside": 14006,
+     "same_direction": true,
+     "repeats": true,
+     "repeats_and_big": true,
+     "p_one_sided_outside": 0.027815,
+     "odds_ratio_inside": 1.861,
+     "odds_ratio_outside": 2.001,
+     "size_odds_ratio_outside": 2.001
+    },
+    {
+     "finding": "facility x referred_in",
+     "kind": "pair",
+     "grade": "?",
+     "decision": "Ignore",
+     "p_inside": 0.0,
+     "q_inside": 0.0001,
+     "tested": false,
+     "why_not": "about the split column itself"
+    }
+   ]
+  }
+ ]
+}
