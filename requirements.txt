@@ -9,7 +9,7 @@ lightgbm==4.7.0
 dowhy==0.14
 openpyxl==3.1.5
 rdata==1.1.0  # reads one R data file (danish_acute); MIT licence. pyreadr (AGPL) was used before
-pytest==9.1.1
+pytest==9.2.0
 # pulled in by the packages above
 causal-learn==0.1.4.8  # dowhy
 cffi==2.1.1  # clarabel
