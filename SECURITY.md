@@ -7,7 +7,7 @@ Please report security problems privately. If GitHub private vulnerability repor
 in the repository's **Security** tab. While the repository is private, contact a maintainer through an existing
 private channel.
 
-Project contact email: [Maintainer to provide a project email before publication.]
+Project contact email: [Project inbox pending.]
 
 Examples of what to report: a way to make TGX run code from a table or a file name, read or write files outside
 its folders, leak per-patient data into a report, or accept a downloaded file that does not match its recorded

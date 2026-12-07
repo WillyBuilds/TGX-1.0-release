@@ -1,8 +1,8 @@
 # Grading rules of TGX 1.0 (a history: the first rules of 7 Nov 2026 to the fixes of 20 Nov 2026)
 
-These rules decide the grade of every finding. The engine may change how it explores during development, with grading rules fixed for each benchmark run. Numerical examples on this page describe the dated development runs named in each section. See the [verified 23 Nov archive benchmark](../paper/verified-results.md) for the rerun results.
+These rules decide the grade of every finding. The engine's exploration methods changed during development, with grading rules fixed for each benchmark run. Numerical examples on this page describe the dated development runs named in each section. See the [verified 23 Nov archive benchmark](../paper/verified-results.md#earlier-development-benchmark-23-nov-2026) for the rerun results.
 
-How to read this page: it is a history. The first table is v0.1. Each later section (v0.2, v0.3, the Decision rules, v0.4, v0.5, the changes of 19 Nov, the fixes of 20 Nov) changes or adds to what is above it. The latest rule wins. The labels v0.1 to v0.5 name versions of this page, not of the software. The software has one version, 1.0, until the paper is submitted or published; earlier states of it are named by their date.
+The first table is v0.1. Each later section (v0.2, v0.3, the Decision rules, v0.4, v0.5, the changes of 19 Nov, the fixes of 20 Nov) changes or adds to the earlier rules. The latest rule applies. The labels v0.1 to v0.5 refer to this page's revisions. This repository contains the software's 1.0 source snapshot. Earlier development states are named by date.
 
 ## Where the code differs from the first table (checked 19 Nov 2026)
 
@@ -41,12 +41,12 @@ Not a fault of the engine, but of the evidence scripts (stated in the reports an
 
 ## The nine fixes of 20 Nov 2026 (decided by the project owner; part of version 1.0)
 
-The project owner chose on 20 Nov 2026 to fix the known faults before the paper. The result is still version 1.0: the version number changes only once the paper is submitted or published (the project owner, 20 Nov).
+The project owner chose on 20 Nov 2026 to fix the known faults before the paper. At that stage, the project kept these changes within version 1.0.
 **This section was written and committed before any result of the fixed engine was seen.** Each fix is the
 smallest change that removes the fault. No threshold is changed and no check is added or removed.
 
-Names: there is one version, **1.0**, until the paper is submitted or published. Earlier states are named by
-their date: "the state of 18 Nov" and "the state frozen on 19 Nov" (commit `5037249`, "before the fixes").
+Earlier states in this section are named by date: "the state of 18 Nov" and "the state frozen on 19 Nov"
+(development archive commit `5037249`, "before the fixes").
 Older text, commit messages and result files that say "1.1" mean the state frozen on 19 Nov, and those that
 say "1.0-rc1" or "1.0-rc2" mean the states of 18 and 19 Nov.
 

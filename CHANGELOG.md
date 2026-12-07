@@ -1,10 +1,10 @@
 # Changelog
 
-TGX has one version, **1.0**, until the paper is submitted or published. Until then every change below is
-part of 1.0 and is dated, not numbered. Older commit messages and result files that say "1.1", "1.0-rc1" or
-"1.0-rc2" mean the states of 19 Nov, 18 Nov and 19 Nov listed here.
+This repository contains the **TGX 1.0** source snapshot. The dated entries describe its development history.
+Older commit messages and result files that say "1.1", "1.0-rc1" or "1.0-rc2" refer to the development states
+of 19 Nov, 18 Nov and 19 Nov listed here.
 
-## 1.0 (in development until the paper is submitted)
+## 1.0
 
 ### Release review
 
@@ -37,7 +37,7 @@ fingerprints, every package and GitHub action pinned, one formatter and linter),
 the AGPL package pyreadr replaced by rdata (MIT) with an identical table, and the open-source documents
 (`LICENSE`, `CONTRIBUTING.md`, `SECURITY.md`, `CITATION.cff`).
 
-### 19 Nov 2026: earlier benchmark snapshot at commit `5037249`
+### 19 Nov 2026: earlier benchmark snapshot (development archive commit `5037249`)
 
 - The control chart's limits and run rule grow with the number of points (false alarms on steady made-up
   series 40 of 200 down to 5).
@@ -53,4 +53,4 @@ check.
 
 ## Before 18 Nov
 
-A first engine (7 to 16 Nov) was retired on 19 Nov. It is kept in the git history at commit `4d37f44`.
+A first engine (7 to 16 Nov) was retired on 19 Nov. The development archive records it at commit `4d37f44`.

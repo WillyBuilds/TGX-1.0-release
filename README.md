@@ -54,7 +54,7 @@ outcome clock starts (findings about any other column are moved from Act to Watc
 
 | Part | File | What it does |
 |---|---|---|
-| Explorer | `engine/ml_explore.py` | Three models (explainable boosting machine, LightGBM, logistic regression) rank what drives the outcome. |
+| Explorer | `engine/ml_explore.py` | Three models (explainable boosting machine, LightGBM, logistic regression) rank candidate associations with the outcome. |
 | Judge | `engine/judge.py` | Grades every candidate A / B / C / ? with eight checks, including a repeat on held-back rows, a many-tests correction, third-factor adjustment, and shuffled negative-control columns. |
 | Decision | `engine/decision.py` | Sorts findings into **Act**, **Watch** or **Ignore**. Act gives a finding priority for human review. |
 | Brief | `engine/brief.py` | One page for a department lead: real change or noise (control chart), the lists with reasons, tempting links that failed the checks, expected rates per group. |
