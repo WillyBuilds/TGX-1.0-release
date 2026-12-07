@@ -1,8 +1,5 @@
 <p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/tgx-wordmark-dark.svg">
-    <img src="assets/tgx-wordmark.svg" alt="TGX" width="240">
-  </picture>
+  <img src="https://raw.githubusercontent.com/WillyBuilds/TGX-1.0-release/main/assets/tgx-wordmark.png" alt="TGX" width="240">
 </p>
 
 # TGX: Trust-Graded eXplorer
