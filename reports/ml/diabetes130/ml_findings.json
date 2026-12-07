@@ -1,0 +1,2572 @@
+{
+ "part": "ml_explorer",
+ "version": "0.2",
+ "outcome": "readmit_30d",
+ "seed": 7,
+ "rows": 69973,
+ "rows_learn": 48981,
+ "rows_checked": 20992,
+ "held_back_rows_fingerprint": "de383cf283056763",
+ "library_versions": {
+  "python": "3.13.18",
+  "numpy": "2.5.3",
+  "pandas": "3.0.5",
+  "scipy": "1.18.1",
+  "scikit-learn": "1.9.1",
+  "interpret-core": "0.7.8",
+  "lightgbm": "4.7.0",
+  "dowhy": "0.14"
+ },
+ "patient_column": null,
+ "patients": null,
+ "split_by_patient": false,
+ "outcome_rate": 0.0897,
+ "columns_used": [
+  "race",
+  "gender",
+  "age",
+  "admission_type_id",
+  "discharge_disposition_id",
+  "admission_source_id",
+  "time_in_hospital",
+  "payer_code",
+  "medical_specialty",
+  "num_lab_procedures",
+  "num_procedures",
+  "num_medications",
+  "number_outpatient",
+  "number_emergency",
+  "number_inpatient",
+  "number_diagnoses",
+  "max_glu_serum",
+  "A1Cresult",
+  "metformin",
+  "repaglinide",
+  "nateglinide",
+  "chlorpropamide",
+  "glimepiride",
+  "acetohexamide",
+  "glipizide",
+  "glyburide",
+  "tolbutamide",
+  "pioglitazone",
+  "rosiglitazone",
+  "acarbose",
+  "miglitol",
+  "troglitazone",
+  "tolazamide",
+  "insulin",
+  "glyburide-metformin",
+  "glipizide-metformin",
+  "metformin-rosiglitazone",
+  "metformin-pioglitazone",
+  "change",
+  "diabetesMed",
+  "a1c_tested",
+  "diag_1_group"
+ ],
+ "columns_left_out": {
+  "examide": "only one value",
+  "citoglipton": "only one value",
+  "glimepiride-pioglitazone": "only one value"
+ },
+ "cleaning": {
+  "rows_in": 69973,
+  "infinite_values_set_missing": 0,
+  "missing_codes": {},
+  "identical_rows": 2,
+  "identical_rows_dropped": 0,
+  "rows_out": 69973
+ },
+ "performance_on_held_back": {
+  "ebm": {
+   "auc": 0.6479,
+   "brier": 0.07914,
+   "calibration": [
+    {
+     "predicted": 0.0348,
+     "observed": 0.0433,
+     "n": 2100
+    },
+    {
+     "predicted": 0.0492,
+     "observed": 0.049,
+     "n": 2100
+    },
+    {
+     "predicted": 0.0572,
+     "observed": 0.0572,
+     "n": 2099
+    },
+    {
+     "predicted": 0.0644,
+     "observed": 0.0662,
+     "n": 2099
+    },
+    {
+     "predicted": 0.0715,
+     "observed": 0.0681,
+     "n": 2099
+    },
+    {
+     "predicted": 0.0799,
+     "observed": 0.0815,
+     "n": 2099
+    },
+    {
+     "predicted": 0.0908,
+     "observed": 0.0924,
+     "n": 2099
+    },
+    {
+     "predicted": 0.1055,
+     "observed": 0.0962,
+     "n": 2099
+    },
+    {
+     "predicted": 0.1291,
+     "observed": 0.1286,
+     "n": 2099
+    },
+    {
+     "predicted": 0.216,
+     "observed": 0.2144,
+     "n": 2099
+    }
+   ]
+  },
+  "lightgbm": {
+   "auc": 0.6547,
+   "brier": 0.07872,
+   "calibration": [
+    {
+     "predicted": 0.0289,
+     "observed": 0.0362,
+     "n": 2100
+    },
+    {
+     "predicted": 0.0421,
+     "observed": 0.0495,
+     "n": 2100
+    },
+    {
+     "predicted": 0.0514,
+     "observed": 0.0562,
+     "n": 2099
+    },
+    {
+     "predicted": 0.0601,
+     "observed": 0.061,
+     "n": 2099
+    },
+    {
+     "predicted": 0.0689,
+     "observed": 0.0719,
+     "n": 2099
+    },
+    {
+     "predicted": 0.0783,
+     "observed": 0.0867,
+     "n": 2099
+    },
+    {
+     "predicted": 0.0895,
+     "observed": 0.0958,
+     "n": 2099
+    },
+    {
+     "predicted": 0.1048,
+     "observed": 0.0996,
+     "n": 2099
+    },
+    {
+     "predicted": 0.1318,
+     "observed": 0.1229,
+     "n": 2099
+    },
+    {
+     "predicted": 0.2333,
+     "observed": 0.2172,
+     "n": 2099
+    }
+   ]
+  },
+  "logistic": {
+   "auc": 0.6472,
+   "brier": 0.07938,
+   "calibration": [
+    {
+     "predicted": 0.0369,
+     "observed": 0.0429,
+     "n": 2100
+    },
+    {
+     "predicted": 0.05,
+     "observed": 0.0524,
+     "n": 2100
+    },
+    {
+     "predicted": 0.0575,
+     "observed": 0.0515,
+     "n": 2099
+    },
+    {
+     "predicted": 0.064,
+     "observed": 0.0653,
+     "n": 2099
+    },
+    {
+     "predicted": 0.071,
+     "observed": 0.071,
+     "n": 2099
+    },
+    {
+     "predicted": 0.0789,
+     "observed": 0.0896,
+     "n": 2099
+    },
+    {
+     "predicted": 0.0893,
+     "observed": 0.0891,
+     "n": 2099
+    },
+    {
+     "predicted": 0.1045,
+     "observed": 0.1034,
+     "n": 2099
+    },
+    {
+     "predicted": 0.128,
+     "observed": 0.1291,
+     "n": 2099
+    },
+    {
+     "predicted": 0.2174,
+     "observed": 0.203,
+     "n": 2099
+    }
+   ]
+  }
+ },
+ "drivers": [
+  {
+   "column": "discharge_disposition_id",
+   "ebm_rank": 1,
+   "ebm_importance": 0.23936,
+   "lightgbm_rank": 1,
+   "lightgbm_importance": 0.25277,
+   "models_agree": true,
+   "curve": [
+    {
+     "bin": "code_1",
+     "score": -0.181
+    },
+    {
+     "bin": "code_15",
+     "score": 1.5587
+    },
+    {
+     "bin": "code_18",
+     "score": 0.1399
+    },
+    {
+     "bin": "code_2",
+     "score": 0.4958
+    },
+    {
+     "bin": "code_22",
+     "score": 1.2358
+    },
+    {
+     "bin": "code_23",
+     "score": -0.5836
+    },
+    {
+     "bin": "code_24",
+     "score": -0.1139
+    },
+    {
+     "bin": "code_25",
+     "score": -0.2213
+    },
+    {
+     "bin": "code_28",
+     "score": 1.5979
+    },
+    {
+     "bin": "code_3",
+     "score": 0.4119
+    },
+    {
+     "bin": "code_4",
+     "score": 0.1679
+    },
+    {
+     "bin": "code_5",
+     "score": 0.9764
+    },
+    {
+     "bin": "code_6",
+     "score": 0.0785
+    },
+    {
+     "bin": "code_7",
+     "score": -0.0629
+    },
+    {
+     "bin": "code_8",
+     "score": 0.2286
+    },
+    {
+     "bins_not_shown_under_10_patients": 6
+    }
+   ]
+  },
+  {
+   "column": "medical_specialty",
+   "ebm_rank": 2,
+   "ebm_importance": 0.10733,
+   "lightgbm_rank": 3,
+   "lightgbm_importance": 0.1117,
+   "models_agree": true,
+   "curve": [
+    {
+     "bin": "Anesthesiology-Pediatric",
+     "score": -0.4364
+    },
+    {
+     "bin": "Cardiology",
+     "score": -0.1893
+    },
+    {
+     "bin": "Emergency/Trauma",
+     "score": -0.0282
+    },
+    {
+     "bin": "Endocrinology",
+     "score": -0.3521
+    },
+    {
+     "bin": "Family/GeneralPractice",
+     "score": 0.1072
+    },
+    {
+     "bin": "Gastroenterology",
+     "score": 0.1916
+    },
+    {
+     "bin": "Gynecology",
+     "score": -1.9057
+    },
+    {
+     "bin": "Hematology",
+     "score": 0.3628
+    },
+    {
+     "bin": "Hematology/Oncology",
+     "score": 0.8565
+    },
+    {
+     "bin": "Hospitalist",
+     "score": -1.7761
+    },
+    {
+     "bin": "InfectiousDiseases",
+     "score": 0.0709
+    },
+    {
+     "bin": "InternalMedicine",
+     "score": 0.0349
+    },
+    {
+     "bin": "Nephrology",
+     "score": 0.1996
+    },
+    {
+     "bin": "Neurology",
+     "score": -0.6524
+    },
+    {
+     "bin": "Obsterics&Gynecology-GynecologicOnco",
+     "score": -1.1113
+    },
+    {
+     "bin": "ObstetricsandGynecology",
+     "score": -0.7038
+    },
+    {
+     "bin": "Oncology",
+     "score": 0.6648
+    },
+    {
+     "bin": "Ophthalmology",
+     "score": 0.0985
+    },
+    {
+     "bin": "Orthopedics",
+     "score": 0.0706
+    },
+    {
+     "bin": "Orthopedics-Reconstructive",
+     "score": -0.5342
+    },
+    {
+     "bin": "Osteopath",
+     "score": -0.3281
+    },
+    {
+     "bin": "Otolaryngology",
+     "score": -1.2339
+    },
+    {
+     "bin": "Pediatrics",
+     "score": -0.1946
+    },
+    {
+     "bin": "Pediatrics-CriticalCare",
+     "score": -0.905
+    },
+    {
+     "bin": "Pediatrics-Endocrinology",
+     "score": -2.2956
+    },
+    {
+     "bin": "PhysicalMedicineandRehabilitation",
+     "score": 0.1842
+    },
+    {
+     "bin": "Podiatry",
+     "score": -0.2836
+    },
+    {
+     "bin": "Psychiatry",
+     "score": 0.3057
+    },
+    {
+     "bin": "Psychology",
+     "score": -0.9507
+    },
+    {
+     "bin": "Pulmonology",
+     "score": 0.0868
+    },
+    {
+     "bin": "Radiologist",
+     "score": -0.1973
+    },
+    {
+     "bin": "Radiology",
+     "score": 0.3273
+    },
+    {
+     "bin": "Surgeon",
+     "score": -0.528
+    },
+    {
+     "bin": "Surgery-Cardiovascular",
+     "score": -0.4011
+    },
+    {
+     "bin": "Surgery-Cardiovascular/Thoracic",
+     "score": -0.3612
+    },
+    {
+     "bin": "Surgery-General",
+     "score": 0.0722
+    },
+    {
+     "bin": "Surgery-Neuro",
+     "score": -0.5682
+    },
+    {
+     "bin": "Surgery-Plastic",
+     "score": 0.8418
+    },
+    {
+     "bin": "Surgery-Thoracic",
+     "score": -0.199
+    },
+    {
+     "bin": "Surgery-Vascular",
+     "score": 0.3355
+    },
+    {
+     "bin": "SurgicalSpecialty",
+     "score": -1.2977
+    },
+    {
+     "bin": "Urology",
+     "score": -0.1881
+    },
+    {
+     "bin": "missing",
+     "score": 0.0508
+    },
+    {
+     "bins_not_shown_under_10_patients": 28
+    }
+   ]
+  },
+  {
+   "column": "number_inpatient",
+   "ebm_rank": 3,
+   "ebm_importance": 0.10178,
+   "lightgbm_rank": 2,
+   "lightgbm_importance": 0.11901,
+   "models_agree": true,
+   "curve": [
+    {
+     "bin": "< 0.5",
+     "score": -0.0576
+    },
+    {
+     "bin": "0.5 to 1.5",
+     "score": 0.2935
+    },
+    {
+     "bin": "1.5 to 2.5",
+     "score": 0.647
+    },
+    {
+     "bin": "2.5 to 3.5",
+     "score": 0.834
+    },
+    {
+     "bin": "3.5 to 4.5",
+     "score": 0.9939
+    },
+    {
+     "bin": "4.5 to 5.5",
+     "score": 1.2386
+    },
+    {
+     "bin": "5.5 to 6.5",
+     "score": 1.4566
+    },
+    {
+     "bin": "6.5 to 7.5",
+     "score": 1.6433
+    },
+    {
+     "bins_not_shown_under_10_patients": 3
+    }
+   ]
+  },
+  {
+   "column": "payer_code",
+   "ebm_rank": 4,
+   "ebm_importance": 0.09634,
+   "lightgbm_rank": 4,
+   "lightgbm_importance": 0.10424,
+   "models_agree": true,
+   "curve": [
+    {
+     "bin": "BC",
+     "score": -0.202
+    },
+    {
+     "bin": "CH",
+     "score": -0.0156
+    },
+    {
+     "bin": "CM",
+     "score": -0.1932
+    },
+    {
+     "bin": "CP",
+     "score": -0.1144
+    },
+    {
+     "bin": "DM",
+     "score": -0.0191
+    },
+    {
+     "bin": "HM",
+     "score": -0.1305
+    },
+    {
+     "bin": "MC",
+     "score": -0.0565
+    },
+    {
+     "bin": "MD",
+     "score": -0.151
+    },
+    {
+     "bin": "MP",
+     "score": -0.7808
+    },
+    {
+     "bin": "OG",
+     "score": 0.0282
+    },
+    {
+     "bin": "OT",
+     "score": -0.1845
+    },
+    {
+     "bin": "PO",
+     "score": -0.3652
+    },
+    {
+     "bin": "SI",
+     "score": -0.1199
+    },
+    {
+     "bin": "SP",
+     "score": -0.0086
+    },
+    {
+     "bin": "UN",
+     "score": 0.0088
+    },
+    {
+     "bin": "WC",
+     "score": -0.075
+    },
+    {
+     "bin": "missing",
+     "score": 0.1099
+    },
+    {
+     "bins_not_shown_under_10_patients": 1
+    }
+   ]
+  },
+  {
+   "column": "age",
+   "ebm_rank": 5,
+   "ebm_importance": 0.06081,
+   "lightgbm_rank": 8,
+   "lightgbm_importance": 0.06436,
+   "models_agree": true,
+   "curve": [
+    {
+     "bin": "[0-10)",
+     "score": -0.3988
+    },
+    {
+     "bin": "[10-20)",
+     "score": -0.1185
+    },
+    {
+     "bin": "[20-30)",
+     "score": -0.0468
+    },
+    {
+     "bin": "[30-40)",
+     "score": -0.0902
+    },
+    {
+     "bin": "[40-50)",
+     "score": -0.0307
+    },
+    {
+     "bin": "[50-60)",
+     "score": -0.111
+    },
+    {
+     "bin": "[60-70)",
+     "score": 0.0397
+    },
+    {
+     "bin": "[70-80)",
+     "score": 0.0587
+    },
+    {
+     "bin": "[80-90)",
+     "score": 0.0415
+    },
+    {
+     "bin": "[90-100)",
+     "score": -0.076
+    }
+   ]
+  },
+  {
+   "column": "diabetesMed",
+   "ebm_rank": 6,
+   "ebm_importance": 0.05424,
+   "lightgbm_rank": 11,
+   "lightgbm_importance": 0.05676,
+   "models_agree": false,
+   "curve": [
+    {
+     "bin": "No",
+     "score": -0.1142
+    },
+    {
+     "bin": "Yes",
+     "score": 0.0356
+    }
+   ]
+  },
+  {
+   "column": "diag_1_group",
+   "ebm_rank": 7,
+   "ebm_importance": 0.05028,
+   "lightgbm_rank": 5,
+   "lightgbm_importance": 0.09551,
+   "models_agree": true,
+   "curve": [
+    {
+     "bin": "circulatory",
+     "score": 0.0671
+    },
+    {
+     "bin": "diabetes",
+     "score": 0.0497
+    },
+    {
+     "bin": "digestive",
+     "score": -0.0025
+    },
+    {
+     "bin": "genitourinary",
+     "score": -0.0012
+    },
+    {
+     "bin": "injury",
+     "score": -0.0305
+    },
+    {
+     "bin": "musculoskeletal",
+     "score": -0.0271
+    },
+    {
+     "bin": "neoplasms",
+     "score": 0.0182
+    },
+    {
+     "bin": "other",
+     "score": -0.0319
+    },
+    {
+     "bin": "respiratory",
+     "score": -0.115
+    },
+    {
+     "bins_not_shown_under_10_patients": 1
+    }
+   ]
+  },
+  {
+   "column": "number_diagnoses",
+   "ebm_rank": 8,
+   "ebm_importance": 0.0371,
+   "lightgbm_rank": 6,
+   "lightgbm_importance": 0.07075,
+   "models_agree": true,
+   "curve": [
+    {
+     "bin": "< 1.5",
+     "score": -0.2964
+    },
+    {
+     "bin": "1.5 to 2.5",
+     "score": -0.1683
+    },
+    {
+     "bin": "2.5 to 3.5",
+     "score": -0.1067
+    },
+    {
+     "bin": "3.5 to 4.5",
+     "score": -0.0727
+    },
+    {
+     "bin": "4.5 to 5.5",
+     "score": -0.0455
+    },
+    {
+     "bin": "5.5 to 6.5",
+     "score": -0.0153
+    },
+    {
+     "bin": "6.5 to 7.5",
+     "score": 0.0065
+    },
+    {
+     "bin": "7.5 to 8.5",
+     "score": 0.0238
+    },
+    {
+     "bin": "8.5 to 9.5",
+     "score": 0.0346
+    },
+    {
+     "bin": "9.5 to 11.5",
+     "score": 0.0878
+    },
+    {
+     "bin": ">= 15.5",
+     "score": 0.2422
+    },
+    {
+     "bins_not_shown_under_10_patients": 3
+    }
+   ]
+  },
+  {
+   "column": "time_in_hospital",
+   "ebm_rank": 9,
+   "ebm_importance": 0.03585,
+   "lightgbm_rank": 10,
+   "lightgbm_importance": 0.05792,
+   "models_agree": true,
+   "curve": [
+    {
+     "bin": "< 1.5",
+     "score": -0.0595
+    },
+    {
+     "bin": "1.5 to 2.5",
+     "score": -0.0356
+    },
+    {
+     "bin": "2.5 to 3.5",
+     "score": -0.0149
+    },
+    {
+     "bin": "3.5 to 4.5",
+     "score": -0.0015
+    },
+    {
+     "bin": "4.5 to 5.5",
+     "score": 0.0196
+    },
+    {
+     "bin": "5.5 to 6.5",
+     "score": 0.0454
+    },
+    {
+     "bin": "6.5 to 7.5",
+     "score": 0.0668
+    },
+    {
+     "bin": "7.5 to 8.5",
+     "score": 0.0839
+    },
+    {
+     "bin": "8.5 to 9.5",
+     "score": 0.0904
+    },
+    {
+     "bin": "9.5 to 10.5",
+     "score": 0.0861
+    },
+    {
+     "bin": "10.5 to 11.5",
+     "score": 0.0206
+    },
+    {
+     "bin": "11.5 to 12.5",
+     "score": 0.0419
+    },
+    {
+     "bin": "12.5 to 13.5",
+     "score": 0.0313
+    },
+    {
+     "bin": ">= 13.5",
+     "score": 0.018
+    }
+   ]
+  },
+  {
+   "column": "num_medications",
+   "ebm_rank": 10,
+   "ebm_importance": 0.03006,
+   "lightgbm_rank": 9,
+   "lightgbm_importance": 0.0593,
+   "models_agree": true,
+   "curve": [
+    {
+     "bin": "< 1.5",
+     "score": -0.0926
+    },
+    {
+     "bin": "1.5 to 2.5",
+     "score": -0.0806
+    },
+    {
+     "bin": "2.5 to 3.5",
+     "score": -0.076
+    },
+    {
+     "bin": "3.5 to 4.5",
+     "score": -0.0714
+    },
+    {
+     "bin": "4.5 to 5.5",
+     "score": -0.0662
+    },
+    {
+     "bin": "5.5 to 6.5",
+     "score": -0.0581
+    },
+    {
+     "bin": "6.5 to 7.5",
+     "score": -0.0568
+    },
+    {
+     "bin": "7.5 to 8.5",
+     "score": -0.0498
+    },
+    {
+     "bin": "8.5 to 9.5",
+     "score": -0.0268
+    },
+    {
+     "bin": "9.5 to 10.5",
+     "score": -0.0239
+    },
+    {
+     "bin": "10.5 to 11.5",
+     "score": -0.0107
+    },
+    {
+     "bin": "11.5 to 12.5",
+     "score": -0.0093
+    },
+    {
+     "bin": "12.5 to 13.5",
+     "score": -0.0074
+    },
+    {
+     "bin": "13.5 to 14.5",
+     "score": -0.0054
+    },
+    {
+     "bin": "14.5 to 15.5",
+     "score": 0.0042
+    },
+    {
+     "bin": "15.5 to 16.5",
+     "score": 0.0079
+    },
+    {
+     "bin": "16.5 to 17.5",
+     "score": 0.0121
+    },
+    {
+     "bin": "17.5 to 18.5",
+     "score": 0.0217
+    },
+    {
+     "bin": "18.5 to 19.5",
+     "score": 0.0251
+    },
+    {
+     "bin": "19.5 to 20.5",
+     "score": 0.0347
+    },
+    {
+     "bin": "20.5 to 21.5",
+     "score": 0.0381
+    },
+    {
+     "bin": "21.5 to 22.5",
+     "score": 0.0407
+    },
+    {
+     "bin": "22.5 to 23.5",
+     "score": 0.0437
+    },
+    {
+     "bin": "23.5 to 24.5",
+     "score": 0.0461
+    },
+    {
+     "bin": "24.5 to 25.5",
+     "score": 0.0354
+    },
+    {
+     "bin": "25.5 to 26.5",
+     "score": 0.0473
+    },
+    {
+     "bin": "26.5 to 27.5",
+     "score": 0.0507
+    },
+    {
+     "bin": "27.5 to 28.5",
+     "score": 0.0533
+    },
+    {
+     "bin": "28.5 to 29.5",
+     "score": 0.067
+    },
+    {
+     "bin": "29.5 to 30.5",
+     "score": 0.0444
+    },
+    {
+     "bin": "30.5 to 31.5",
+     "score": 0.0433
+    },
+    {
+     "bin": "31.5 to 32.5",
+     "score": 0.045
+    },
+    {
+     "bin": "32.5 to 33.5",
+     "score": 0.0477
+    },
+    {
+     "bin": "33.5 to 34.5",
+     "score": 0.0689
+    },
+    {
+     "bin": "34.5 to 35.5",
+     "score": 0.0713
+    },
+    {
+     "bin": "35.5 to 36.5",
+     "score": 0.0731
+    },
+    {
+     "bin": "36.5 to 37.5",
+     "score": 0.0747
+    },
+    {
+     "bin": "37.5 to 38.5",
+     "score": 0.0711
+    },
+    {
+     "bin": "38.5 to 39.5",
+     "score": 0.0621
+    },
+    {
+     "bin": "39.5 to 40.5",
+     "score": 0.0632
+    },
+    {
+     "bin": "40.5 to 41.5",
+     "score": 0.0641
+    },
+    {
+     "bin": "41.5 to 42.5",
+     "score": 0.0641
+    },
+    {
+     "bin": "42.5 to 43.5",
+     "score": 0.0615
+    },
+    {
+     "bin": "43.5 to 44.5",
+     "score": 0.0632
+    },
+    {
+     "bin": "44.5 to 45.5",
+     "score": 0.0949
+    },
+    {
+     "bin": "45.5 to 46.5",
+     "score": 0.1032
+    },
+    {
+     "bin": "46.5 to 47.5",
+     "score": 0.1017
+    },
+    {
+     "bin": "47.5 to 48.5",
+     "score": 0.095
+    },
+    {
+     "bin": "48.5 to 49.5",
+     "score": 0.0198
+    },
+    {
+     "bin": "49.5 to 50.5",
+     "score": 0.0171
+    },
+    {
+     "bin": "50.5 to 51.5",
+     "score": 0.0143
+    },
+    {
+     "bin": "51.5 to 52.5",
+     "score": 0.0158
+    },
+    {
+     "bin": "52.5 to 53.5",
+     "score": 0.0431
+    },
+    {
+     "bin": "53.5 to 54.5",
+     "score": 0.0449
+    },
+    {
+     "bin": "54.5 to 55.5",
+     "score": 0.0554
+    },
+    {
+     "bin": "55.5 to 56.5",
+     "score": 0.0602
+    },
+    {
+     "bin": "56.5 to 57.5",
+     "score": 0.0632
+    },
+    {
+     "bin": "57.5 to 58.5",
+     "score": 0.0686
+    },
+    {
+     "bin": "58.5 to 59.5",
+     "score": 0.0809
+    },
+    {
+     "bin": "59.5 to 60.5",
+     "score": 0.0819
+    },
+    {
+     "bin": "62.5 to 63.5",
+     "score": 0.1364
+    },
+    {
+     "bin": "63.5 to 67.5",
+     "score": 0.3848
+    },
+    {
+     "bin": ">= 67.5",
+     "score": 0.6696
+    },
+    {
+     "bins_not_shown_under_10_patients": 2
+    }
+   ]
+  },
+  {
+   "column": "num_lab_procedures",
+   "ebm_rank": 11,
+   "ebm_importance": 0.02744,
+   "lightgbm_rank": 7,
+   "lightgbm_importance": 0.06663,
+   "models_agree": false,
+   "curve": [
+    {
+     "bin": "< 1.5",
+     "score": -0.0828
+    },
+    {
+     "bin": "1.5 to 2.5",
+     "score": -0.0789
+    },
+    {
+     "bin": "2.5 to 3.5",
+     "score": -0.0845
+    },
+    {
+     "bin": "3.5 to 4.5",
+     "score": -0.0827
+    },
+    {
+     "bin": "4.5 to 5.5",
+     "score": -0.0801
+    },
+    {
+     "bin": "5.5 to 6.5",
+     "score": -0.0784
+    },
+    {
+     "bin": "6.5 to 7.5",
+     "score": -0.0763
+    },
+    {
+     "bin": "7.5 to 8.5",
+     "score": -0.0746
+    },
+    {
+     "bin": "8.5 to 9.5",
+     "score": -0.0628
+    },
+    {
+     "bin": "9.5 to 10.5",
+     "score": -0.0627
+    },
+    {
+     "bin": "10.5 to 11.5",
+     "score": -0.0593
+    },
+    {
+     "bin": "11.5 to 12.5",
+     "score": -0.0581
+    },
+    {
+     "bin": "12.5 to 13.5",
+     "score": -0.0569
+    },
+    {
+     "bin": "13.5 to 14.5",
+     "score": -0.0552
+    },
+    {
+     "bin": "14.5 to 15.5",
+     "score": -0.0528
+    },
+    {
+     "bin": "15.5 to 16.5",
+     "score": -0.0516
+    },
+    {
+     "bin": "16.5 to 17.5",
+     "score": -0.0508
+    },
+    {
+     "bin": "17.5 to 18.5",
+     "score": -0.0496
+    },
+    {
+     "bin": "18.5 to 19.5",
+     "score": -0.048
+    },
+    {
+     "bin": "19.5 to 20.5",
+     "score": -0.046
+    },
+    {
+     "bin": "20.5 to 21.5",
+     "score": -0.0413
+    },
+    {
+     "bin": "21.5 to 22.5",
+     "score": -0.0391
+    },
+    {
+     "bin": "22.5 to 23.5",
+     "score": -0.0365
+    },
+    {
+     "bin": "23.5 to 24.5",
+     "score": -0.035
+    },
+    {
+     "bin": "24.5 to 25.5",
+     "score": -0.037
+    },
+    {
+     "bin": "25.5 to 26.5",
+     "score": -0.0352
+    },
+    {
+     "bin": "26.5 to 27.5",
+     "score": -0.0182
+    },
+    {
+     "bin": "27.5 to 28.5",
+     "score": -0.0162
+    },
+    {
+     "bin": "28.5 to 29.5",
+     "score": -0.0151
+    },
+    {
+     "bin": "29.5 to 30.5",
+     "score": -0.0084
+    },
+    {
+     "bin": "30.5 to 31.5",
+     "score": -0.0056
+    },
+    {
+     "bin": "31.5 to 32.5",
+     "score": -0.0032
+    },
+    {
+     "bin": "32.5 to 33.5",
+     "score": -0.0024
+    },
+    {
+     "bin": "33.5 to 34.5",
+     "score": -0.0019
+    },
+    {
+     "bin": "34.5 to 35.5",
+     "score": 0.0008
+    },
+    {
+     "bin": "35.5 to 36.5",
+     "score": 0.002
+    },
+    {
+     "bin": "36.5 to 37.5",
+     "score": -0.0005
+    },
+    {
+     "bin": "37.5 to 38.5",
+     "score": 0.0002
+    },
+    {
+     "bin": "38.5 to 39.5",
+     "score": 0.0071
+    },
+    {
+     "bin": "39.5 to 40.5",
+     "score": 0.0084
+    },
+    {
+     "bin": "40.5 to 41.5",
+     "score": 0.0165
+    },
+    {
+     "bin": "41.5 to 42.5",
+     "score": 0.0179
+    },
+    {
+     "bin": "42.5 to 43.5",
+     "score": 0.0183
+    },
+    {
+     "bin": "43.5 to 44.5",
+     "score": 0.0191
+    },
+    {
+     "bin": "44.5 to 45.5",
+     "score": 0.0165
+    },
+    {
+     "bin": "45.5 to 46.5",
+     "score": 0.0144
+    },
+    {
+     "bin": "46.5 to 47.5",
+     "score": 0.0157
+    },
+    {
+     "bin": "47.5 to 48.5",
+     "score": 0.0171
+    },
+    {
+     "bin": "48.5 to 49.5",
+     "score": 0.0181
+    },
+    {
+     "bin": "49.5 to 50.5",
+     "score": 0.0205
+    },
+    {
+     "bin": "50.5 to 51.5",
+     "score": 0.0212
+    },
+    {
+     "bin": "51.5 to 52.5",
+     "score": 0.028
+    },
+    {
+     "bin": "52.5 to 53.5",
+     "score": 0.0302
+    },
+    {
+     "bin": "53.5 to 54.5",
+     "score": 0.0314
+    },
+    {
+     "bin": "54.5 to 55.5",
+     "score": 0.0298
+    },
+    {
+     "bin": "55.5 to 56.5",
+     "score": 0.031
+    },
+    {
+     "bin": "56.5 to 57.5",
+     "score": 0.032
+    },
+    {
+     "bin": "57.5 to 58.5",
+     "score": 0.0349
+    },
+    {
+     "bin": "58.5 to 59.5",
+     "score": 0.0366
+    },
+    {
+     "bin": "59.5 to 60.5",
+     "score": 0.0381
+    },
+    {
+     "bin": "60.5 to 61.5",
+     "score": 0.039
+    },
+    {
+     "bin": "61.5 to 62.5",
+     "score": 0.0441
+    },
+    {
+     "bin": "62.5 to 63.5",
+     "score": 0.0449
+    },
+    {
+     "bin": "63.5 to 64.5",
+     "score": 0.0455
+    },
+    {
+     "bin": "64.5 to 65.5",
+     "score": 0.0206
+    },
+    {
+     "bin": "65.5 to 66.5",
+     "score": 0.0208
+    },
+    {
+     "bin": "66.5 to 67.5",
+     "score": 0.0108
+    },
+    {
+     "bin": "67.5 to 68.5",
+     "score": 0.0182
+    },
+    {
+     "bin": "68.5 to 69.5",
+     "score": 0.0181
+    },
+    {
+     "bin": "69.5 to 70.5",
+     "score": 0.0181
+    },
+    {
+     "bin": "70.5 to 71.5",
+     "score": 0.0177
+    },
+    {
+     "bin": "71.5 to 72.5",
+     "score": 0.0178
+    },
+    {
+     "bin": "72.5 to 73.5",
+     "score": 0.0178
+    },
+    {
+     "bin": "73.5 to 74.5",
+     "score": 0.0173
+    },
+    {
+     "bin": "74.5 to 75.5",
+     "score": -0.0164
+    },
+    {
+     "bin": "75.5 to 76.5",
+     "score": -0.0165
+    },
+    {
+     "bin": "76.5 to 77.5",
+     "score": -0.0283
+    },
+    {
+     "bin": "77.5 to 78.5",
+     "score": -0.0289
+    },
+    {
+     "bin": "78.5 to 79.5",
+     "score": -0.027
+    },
+    {
+     "bin": "79.5 to 80.5",
+     "score": -0.0273
+    },
+    {
+     "bin": "80.5 to 81.5",
+     "score": -0.0276
+    },
+    {
+     "bin": "81.5 to 82.5",
+     "score": -0.0443
+    },
+    {
+     "bin": "82.5 to 83.5",
+     "score": -0.0448
+    },
+    {
+     "bin": "83.5 to 84.5",
+     "score": -0.045
+    },
+    {
+     "bin": "84.5 to 85.5",
+     "score": -0.0268
+    },
+    {
+     "bin": "85.5 to 86.5",
+     "score": -0.0201
+    },
+    {
+     "bin": "86.5 to 87.5",
+     "score": -0.0202
+    },
+    {
+     "bin": "87.5 to 88.5",
+     "score": -0.0185
+    },
+    {
+     "bin": "88.5 to 89.5",
+     "score": -0.0175
+    },
+    {
+     "bin": "89.5 to 90.5",
+     "score": -0.0211
+    },
+    {
+     "bin": "90.5 to 91.5",
+     "score": -0.0219
+    },
+    {
+     "bin": "91.5 to 92.5",
+     "score": -0.0185
+    },
+    {
+     "bin": "92.5 to 93.5",
+     "score": -0.0158
+    },
+    {
+     "bin": "93.5 to 94.5",
+     "score": 0.0002
+    },
+    {
+     "bin": "94.5 to 95.5",
+     "score": 0.0025
+    },
+    {
+     "bin": "95.5 to 96.5",
+     "score": 0.0003
+    },
+    {
+     "bin": "96.5 to 97.5",
+     "score": 0.0051
+    },
+    {
+     "bin": "97.5 to 98.5",
+     "score": 0.0129
+    },
+    {
+     "bin": "98.5 to 100.5",
+     "score": 0.0256
+    },
+    {
+     "bin": ">= 105.5",
+     "score": 0.3571
+    },
+    {
+     "bins_not_shown_under_10_patients": 2
+    }
+   ]
+  },
+  {
+   "column": "admission_source_id",
+   "ebm_rank": 12,
+   "ebm_importance": 0.02545,
+   "lightgbm_rank": 15,
+   "lightgbm_importance": 0.0301,
+   "models_agree": false,
+   "curve": [
+    {
+     "bin": "code_1",
+     "score": 0.005
+    },
+    {
+     "bin": "code_17",
+     "score": -0.0825
+    },
+    {
+     "bin": "code_2",
+     "score": -0.1285
+    },
+    {
+     "bin": "code_20",
+     "score": 0.2982
+    },
+    {
+     "bin": "code_3",
+     "score": 0.1791
+    },
+    {
+     "bin": "code_4",
+     "score": -0.0871
+    },
+    {
+     "bin": "code_5",
+     "score": -0.1206
+    },
+    {
+     "bin": "code_6",
+     "score": -0.0526
+    },
+    {
+     "bin": "code_7",
+     "score": 0.0187
+    },
+    {
+     "bin": "code_9",
+     "score": 0.1304
+    },
+    {
+     "bins_not_shown_under_10_patients": 7
+    }
+   ]
+  },
+  {
+   "column": "insulin",
+   "ebm_rank": 13,
+   "ebm_importance": 0.02359,
+   "lightgbm_rank": 12,
+   "lightgbm_importance": 0.0379,
+   "models_agree": false,
+   "curve": [
+    {
+     "bin": "Down",
+     "score": 0.0941
+    },
+    {
+     "bin": "No",
+     "score": -0.0189
+    },
+    {
+     "bin": "Steady",
+     "score": -0.0083
+    },
+    {
+     "bin": "Up",
+     "score": 0.019
+    }
+   ]
+  },
+  {
+   "column": "number_emergency",
+   "ebm_rank": 14,
+   "ebm_importance": 0.01986,
+   "lightgbm_rank": 14,
+   "lightgbm_importance": 0.0305,
+   "models_agree": false,
+   "curve": [
+    {
+     "bin": "< 0.5",
+     "score": -0.0107
+    },
+    {
+     "bin": "0.5 to 1.5",
+     "score": 0.1013
+    },
+    {
+     "bin": "1.5 to 2.5",
+     "score": 0.1771
+    },
+    {
+     "bin": "2.5 to 3.5",
+     "score": 0.2641
+    },
+    {
+     "bin": "3.5 to 4.5",
+     "score": 0.4599
+    },
+    {
+     "bin": "4.5 to 5.5",
+     "score": 0.5113
+    },
+    {
+     "bin": "5.5 to 6.5",
+     "score": 0.5476
+    },
+    {
+     "bins_not_shown_under_10_patients": 4
+    }
+   ]
+  },
+  {
+   "column": "metformin",
+   "ebm_rank": 15,
+   "ebm_importance": 0.01806,
+   "lightgbm_rank": 16,
+   "lightgbm_importance": 0.02476,
+   "models_agree": false,
+   "curve": [
+    {
+     "bin": "Down",
+     "score": 0.0376
+    },
+    {
+     "bin": "No",
+     "score": 0.0112
+    },
+    {
+     "bin": "Steady",
+     "score": -0.0301
+    },
+    {
+     "bin": "Up",
+     "score": -0.271
+    }
+   ]
+  },
+  {
+   "column": "a1c_tested",
+   "ebm_rank": 16,
+   "ebm_importance": 0.01755,
+   "lightgbm_rank": 24,
+   "lightgbm_importance": 0.00842,
+   "models_agree": false,
+   "curve": [
+    {
+     "bin": "< 0.5",
+     "score": 0.0107
+    },
+    {
+     "bin": ">= 0.5",
+     "score": -0.0483
+    }
+   ]
+  },
+  {
+   "column": "race",
+   "ebm_rank": 17,
+   "ebm_importance": 0.01021,
+   "lightgbm_rank": 21,
+   "lightgbm_importance": 0.01181,
+   "models_agree": false,
+   "curve": [
+    {
+     "bin": "AfricanAmerican",
+     "score": -0.0028
+    },
+    {
+     "bin": "Asian",
+     "score": 0.0124
+    },
+    {
+     "bin": "Caucasian",
+     "score": 0.0067
+    },
+    {
+     "bin": "Hispanic",
+     "score": -0.0012
+    },
+    {
+     "bin": "Other",
+     "score": -0.1115
+    },
+    {
+     "bin": "missing",
+     "score": -0.0964
+    }
+   ]
+  },
+  {
+   "column": "num_procedures",
+   "ebm_rank": 18,
+   "ebm_importance": 0.00931,
+   "lightgbm_rank": 13,
+   "lightgbm_importance": 0.03268,
+   "models_agree": false,
+   "curve": [
+    {
+     "bin": "< 0.5",
+     "score": -0.0039
+    },
+    {
+     "bin": "0.5 to 1.5",
+     "score": 0.0199
+    },
+    {
+     "bin": "1.5 to 2.5",
+     "score": -0.0004
+    },
+    {
+     "bin": "2.5 to 3.5",
+     "score": 0.0042
+    },
+    {
+     "bin": "3.5 to 4.5",
+     "score": 0.0055
+    },
+    {
+     "bin": "4.5 to 5.5",
+     "score": -0.0179
+    },
+    {
+     "bin": ">= 5.5",
+     "score": -0.0413
+    }
+   ]
+  },
+  {
+   "column": "glipizide",
+   "ebm_rank": 19,
+   "ebm_importance": 0.00893,
+   "lightgbm_rank": 20,
+   "lightgbm_importance": 0.01242,
+   "models_agree": false,
+   "curve": [
+    {
+     "bin": "Down",
+     "score": 0.2761
+    },
+    {
+     "bin": "No",
+     "score": -0.0051
+    },
+    {
+     "bin": "Steady",
+     "score": 0.0176
+    },
+    {
+     "bin": "Up",
+     "score": 0.1093
+    }
+   ]
+  },
+  {
+   "column": "admission_type_id",
+   "ebm_rank": 20,
+   "ebm_importance": 0.00822,
+   "lightgbm_rank": 17,
+   "lightgbm_importance": 0.0197,
+   "models_agree": false,
+   "curve": [
+    {
+     "bin": "code_1",
+     "score": -0.0056
+    },
+    {
+     "bin": "code_2",
+     "score": 0.0073
+    },
+    {
+     "bin": "code_3",
+     "score": 0.0025
+    },
+    {
+     "bin": "code_5",
+     "score": -0.0178
+    },
+    {
+     "bin": "code_6",
+     "score": 0.0356
+    },
+    {
+     "bin": "code_7",
+     "score": -0.6709
+    },
+    {
+     "bin": "code_8",
+     "score": -0.0582
+    },
+    {
+     "bins_not_shown_under_10_patients": 1
+    }
+   ]
+  },
+  {
+   "column": "A1Cresult",
+   "ebm_rank": 21,
+   "ebm_importance": 0.00767,
+   "lightgbm_rank": 23,
+   "lightgbm_importance": 0.01088,
+   "models_agree": false,
+   "curve": [
+    {
+     "bin": ">7",
+     "score": -0.0531
+    },
+    {
+     "bin": ">8",
+     "score": -0.0192
+    },
+    {
+     "bin": "None",
+     "score": 0.0041
+    },
+    {
+     "bin": "Norm",
+     "score": 0.0093
+    }
+   ]
+  },
+  {
+   "column": "max_glu_serum",
+   "ebm_rank": 22,
+   "ebm_importance": 0.00591,
+   "lightgbm_rank": 30,
+   "lightgbm_importance": 0.00415,
+   "models_agree": false,
+   "curve": [
+    {
+     "bin": ">200",
+     "score": 0.1031
+    },
+    {
+     "bin": ">300",
+     "score": 0.0566
+    },
+    {
+     "bin": "None",
+     "score": -0.0031
+    },
+    {
+     "bin": "Norm",
+     "score": 0.041
+    }
+   ]
+  },
+  {
+   "column": "number_outpatient",
+   "ebm_rank": 23,
+   "ebm_importance": 0.00558,
+   "lightgbm_rank": 18,
+   "lightgbm_importance": 0.01613,
+   "models_agree": false,
+   "curve": [
+    {
+     "bin": "< 0.5",
+     "score": -0.0026
+    },
+    {
+     "bin": "0.5 to 1.5",
+     "score": 0.0244
+    },
+    {
+     "bin": "1.5 to 2.5",
+     "score": 0.0253
+    },
+    {
+     "bin": "2.5 to 3.5",
+     "score": 0.0003
+    },
+    {
+     "bin": "3.5 to 4.5",
+     "score": 0.0287
+    },
+    {
+     "bin": "4.5 to 5.5",
+     "score": 0.0286
+    },
+    {
+     "bin": "5.5 to 6.5",
+     "score": -0.003
+    },
+    {
+     "bin": "6.5 to 7.5",
+     "score": -0.0198
+    },
+    {
+     "bin": "7.5 to 8.5",
+     "score": -0.078
+    },
+    {
+     "bin": "8.5 to 9.5",
+     "score": 0.0744
+    },
+    {
+     "bin": "9.5 to 10.5",
+     "score": -0.1705
+    },
+    {
+     "bin": "10.5 to 11.5",
+     "score": -0.1926
+    },
+    {
+     "bins_not_shown_under_10_patients": 9
+    }
+   ]
+  },
+  {
+   "column": "glimepiride",
+   "ebm_rank": 24,
+   "ebm_importance": 0.00544,
+   "lightgbm_rank": 25,
+   "lightgbm_importance": 0.00578,
+   "models_agree": false,
+   "curve": [
+    {
+     "bin": "Down",
+     "score": 0.1838
+    },
+    {
+     "bin": "No",
+     "score": 0.0025
+    },
+    {
+     "bin": "Steady",
+     "score": -0.051
+    },
+    {
+     "bin": "Up",
+     "score": -0.0935
+    }
+   ]
+  },
+  {
+   "column": "repaglinide",
+   "ebm_rank": 25,
+   "ebm_importance": 0.00374,
+   "lightgbm_rank": 29,
+   "lightgbm_importance": 0.00422,
+   "models_agree": false,
+   "curve": [
+    {
+     "bin": "Down",
+     "score": -0.1863
+    },
+    {
+     "bin": "No",
+     "score": -0.0018
+    },
+    {
+     "bin": "Steady",
+     "score": 0.1037
+    },
+    {
+     "bin": "Up",
+     "score": 0.656
+    }
+   ]
+  },
+  {
+   "column": "pioglitazone",
+   "ebm_rank": 26,
+   "ebm_importance": 0.00218,
+   "lightgbm_rank": 26,
+   "lightgbm_importance": 0.00549,
+   "models_agree": false,
+   "curve": [
+    {
+     "bin": "Down",
+     "score": 0.2193
+    },
+    {
+     "bin": "No",
+     "score": 0.0009
+    },
+    {
+     "bin": "Steady",
+     "score": -0.013
+    },
+    {
+     "bin": "Up",
+     "score": -0.0655
+    }
+   ]
+  },
+  {
+   "column": "glyburide",
+   "ebm_rank": 27,
+   "ebm_importance": 0.00177,
+   "lightgbm_rank": 27,
+   "lightgbm_importance": 0.0053,
+   "models_agree": false,
+   "curve": [
+    {
+     "bin": "Down",
+     "score": -0.0551
+    },
+    {
+     "bin": "No",
+     "score": -0.0004
+    },
+    {
+     "bin": "Steady",
+     "score": 0.0091
+    },
+    {
+     "bin": "Up",
+     "score": -0.0203
+    }
+   ]
+  },
+  {
+   "column": "tolazamide",
+   "ebm_rank": 28,
+   "ebm_importance": 0.00151,
+   "lightgbm_rank": 39,
+   "lightgbm_importance": 0.0,
+   "models_agree": false,
+   "curve": [
+    {
+     "bin": "No",
+     "score": 0.0008
+    },
+    {
+     "bin": "Steady",
+     "score": -1.6782
+    }
+   ]
+  },
+  {
+   "column": "nateglinide",
+   "ebm_rank": 29,
+   "ebm_importance": 0.00133,
+   "lightgbm_rank": 33,
+   "lightgbm_importance": 0.00019,
+   "models_agree": false,
+   "curve": [
+    {
+     "bin": "No",
+     "score": 0.0007
+    },
+    {
+     "bin": "Steady",
+     "score": -0.0289
+    },
+    {
+     "bin": "Up",
+     "score": -1.1434
+    },
+    {
+     "bins_not_shown_under_10_patients": 1
+    }
+   ]
+  },
+  {
+   "column": "rosiglitazone",
+   "ebm_rank": 30,
+   "ebm_importance": 0.00106,
+   "lightgbm_rank": 28,
+   "lightgbm_importance": 0.00466,
+   "models_agree": false,
+   "curve": [
+    {
+     "bin": "Down",
+     "score": -0.1082
+    },
+    {
+     "bin": "No",
+     "score": 0.0006
+    },
+    {
+     "bin": "Steady",
+     "score": -0.006
+    },
+    {
+     "bin": "Up",
+     "score": -0.006
+    }
+   ]
+  },
+  {
+   "column": "change",
+   "ebm_rank": 31,
+   "ebm_importance": 0.00104,
+   "lightgbm_rank": 19,
+   "lightgbm_importance": 0.01306,
+   "models_agree": false,
+   "curve": [
+    {
+     "bin": "Ch",
+     "score": 0.0011
+    },
+    {
+     "bin": "No",
+     "score": -0.001
+    }
+   ]
+  },
+  {
+   "column": "chlorpropamide",
+   "ebm_rank": 32,
+   "ebm_importance": 0.00096,
+   "lightgbm_rank": 34,
+   "lightgbm_importance": 0.00011,
+   "models_agree": false,
+   "curve": [
+    {
+     "bin": "No",
+     "score": 0.0005
+    },
+    {
+     "bin": "Steady",
+     "score": -0.4202
+    },
+    {
+     "bins_not_shown_under_10_patients": 2
+    }
+   ]
+  },
+  {
+   "column": "acarbose",
+   "ebm_rank": 33,
+   "ebm_importance": 0.0003,
+   "lightgbm_rank": 32,
+   "lightgbm_importance": 0.00021,
+   "models_agree": false,
+   "curve": [
+    {
+     "bin": "No",
+     "score": 0.0
+    },
+    {
+     "bin": "Steady",
+     "score": -0.058
+    },
+    {
+     "bins_not_shown_under_10_patients": 1
+    }
+   ]
+  },
+  {
+   "column": "glipizide-metformin",
+   "ebm_rank": 34,
+   "ebm_importance": 0.00029,
+   "lightgbm_rank": 40,
+   "lightgbm_importance": 0.0,
+   "models_agree": false,
+   "curve": [
+    {
+     "bin": "No",
+     "score": 0.0001
+    },
+    {
+     "bins_not_shown_under_10_patients": 1
+    }
+   ]
+  },
+  {
+   "column": "glyburide-metformin",
+   "ebm_rank": 35,
+   "ebm_importance": 0.00017,
+   "lightgbm_rank": 31,
+   "lightgbm_importance": 0.00042,
+   "models_agree": false,
+   "curve": [
+    {
+     "bin": "No",
+     "score": 0.0
+    },
+    {
+     "bin": "Steady",
+     "score": -0.0068
+    },
+    {
+     "bins_not_shown_under_10_patients": 2
+    }
+   ]
+  },
+  {
+   "column": "tolbutamide",
+   "ebm_rank": 36,
+   "ebm_importance": 0.00014,
+   "lightgbm_rank": 36,
+   "lightgbm_importance": 0.0,
+   "models_agree": false,
+   "curve": [
+    {
+     "bin": "No",
+     "score": 0.0001
+    },
+    {
+     "bin": "Steady",
+     "score": -0.2563
+    }
+   ]
+  },
+  {
+   "column": "gender",
+   "ebm_rank": 37,
+   "ebm_importance": 0.00013,
+   "lightgbm_rank": 22,
+   "lightgbm_importance": 0.01156,
+   "models_agree": false,
+   "curve": [
+    {
+     "bin": "Female",
+     "score": -0.0
+    },
+    {
+     "bin": "Male",
+     "score": 0.0001
+    },
+    {
+     "bins_not_shown_under_10_patients": 1
+    }
+   ]
+  },
+  {
+   "column": "troglitazone",
+   "ebm_rank": 38,
+   "ebm_importance": 0.0001,
+   "lightgbm_rank": 38,
+   "lightgbm_importance": 0.0,
+   "models_agree": false,
+   "curve": [
+    {
+     "bin": "No",
+     "score": 0.0
+    },
+    {
+     "bins_not_shown_under_10_patients": 1
+    }
+   ]
+  },
+  {
+   "column": "metformin-rosiglitazone",
+   "ebm_rank": 39,
+   "ebm_importance": 5e-05,
+   "lightgbm_rank": 41,
+   "lightgbm_importance": 0.0,
+   "models_agree": false,
+   "curve": [
+    {
+     "bin": "No",
+     "score": 0.0
+    },
+    {
+     "bins_not_shown_under_10_patients": 1
+    }
+   ]
+  },
+  {
+   "column": "acetohexamide",
+   "ebm_rank": 40,
+   "ebm_importance": 4e-05,
+   "lightgbm_rank": 35,
+   "lightgbm_importance": 0.0,
+   "models_agree": false,
+   "curve": [
+    {
+     "bin": "No",
+     "score": 0.0
+    },
+    {
+     "bins_not_shown_under_10_patients": 1
+    }
+   ]
+  },
+  {
+   "column": "miglitol",
+   "ebm_rank": 41,
+   "ebm_importance": 2e-05,
+   "lightgbm_rank": 37,
+   "lightgbm_importance": 0.0,
+   "models_agree": false,
+   "curve": [
+    {
+     "bin": "No",
+     "score": -0.0
+    },
+    {
+     "bins_not_shown_under_10_patients": 3
+    }
+   ]
+  },
+  {
+   "column": "metformin-pioglitazone",
+   "ebm_rank": 42,
+   "ebm_importance": 0.0,
+   "lightgbm_rank": 42,
+   "lightgbm_importance": 0.0,
+   "models_agree": false,
+   "curve": [
+    {
+     "bin": "No",
+     "score": 0.0
+    },
+    {
+     "bins_not_shown_under_10_patients": 1
+    }
+   ]
+  }
+ ],
+ "interactions": [
+  {
+   "columns": [
+    "discharge_disposition_id",
+    "time_in_hospital"
+   ],
+   "ebm_importance": 0.03096
+  },
+  {
+   "columns": [
+    "discharge_disposition_id",
+    "payer_code"
+   ],
+   "ebm_importance": 0.02215
+  },
+  {
+   "columns": [
+    "discharge_disposition_id",
+    "number_diagnoses"
+   ],
+   "ebm_importance": 0.02106
+  },
+  {
+   "columns": [
+    "age",
+    "discharge_disposition_id"
+   ],
+   "ebm_importance": 0.02014
+  },
+  {
+   "columns": [
+    "time_in_hospital",
+    "num_medications"
+   ],
+   "ebm_importance": 0.01918
+  },
+  {
+   "columns": [
+    "age",
+    "diag_1_group"
+   ],
+   "ebm_importance": 0.01645
+  },
+  {
+   "columns": [
+    "number_inpatient",
+    "diabetesMed"
+   ],
+   "ebm_importance": 0.01282
+  },
+  {
+   "columns": [
+    "age",
+    "number_diagnoses"
+   ],
+   "ebm_importance": 0.01049
+  },
+  {
+   "columns": [
+    "num_medications",
+    "number_diagnoses"
+   ],
+   "ebm_importance": 0.00974
+  },
+  {
+   "columns": [
+    "time_in_hospital",
+    "number_diagnoses"
+   ],
+   "ebm_importance": 0.00938
+  },
+  {
+   "columns": [
+    "age",
+    "num_medications"
+   ],
+   "ebm_importance": 0.00915
+  },
+  {
+   "columns": [
+    "age",
+    "number_inpatient"
+   ],
+   "ebm_importance": 0.00661
+  },
+  {
+   "columns": [
+    "discharge_disposition_id",
+    "number_inpatient"
+   ],
+   "ebm_importance": 0.00556
+  },
+  {
+   "columns": [
+    "age",
+    "time_in_hospital"
+   ],
+   "ebm_importance": 0.00544
+  },
+  {
+   "columns": [
+    "time_in_hospital",
+    "number_inpatient"
+   ],
+   "ebm_importance": 0.00432
+  }
+ ],
+ "group_prediction": {
+  "column": "diag_1_group",
+  "rows": [
+   {
+    "group": "circulatory",
+    "n_checked": 6494,
+    "real_rate": 0.097629,
+    "ebm_predicted": 0.095283,
+    "logistic_predicted": 0.095526,
+    "own_rate_on_learn_rows": 0.096239
+   },
+   {
+    "group": "diabetes",
+    "n_checked": 1746,
+    "real_rate": 0.097938,
+    "ebm_predicted": 0.092379,
+    "logistic_predicted": 0.091591,
+    "own_rate_on_learn_rows": 0.088206
+   },
+   {
+    "group": "digestive",
+    "n_checked": 1918,
+    "real_rate": 0.074035,
+    "ebm_predicted": 0.083066,
+    "logistic_predicted": 0.082699,
+    "own_rate_on_learn_rows": 0.082731
+   },
+   {
+    "group": "genitourinary",
+    "n_checked": 1054,
+    "real_rate": 0.095825,
+    "ebm_predicted": 0.087817,
+    "logistic_predicted": 0.089683,
+    "own_rate_on_learn_rows": 0.087175
+   },
+   {
+    "group": "injury",
+    "n_checked": 1403,
+    "real_rate": 0.11618,
+    "ebm_predicted": 0.108567,
+    "logistic_predicted": 0.106382,
+    "own_rate_on_learn_rows": 0.104224
+   },
+   {
+    "group": "musculoskeletal",
+    "n_checked": 1252,
+    "real_rate": 0.071086,
+    "ebm_predicted": 0.089942,
+    "logistic_predicted": 0.087548,
+    "own_rate_on_learn_rows": 0.089616
+   },
+   {
+    "group": "neoplasms",
+    "n_checked": 733,
+    "real_rate": 0.095498,
+    "ebm_predicted": 0.083342,
+    "logistic_predicted": 0.086714,
+    "own_rate_on_learn_rows": 0.088643
+   },
+   {
+    "group": "other",
+    "n_checked": 3580,
+    "real_rate": 0.090223,
+    "ebm_predicted": 0.087515,
+    "logistic_predicted": 0.088935,
+    "own_rate_on_learn_rows": 0.08944
+   },
+   {
+    "group": "respiratory",
+    "n_checked": 2811,
+    "real_rate": 0.067592,
+    "ebm_predicted": 0.076324,
+    "logistic_predicted": 0.0746,
+    "own_rate_on_learn_rows": 0.075056
+   }
+  ],
+  "weighted_error": {
+   "ebm": 0.0061,
+   "logistic": 0.0054,
+   "own_rate_on_learn_rows": 0.0057
+  },
+  "noise_floor": 0.0044,
+  "note": "Same-period check: the rows checked are a random 30% of the same table, not a later period. own_rate_on_learn_rows is each group's plain rate on the learn rows."
+ },
+ "pair_screen_columns": [
+  "discharge_disposition_id",
+  "medical_specialty",
+  "number_inpatient",
+  "payer_code",
+  "age",
+  "diabetesMed",
+  "diag_1_group",
+  "number_diagnoses",
+  "time_in_hospital",
+  "num_medications"
+ ],
+ "pairs_screened": 45,
+ "note": "Candidates only. Not graded. The judge (part 3) decides what is trustworthy.",
+ "seconds": 39.7
+}

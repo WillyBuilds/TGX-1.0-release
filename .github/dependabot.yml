@@ -1,0 +1,11 @@
+# Weekly check for newer versions of the pinned Python packages and the pinned GitHub actions.
+version: 2
+updates:
+  - package-ecosystem: "pip"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"

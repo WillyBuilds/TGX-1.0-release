@@ -1,0 +1,26 @@
+{
+ "part": "chart_kit",
+ "seed": 7,
+ "steady_series": 200,
+ "false_alarms": 4,
+ "false_alarms_from_one_point_only": 2,
+ "false_alarms_from_a_run_only": 2,
+ "false_alarms_by_length": {
+  "24": {
+   "series": 52,
+   "false_alarms": 0
+  },
+  "36": {
+   "series": 79,
+   "false_alarms": 3
+  },
+  "60": {
+   "series": 69,
+   "false_alarms": 1
+  }
+ },
+ "step_series": 100,
+ "step_found": 92,
+ "drift_series": 100,
+ "drift_found": 91
+}

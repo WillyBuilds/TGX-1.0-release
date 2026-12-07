@@ -1,0 +1,67 @@
+# Run checks without fetching or using real patient rows in GitHub Actions.
+name: tests
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# a newer push replaces the run of an older one on the same branch
+concurrency:
+  group: tests-${{ github.event_name }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4.4.0
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065  # v5.6.0
+        with:
+          python-version: "3.13"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Tests
+        run: python -m pytest tests -q -ra
+
+  lint:
+    # Style check: is every Python file in the one style (formatter), and does the linter (a tool that reads
+    # the code for mistakes) find anything? Settings: pyproject.toml. The version is the one in requirements.txt.
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4.4.0
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065  # v5.6.0
+        with:
+          python-version: "3.13"
+      - run: pip install "$(grep '^ruff==' requirements.txt | cut -d' ' -f1)"
+      - run: ruff format --check .
+      - run: ruff check .
+
+  attack-kit:
+    # Made-up tables built to fool TGX (tests/hidden_kit, never shown anywhere). The run fails if a route into
+    # the Act list that was closed is open again, or if pure noise gets a grade.
+    if: github.event_name != 'push'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4.4.0
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065  # v5.6.0
+        with:
+          python-version: "3.13"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Attack kit
+        env:
+          TGX_ATTACK: "1"
+        run: python -m pytest tests/test_pinned_results.py -k attack_kit -q -ra

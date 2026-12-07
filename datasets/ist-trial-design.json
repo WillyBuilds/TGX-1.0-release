@@ -1,0 +1,8 @@
+{
+  "source": "IST database version 2 codebook, https://doi.org/10.7488/ds/104",
+  "pretreatment": ["RDELAY", "RCONSC", "SEX", "AGE", "RSLEEP", "RATRIAL", "RCT", "RVISINF", "RHEP24", "RASP3", "RSBP", "RDEF1", "RDEF2", "RDEF3", "RDEF4", "RDEF5", "RDEF6", "RDEF7", "RDEF8", "STYPE", "COUNTRY"],
+  "factors": {
+    "RXASP": {"control": "N", "active": ["Y"]},
+    "RXHEP": {"control": "N", "active": ["L", "M"], "aliases": {"H": "M"}}
+  }
+}

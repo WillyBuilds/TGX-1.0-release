@@ -1,0 +1,1158 @@
+{
+ "part": "brief",
+ "version": "0.2",
+ "dataset": "Diabetes 130-US hospitals, 1999 to 2008 (UCI, CC BY 4.0), first stay per patient",
+ "outcome": "readmit_30d",
+ "outcome_name": "readmitted within 30 days",
+ "patients": 69973,
+ "outcome_rate": 0.089706,
+ "intended_use": "For aggregate exploratory review by a department or quality team. Act means priority for human review. Findings are associations. They cannot establish cause or guide patient care.",
+ "headline": {
+  "text": "9.0 out of 100 patients were readmitted within 30 days (69,973 patients). 3 findings prioritized for human review, 14 on Watch, 45 on Ignore.",
+  "facts": {
+   "rate": 0.089706,
+   "n": 69973,
+   "patients": null,
+   "outcome": "readmitted within 30 days",
+   "Act": 3,
+   "Watch": 14,
+   "Ignore": 45
+  }
+ },
+ "control_chart": {
+  "basis": null,
+  "points": [],
+  "centre": 0.0897,
+  "n_points": 0,
+  "outside_limits": 0,
+  "outside_above": 0,
+  "outside_below": 0,
+  "run_rule": null,
+  "limit_sd": null,
+  "longest_run_points": 0,
+  "verdict": "cannot be judged",
+  "why": "no_dates",
+  "rows_not_plotted": 0,
+  "rules": {
+   "min_patients_per_point": 30,
+   "min_expected_events_per_point": 5,
+   "min_points": 12
+  },
+  "unit": "patients"
+ },
+ "chart_line": {
+  "text": "Cannot be judged: the table has no admission dates, so a real change cannot be told from normal variation.",
+  "facts": {}
+ },
+ "chart_caution": {
+  "text": "Add the admission date column to get the control chart. The order of the rows in a file is not a calendar, and reading it as one can show a change that never happened.",
+  "facts": {}
+ },
+ "counts": {
+  "Act": 3,
+  "Watch": 14,
+  "Ignore": 45
+ },
+ "act": [
+  {
+   "key": "discharge_disposition_id|discharge_disposition_id=code_22",
+   "decision": "Act",
+   "grade": "A",
+   "reason_code": "grade_a",
+   "title": "Discharge type: to another rehab facility (code 22)",
+   "direction": "higher",
+   "odds_ratio_adjusted": 3.355,
+   "false_alarms_per_catch": 0.0,
+   "line": {
+    "text": "26.3 out of 100 readmitted vs 8.6 out of 100 for everyone else (1,410 patients in the group).",
+    "facts": {
+     "or": 3.355,
+     "per_catch": 0.0,
+     "floor": 0.001,
+     "group": "discharge_disposition_id=code_22",
+     "rate_in_group": 0.263121,
+     "n_in_group": 1410,
+     "rate_rest": 0.08614,
+     "n_rest": 68563,
+     "title": "Discharge type: to another rehab facility (code 22)"
+    }
+   },
+   "why": {
+    "text": "Passed every check.",
+    "facts": {}
+   },
+   "false_alarms": {
+    "text": "Among findings at least this strong, false alarms per real catch: under 0.001.",
+    "facts": {
+     "per_catch": 0.0,
+     "floor": 0.001
+    }
+   },
+   "details": [
+    {
+     "text": "Steady: on the Act list in 5 of 5 re-runs on other splits of this table.",
+     "facts": {
+      "held": 5,
+      "splits": 5
+     }
+    }
+   ]
+  },
+  {
+   "key": "number_inpatient|number_inpatient",
+   "decision": "Act",
+   "grade": "A",
+   "reason_code": "grade_a",
+   "title": "Inpatient stays in the past year",
+   "direction": "higher",
+   "odds_ratio_adjusted": 1.241,
+   "false_alarms_per_catch": 0.0,
+   "line": {
+    "text": "15.4 out of 100 readmitted at >= 1 vs 8.1 out of 100 at <= 0 (8,191 and 61,782 patients).",
+    "facts": {
+     "or": 1.241,
+     "per_catch": 0.0,
+     "floor": 0.001,
+     "lowest_quarter": "<= 0",
+     "rate_lowest_quarter": 0.081173,
+     "n_lowest": 61782,
+     "highest_quarter": ">= 1",
+     "rate_highest_quarter": 0.154072,
+     "n_highest": 8191
+    }
+   },
+   "why": {
+    "text": "Passed every check.",
+    "facts": {}
+   },
+   "false_alarms": {
+    "text": "Among findings at least this strong, false alarms per real catch: under 0.001.",
+    "facts": {
+     "per_catch": 0.0,
+     "floor": 0.001
+    }
+   },
+   "details": [
+    {
+     "text": "Steady: on the Act list in 5 of 5 re-runs on other splits of this table.",
+     "facts": {
+      "held": 5,
+      "splits": 5
+     }
+    }
+   ]
+  },
+  {
+   "key": "number_emergency|number_emergency",
+   "decision": "Act",
+   "grade": "A",
+   "reason_code": "grade_a",
+   "title": "Emergency visits in the past year",
+   "direction": "higher",
+   "odds_ratio_adjusted": 1.084,
+   "false_alarms_per_catch": 0.0005,
+   "line": {
+    "text": "12.0 out of 100 readmitted at >= 1 vs 8.7 out of 100 at <= 0 (5,100 and 64,873 patients).",
+    "facts": {
+     "or": 1.084,
+     "per_catch": 0.0005,
+     "floor": 0.001,
+     "lowest_quarter": "<= 0",
+     "rate_lowest_quarter": 0.087309,
+     "n_lowest": 64873,
+     "highest_quarter": ">= 1",
+     "rate_highest_quarter": 0.120196,
+     "n_highest": 5100
+    }
+   },
+   "why": {
+    "text": "Passed every check.",
+    "facts": {}
+   },
+   "false_alarms": {
+    "text": "Among findings at least this strong, false alarms per real catch: under 0.001.",
+    "facts": {
+     "per_catch": 0.0005,
+     "floor": 0.001
+    }
+   },
+   "details": [
+    {
+     "text": "Steady: on the Act list in 5 of 5 re-runs on other splits of this table.",
+     "facts": {
+      "held": 5,
+      "splits": 5
+     }
+    }
+   ]
+  }
+ ],
+ "watch": [
+  {
+   "key": "age|age=[50-60)",
+   "decision": "Watch",
+   "grade": "A",
+   "reason_code": "not_steady",
+   "title": "Age: 50 to 59",
+   "direction": "lower",
+   "odds_ratio_adjusted": 0.826,
+   "false_alarms_per_catch": 0.0,
+   "line": {
+    "text": "7.1 out of 100 readmitted vs 9.4 out of 100 for everyone else (12,349 patients in the group).",
+    "facts": {
+     "or": 0.826,
+     "per_catch": 0.0,
+     "floor": 0.001,
+     "group": "age=[50-60)",
+     "rate_in_group": 0.07118,
+     "n_in_group": 12349,
+     "rate_rest": 0.093676,
+     "n_rest": 57624,
+     "title": "Age: 50 to 59"
+    }
+   },
+   "why": {
+    "text": "Passed every check on this split of the rows, but the same link (same group, same direction) was on the Act list in only 3 of 5 other splits of the same table. It waits on Watch until it holds.",
+    "facts": {
+     "held": 3,
+     "splits": 5
+    }
+   },
+   "false_alarms": {
+    "text": "Among findings at least this strong, false alarms per real catch: under 0.001.",
+    "facts": {
+     "per_catch": 0.0,
+     "floor": 0.001
+    }
+   },
+   "details": []
+  },
+  {
+   "key": "number_diagnoses|number_diagnoses",
+   "decision": "Watch",
+   "grade": "A",
+   "reason_code": "not_steady",
+   "title": "Number of diagnoses",
+   "direction": "higher",
+   "odds_ratio_adjusted": 1.085,
+   "false_alarms_per_catch": 0.0,
+   "line": {
+    "text": "10.0 out of 100 readmitted at >= 9 vs 7.5 out of 100 at <= 6 (30,777 and 24,320 patients).",
+    "facts": {
+     "or": 1.085,
+     "per_catch": 0.0,
+     "floor": 0.001,
+     "lowest_quarter": "<= 6",
+     "rate_lowest_quarter": 0.074877,
+     "n_lowest": 24320,
+     "highest_quarter": ">= 9",
+     "rate_highest_quarter": 0.100367,
+     "n_highest": 30777
+    }
+   },
+   "why": {
+    "text": "Passed every check on this split of the rows, but the same link (same group, same direction) was on the Act list in only 0 of 5 other splits of the same table. It waits on Watch until it holds.",
+    "facts": {
+     "held": 0,
+     "splits": 5
+    }
+   },
+   "false_alarms": {
+    "text": "Among findings at least this strong, false alarms per real catch: under 0.001.",
+    "facts": {
+     "per_catch": 0.0,
+     "floor": 0.001
+    }
+   },
+   "details": []
+  },
+  {
+   "key": "num_lab_procedures|num_lab_procedures",
+   "decision": "Watch",
+   "grade": "A",
+   "reason_code": "not_steady",
+   "title": "Number of lab tests",
+   "direction": "higher",
+   "odds_ratio_adjusted": 1.059,
+   "false_alarms_per_catch": 0.0,
+   "line": {
+    "text": "10.1 out of 100 readmitted at >= 57 vs 7.7 out of 100 at <= 31 (17,995 and 18,123 patients).",
+    "facts": {
+     "or": 1.059,
+     "per_catch": 0.0,
+     "floor": 0.001,
+     "lowest_quarter": "<= 31",
+     "rate_lowest_quarter": 0.07714,
+     "n_lowest": 18123,
+     "highest_quarter": ">= 57",
+     "rate_highest_quarter": 0.100639,
+     "n_highest": 17995
+    }
+   },
+   "why": {
+    "text": "Passed every check on this split of the rows, but the same link (same group, same direction) was on the Act list in only 2 of 5 other splits of the same table. It waits on Watch until it holds.",
+    "facts": {
+     "held": 2,
+     "splits": 5
+    }
+   },
+   "false_alarms": {
+    "text": "Among findings at least this strong, false alarms per real catch: under 0.001.",
+    "facts": {
+     "per_catch": 0.0,
+     "floor": 0.001
+    }
+   },
+   "details": []
+  },
+  {
+   "key": "a1c_tested x diag_1_group|a1c_tested=1 x diag_1_group=diabetes",
+   "decision": "Watch",
+   "grade": "A",
+   "reason_code": "range_includes_no_effect",
+   "title": "HbA1c tested (yes) \u00d7 main diagnosis (diabetes)",
+   "direction": "lower",
+   "odds_ratio_adjusted": 0.752,
+   "false_alarms_per_catch": 0.0961,
+   "line": {
+    "text": "The link between HbA1c tested (yes) and readmission is different for patients with main diagnosis (diabetes).",
+    "facts": {
+     "or": 0.752,
+     "per_catch": 0.0961,
+     "floor": 0.001,
+     "a": "HbA1c tested (yes)",
+     "b": "main diagnosis (diabetes)"
+    }
+   },
+   "why": {
+    "text": "Passed every check, but on the rows the explorer never saw its odds-ratio range (0.49 to 1.09) still includes 1, which means no effect. Watch until it repeats on new data.",
+    "facts": {
+     "lo": 0.492,
+     "hi": 1.089,
+     "no_effect": 1
+    }
+   },
+   "false_alarms": {
+    "text": "Among findings at least this strong, false alarms per real catch: 0.096.",
+    "facts": {
+     "per_catch": 0.0961,
+     "floor": 0.001
+    }
+   },
+   "details": []
+  },
+  {
+   "key": "discharge_disposition_id x time_in_hospital|discharge_disposition_id=other (rare) x time_in_hospital",
+   "decision": "Watch",
+   "grade": "A",
+   "reason_code": "pooled_group",
+   "title": "Discharge type (several rare codes pooled) \u00d7 days in hospital",
+   "direction": "lower",
+   "odds_ratio_adjusted": 0.658,
+   "false_alarms_per_catch": 0.0406,
+   "line": {
+    "text": "The link between discharge type (several rare codes pooled) and readmission changes with the days in hospital.",
+    "facts": {
+     "or": 0.658,
+     "per_catch": 0.0406,
+     "floor": 0.001,
+     "a": "discharge type (several rare codes pooled)",
+     "b": "days in hospital"
+    }
+   },
+   "why": {
+    "text": "Passed every check. The comparison pools several rare codes. Review the groups separately when there is more data.",
+    "facts": {}
+   },
+   "false_alarms": {
+    "text": "Among findings at least this strong, false alarms per real catch: 0.041.",
+    "facts": {
+     "per_catch": 0.0406,
+     "floor": 0.001
+    }
+   },
+   "details": []
+  },
+  {
+   "key": "discharge_disposition_id x payer_code|discharge_disposition_id=code_3 x payer_code=MC",
+   "decision": "Watch",
+   "grade": "B",
+   "reason_code": "grade_b",
+   "title": "Discharge type (to a skilled nursing facility, code 3) \u00d7 payer (MC)",
+   "direction": "lower",
+   "odds_ratio_adjusted": 0.557,
+   "false_alarms_per_catch": 0.0,
+   "line": {
+    "text": "The link between discharge type (to a skilled nursing facility, code 3) and readmission is different for patients with payer (MC).",
+    "facts": {
+     "or": 0.557,
+     "per_catch": 0.0,
+     "floor": 0.001,
+     "a": "discharge type (to a skilled nursing facility, code 3)",
+     "b": "payer (MC)"
+    }
+   },
+   "why": {
+    "text": "Real and repeated, but one check failed: data quality (payer_code is 43% missing). Watch until it repeats as A on new data.",
+    "facts": {},
+    "copied_from": "the Decision layer, quoting the Judge"
+   },
+   "false_alarms": {
+    "text": "Among findings at least this strong, false alarms per real catch: under 0.001.",
+    "facts": {
+     "per_catch": 0.0,
+     "floor": 0.001
+    }
+   },
+   "details": []
+  },
+  {
+   "key": "time_in_hospital|time_in_hospital",
+   "decision": "Watch",
+   "grade": "B",
+   "reason_code": "grade_b",
+   "title": "Days in hospital",
+   "direction": "higher",
+   "odds_ratio_adjusted": 1.078,
+   "false_alarms_per_catch": 0.0,
+   "line": {
+    "text": "11.5 out of 100 readmitted at >= 6 vs 7.1 out of 100 at <= 2 (18,718 and 22,648 patients).",
+    "facts": {
+     "or": 1.078,
+     "per_catch": 0.0,
+     "floor": 0.001,
+     "lowest_quarter": "<= 2",
+     "rate_lowest_quarter": 0.071441,
+     "n_lowest": 22648,
+     "highest_quarter": ">= 6",
+     "rate_highest_quarter": 0.114756,
+     "n_highest": 18718
+    }
+   },
+   "why": {
+    "text": "Real and repeated, but one check failed: not explained by a third factor. Watch until it repeats as A on new data.",
+    "facts": {},
+    "copied_from": "the Decision layer, quoting the Judge"
+   },
+   "false_alarms": {
+    "text": "Among findings at least this strong, false alarms per real catch: under 0.001.",
+    "facts": {
+     "per_catch": 0.0,
+     "floor": 0.001
+    }
+   },
+   "details": []
+  },
+  {
+   "key": "diag_1_group|diag_1_group=respiratory",
+   "decision": "Watch",
+   "grade": "B",
+   "reason_code": "grade_b",
+   "title": "Main diagnosis: respiratory",
+   "direction": "lower",
+   "odds_ratio_adjusted": 0.808,
+   "false_alarms_per_catch": 0.0,
+   "line": {
+    "text": "7.3 out of 100 readmitted vs 9.2 out of 100 for everyone else (9,486 patients in the group).",
+    "facts": {
+     "or": 0.808,
+     "per_catch": 0.0,
+     "floor": 0.001,
+     "group": "diag_1_group=respiratory",
+     "rate_in_group": 0.072844,
+     "n_in_group": 9486,
+     "rate_rest": 0.092333,
+     "n_rest": 60477,
+     "title": "Main diagnosis: respiratory"
+    }
+   },
+   "why": {
+    "text": "Real and repeated, but one check failed: big enough to matter (at the size floor: odds ratio 0.71 on the unseen rows and 0.77 on all rows, and it must be 1.3 or more, or 0.77 or less, on both). Watch until it repeats as A on new data.",
+    "facts": {},
+    "copied_from": "the Decision layer, quoting the Judge"
+   },
+   "false_alarms": {
+    "text": "Among findings at least this strong, false alarms per real catch: under 0.001.",
+    "facts": {
+     "per_catch": 0.0,
+     "floor": 0.001
+    }
+   },
+   "details": []
+  },
+  {
+   "key": "diabetesMed|diabetesMed=No",
+   "decision": "Watch",
+   "grade": "B",
+   "reason_code": "grade_b",
+   "title": "On a diabetes medicine: no",
+   "direction": "lower",
+   "odds_ratio_adjusted": 0.793,
+   "false_alarms_per_catch": 0.0,
+   "line": {
+    "text": "7.5 out of 100 readmitted vs 9.4 out of 100 for everyone else (16,680 patients in the group).",
+    "facts": {
+     "or": 0.793,
+     "per_catch": 0.0,
+     "floor": 0.001,
+     "group": "diabetesMed=No",
+     "rate_in_group": 0.07548,
+     "n_in_group": 16680,
+     "rate_rest": 0.094159,
+     "n_rest": 53293,
+     "title": "On a diabetes medicine: no"
+    }
+   },
+   "why": {
+    "text": "Real and repeated, but one check failed: big enough to matter (at the size floor: odds ratio 0.76 on the unseen rows and 0.79 on all rows, and it must be 1.3 or more, or 0.77 or less, on both). Watch until it repeats as A on new data.",
+    "facts": {},
+    "copied_from": "the Decision layer, quoting the Judge"
+   },
+   "false_alarms": {
+    "text": "Among findings at least this strong, false alarms per real catch: under 0.001.",
+    "facts": {
+     "per_catch": 0.0,
+     "floor": 0.001
+    }
+   },
+   "details": []
+  },
+  {
+   "key": "num_medications|num_medications",
+   "decision": "Watch",
+   "grade": "B",
+   "reason_code": "grade_b",
+   "title": "Number of medicines",
+   "direction": "higher",
+   "odds_ratio_adjusted": 1.061,
+   "false_alarms_per_catch": 0.0118,
+   "line": {
+    "text": "10.5 out of 100 readmitted at >= 20 vs 7.3 out of 100 at <= 10 (17,799 and 19,495 patients).",
+    "facts": {
+     "or": 1.061,
+     "per_catch": 0.0118,
+     "floor": 0.001,
+     "lowest_quarter": "<= 10",
+     "rate_lowest_quarter": 0.07289,
+     "n_lowest": 19495,
+     "highest_quarter": ">= 20",
+     "rate_highest_quarter": 0.1045,
+     "n_highest": 17799
+    }
+   },
+   "why": {
+    "text": "Real and repeated, but one check failed: big enough to matter (at the size floor: odds ratio 1.28 on the unseen rows and 1.48 on all rows, and it must be 1.3 or more, or 0.77 or less, on both). Watch until it repeats as A on new data.",
+    "facts": {},
+    "copied_from": "the Decision layer, quoting the Judge"
+   },
+   "false_alarms": {
+    "text": "Among findings at least this strong, false alarms per real catch: 0.012.",
+    "facts": {
+     "per_catch": 0.0118,
+     "floor": 0.001
+    }
+   },
+   "details": []
+  },
+  {
+   "key": "discharge_disposition_id x number_diagnoses|discharge_disposition_id=code_3 x number_diagnoses",
+   "decision": "Watch",
+   "grade": "B",
+   "reason_code": "grade_b",
+   "title": "Discharge type (to a skilled nursing facility, code 3) \u00d7 number of diagnoses",
+   "direction": "lower",
+   "odds_ratio_adjusted": 0.731,
+   "false_alarms_per_catch": 0.0133,
+   "line": {
+    "text": "The link between discharge type (to a skilled nursing facility, code 3) and readmission changes with the number of diagnoses.",
+    "facts": {
+     "or": 0.731,
+     "per_catch": 0.0133,
+     "floor": 0.001,
+     "a": "discharge type (to a skilled nursing facility, code 3)",
+     "b": "number of diagnoses"
+    }
+   },
+   "why": {
+    "text": "Real and repeated, but one check failed: big enough to matter (at the size floor: odds ratio 0.82 on the unseen rows and 0.73 on all rows, and it must be 1.3 or more, or 0.77 or less, on both). Watch until it repeats as A on new data.",
+    "facts": {},
+    "copied_from": "the Decision layer, quoting the Judge"
+   },
+   "false_alarms": {
+    "text": "Among findings at least this strong, false alarms per real catch: 0.013.",
+    "facts": {
+     "per_catch": 0.0133,
+     "floor": 0.001
+    }
+   },
+   "details": []
+  },
+  {
+   "key": "insulin|insulin=Down",
+   "decision": "Watch",
+   "grade": "B",
+   "reason_code": "grade_b",
+   "title": "Insulin dose: lowered",
+   "direction": "higher",
+   "odds_ratio_adjusted": 1.206,
+   "false_alarms_per_catch": 0.018,
+   "line": {
+    "text": "10.5 out of 100 readmitted vs 8.8 out of 100 for everyone else (7,321 patients in the group).",
+    "facts": {
+     "or": 1.206,
+     "per_catch": 0.018,
+     "floor": 0.001,
+     "group": "insulin=Down",
+     "rate_in_group": 0.10545,
+     "n_in_group": 7321,
+     "rate_rest": 0.087866,
+     "n_rest": 62652,
+     "title": "Insulin dose: lowered"
+    }
+   },
+   "why": {
+    "text": "Real and repeated, but one check failed: big enough to matter. Watch until it repeats as A on new data.",
+    "facts": {},
+    "copied_from": "the Decision layer, quoting the Judge"
+   },
+   "false_alarms": {
+    "text": "Among findings at least this strong, false alarms per real catch: 0.018.",
+    "facts": {
+     "per_catch": 0.018,
+     "floor": 0.001
+    }
+   },
+   "details": []
+  },
+  {
+   "key": "metformin|metformin=No",
+   "decision": "Watch",
+   "grade": "B",
+   "reason_code": "grade_b",
+   "title": "metformin: no",
+   "direction": "higher",
+   "odds_ratio_adjusted": 1.079,
+   "false_alarms_per_catch": 0.0442,
+   "line": {
+    "text": "9.2 out of 100 readmitted vs 8.3 out of 100 for everyone else (55,070 patients in the group).",
+    "facts": {
+     "or": 1.079,
+     "per_catch": 0.0442,
+     "floor": 0.001,
+     "group": "metformin=No",
+     "rate_in_group": 0.09152,
+     "n_in_group": 55070,
+     "rate_rest": 0.083003,
+     "n_rest": 14903,
+     "title": "metformin: no"
+    }
+   },
+   "why": {
+    "text": "Real and repeated, but one check failed: big enough to matter. Watch until it repeats as A on new data.",
+    "facts": {},
+    "copied_from": "the Decision layer, quoting the Judge"
+   },
+   "false_alarms": {
+    "text": "Among findings at least this strong, false alarms per real catch: 0.044.",
+    "facts": {
+     "per_catch": 0.0442,
+     "floor": 0.001
+    }
+   },
+   "details": []
+  },
+  {
+   "key": "time_in_hospital x num_medications|time_in_hospital x num_medications",
+   "decision": "Watch",
+   "grade": "B",
+   "reason_code": "grade_b",
+   "title": "Days in hospital \u00d7 number of medicines",
+   "direction": "lower",
+   "odds_ratio_adjusted": 0.974,
+   "false_alarms_per_catch": 0.1001,
+   "line": {
+    "text": "The link between days in hospital and readmission changes with the number of medicines.",
+    "facts": {
+     "or": 0.974,
+     "per_catch": 0.1001,
+     "floor": 0.001,
+     "a": "days in hospital",
+     "b": "number of medicines"
+    }
+   },
+   "why": {
+    "text": "Real and repeated, but one check failed: big enough to matter. Watch until it repeats as A on new data.",
+    "facts": {},
+    "copied_from": "the Decision layer, quoting the Judge"
+   },
+   "false_alarms": {
+    "text": "Among findings at least this strong, false alarms per real catch: 0.100.",
+    "facts": {
+     "per_catch": 0.1001,
+     "floor": 0.001
+    }
+   },
+   "details": []
+  }
+ ],
+ "watch_shown": 3,
+ "watch_more": {
+  "text": "11 more are on Watch. The full list, with every number, is in the Decision report.",
+  "facts": {
+   "more": 11
+  }
+ },
+ "ignore_counts": {
+  "failed_checks": 33,
+  "too_little_data": 9,
+  "negative_control": 3,
+  "did_not_hold": 0
+ },
+ "ignore_line": {
+  "text": "45 ignored: 33 failed the checks, 9 had too little data to judge, 3 were shuffled columns that are fake on purpose (none of them reached grade A or B, as it must be).",
+  "facts": {
+   "total": 45,
+   "failed_checks": 33,
+   "too_little_data": 9,
+   "negative_control": 3,
+   "did_not_hold": 0
+  }
+ },
+ "tempting": [
+  {
+   "key": "medical_specialty|medical_specialty=ObstetricsandGynecology",
+   "decision": "Ignore",
+   "grade": "C",
+   "reason_code": "failed_checks",
+   "title": "Admitting specialty: Obstetrics and Gynecology",
+   "direction": "lower",
+   "odds_ratio_adjusted": 0.559,
+   "false_alarms_per_catch": 0.0963,
+   "line": {
+    "text": "3.7 out of 100 readmitted vs 8.8 out of 100 for everyone else (593 patients in the group).",
+    "facts": {
+     "or": 0.559,
+     "per_catch": 0.0963,
+     "floor": 0.001,
+     "group": "medical_specialty=ObstetricsandGynecology",
+     "rate_in_group": 0.037099,
+     "n_in_group": 593,
+     "rate_rest": 0.088162,
+     "n_rest": 35741,
+     "title": "Admitting specialty: Obstetrics and Gynecology"
+    }
+   },
+   "why": {
+    "text": "Failed the checks. Repeated, but failed not explained by a third factor, data quality.",
+    "facts": {},
+    "copied_from": "the Decision layer, quoting the Judge"
+   },
+   "false_alarms": {
+    "text": "Among findings at least this strong, false alarms per real catch: 0.096.",
+    "facts": {
+     "per_catch": 0.0963,
+     "floor": 0.001
+    }
+   },
+   "details": []
+  },
+  {
+   "key": "admission_source_id|admission_source_id=code_20",
+   "decision": "Ignore",
+   "grade": "C",
+   "reason_code": "failed_checks",
+   "title": "Admission source: Not Mapped (code 20)",
+   "direction": "higher",
+   "odds_ratio_adjusted": 1.653,
+   "false_alarms_per_catch": 1.862,
+   "line": {
+    "text": "13.7 out of 100 readmitted vs 9.0 out of 100 for everyone else (153 patients in the group).",
+    "facts": {
+     "or": 1.653,
+     "per_catch": 1.862,
+     "floor": 0.001,
+     "group": "admission_source_id=code_20",
+     "rate_in_group": 0.137255,
+     "n_in_group": 153,
+     "rate_rest": 0.089602,
+     "n_rest": 69820,
+     "title": "Admission source: Not Mapped (code 20)"
+    }
+   },
+   "why": {
+    "text": "Failed the checks. Did not repeat on the rows the explorer never saw (it went the other way).",
+    "facts": {},
+    "copied_from": "the Decision layer, quoting the Judge"
+   },
+   "false_alarms": {
+    "text": "Among findings at least this strong, false alarms per real catch: 1.862.",
+    "facts": {
+     "per_catch": 1.862,
+     "floor": 0.001
+    }
+   },
+   "details": []
+  },
+  {
+   "key": "glipizide|glipizide=Down",
+   "decision": "Ignore",
+   "grade": "C",
+   "reason_code": "failed_checks",
+   "title": "glipizide: lowered",
+   "direction": "higher",
+   "odds_ratio_adjusted": 1.377,
+   "false_alarms_per_catch": 2.6657,
+   "line": {
+    "text": "12.9 out of 100 readmitted vs 8.9 out of 100 for everyone else (371 patients in the group).",
+    "facts": {
+     "or": 1.377,
+     "per_catch": 2.6657,
+     "floor": 0.001,
+     "group": "glipizide=Down",
+     "rate_in_group": 0.12938,
+     "n_in_group": 371,
+     "rate_rest": 0.089495,
+     "n_rest": 69602,
+     "title": "glipizide: lowered"
+    }
+   },
+   "why": {
+    "text": "Failed the checks. Did not repeat on the rows the explorer never saw (it went the other way).",
+    "facts": {},
+    "copied_from": "the Decision layer, quoting the Judge"
+   },
+   "false_alarms": {
+    "text": "Among findings at least this strong, false alarms per real catch: 2.666.",
+    "facts": {
+     "per_catch": 2.6657,
+     "floor": 0.001
+    }
+   },
+   "details": []
+  }
+ ],
+ "alarms": [],
+ "warnings": [],
+ "group_prediction": {
+  "column": "diag_1_group",
+  "column_name": "Main diagnosis",
+  "model": "logistic",
+  "rows_checked": 20992,
+  "auc": 0.6472,
+  "rows": [
+   {
+    "group": "circulatory",
+    "name": "Circulatory",
+    "n_checked": 6494,
+    "expected": 0.095526,
+    "real": 0.097629,
+    "gap": -0.0021,
+    "expected_per100": "9.6",
+    "real_per100": "9.8",
+    "line": {
+     "text": "Circulatory: the model expected 9.6 out of 100; 9.8 out of 100 were readmitted (6,494 patients).",
+     "facts": {
+      "name": "Circulatory",
+      "group": "circulatory",
+      "n_checked": 6494,
+      "real_rate": 0.097629,
+      "ebm_predicted": 0.095283,
+      "logistic_predicted": 0.095526,
+      "own_rate_on_learn_rows": 0.096239
+     }
+    }
+   },
+   {
+    "group": "diabetes",
+    "name": "Diabetes",
+    "n_checked": 1746,
+    "expected": 0.091591,
+    "real": 0.097938,
+    "gap": -0.0063,
+    "expected_per100": "9.2",
+    "real_per100": "9.8",
+    "line": {
+     "text": "Diabetes: the model expected 9.2 out of 100; 9.8 out of 100 were readmitted (1,746 patients).",
+     "facts": {
+      "name": "Diabetes",
+      "group": "diabetes",
+      "n_checked": 1746,
+      "real_rate": 0.097938,
+      "ebm_predicted": 0.092379,
+      "logistic_predicted": 0.091591,
+      "own_rate_on_learn_rows": 0.088206
+     }
+    }
+   },
+   {
+    "group": "digestive",
+    "name": "Digestive",
+    "n_checked": 1918,
+    "expected": 0.082699,
+    "real": 0.074035,
+    "gap": 0.0087,
+    "expected_per100": "8.3",
+    "real_per100": "7.4",
+    "line": {
+     "text": "Digestive: the model expected 8.3 out of 100; 7.4 out of 100 were readmitted (1,918 patients).",
+     "facts": {
+      "name": "Digestive",
+      "group": "digestive",
+      "n_checked": 1918,
+      "real_rate": 0.074035,
+      "ebm_predicted": 0.083066,
+      "logistic_predicted": 0.082699,
+      "own_rate_on_learn_rows": 0.082731
+     }
+    }
+   },
+   {
+    "group": "genitourinary",
+    "name": "Genitourinary",
+    "n_checked": 1054,
+    "expected": 0.089683,
+    "real": 0.095825,
+    "gap": -0.0061,
+    "expected_per100": "9.0",
+    "real_per100": "9.6",
+    "line": {
+     "text": "Genitourinary: the model expected 9.0 out of 100; 9.6 out of 100 were readmitted (1,054 patients).",
+     "facts": {
+      "name": "Genitourinary",
+      "group": "genitourinary",
+      "n_checked": 1054,
+      "real_rate": 0.095825,
+      "ebm_predicted": 0.087817,
+      "logistic_predicted": 0.089683,
+      "own_rate_on_learn_rows": 0.087175
+     }
+    }
+   },
+   {
+    "group": "injury",
+    "name": "Injury",
+    "n_checked": 1403,
+    "expected": 0.106382,
+    "real": 0.11618,
+    "gap": -0.0098,
+    "expected_per100": "10.6",
+    "real_per100": "11.6",
+    "line": {
+     "text": "Injury: the model expected 10.6 out of 100; 11.6 out of 100 were readmitted (1,403 patients).",
+     "facts": {
+      "name": "Injury",
+      "group": "injury",
+      "n_checked": 1403,
+      "real_rate": 0.11618,
+      "ebm_predicted": 0.108567,
+      "logistic_predicted": 0.106382,
+      "own_rate_on_learn_rows": 0.104224
+     }
+    }
+   },
+   {
+    "group": "musculoskeletal",
+    "name": "Musculoskeletal",
+    "n_checked": 1252,
+    "expected": 0.087548,
+    "real": 0.071086,
+    "gap": 0.0165,
+    "expected_per100": "8.8",
+    "real_per100": "7.1",
+    "line": {
+     "text": "Musculoskeletal: the model expected 8.8 out of 100; 7.1 out of 100 were readmitted (1,252 patients).",
+     "facts": {
+      "name": "Musculoskeletal",
+      "group": "musculoskeletal",
+      "n_checked": 1252,
+      "real_rate": 0.071086,
+      "ebm_predicted": 0.089942,
+      "logistic_predicted": 0.087548,
+      "own_rate_on_learn_rows": 0.089616
+     }
+    }
+   },
+   {
+    "group": "neoplasms",
+    "name": "Neoplasms",
+    "n_checked": 733,
+    "expected": 0.086714,
+    "real": 0.095498,
+    "gap": -0.0088,
+    "expected_per100": "8.7",
+    "real_per100": "9.5",
+    "line": {
+     "text": "Neoplasms: the model expected 8.7 out of 100; 9.5 out of 100 were readmitted (733 patients).",
+     "facts": {
+      "name": "Neoplasms",
+      "group": "neoplasms",
+      "n_checked": 733,
+      "real_rate": 0.095498,
+      "ebm_predicted": 0.083342,
+      "logistic_predicted": 0.086714,
+      "own_rate_on_learn_rows": 0.088643
+     }
+    }
+   },
+   {
+    "group": "other",
+    "name": "Other",
+    "n_checked": 3580,
+    "expected": 0.088935,
+    "real": 0.090223,
+    "gap": -0.0013,
+    "expected_per100": "8.9",
+    "real_per100": "9.0",
+    "line": {
+     "text": "Other: the model expected 8.9 out of 100; 9.0 out of 100 were readmitted (3,580 patients).",
+     "facts": {
+      "name": "Other",
+      "group": "other",
+      "n_checked": 3580,
+      "real_rate": 0.090223,
+      "ebm_predicted": 0.087515,
+      "logistic_predicted": 0.088935,
+      "own_rate_on_learn_rows": 0.08944
+     }
+    }
+   },
+   {
+    "group": "respiratory",
+    "name": "Respiratory",
+    "n_checked": 2811,
+    "expected": 0.0746,
+    "real": 0.067592,
+    "gap": 0.007,
+    "expected_per100": "7.5",
+    "real_per100": "6.8",
+    "line": {
+     "text": "Respiratory: the model expected 7.5 out of 100; 6.8 out of 100 were readmitted (2,811 patients).",
+     "facts": {
+      "name": "Respiratory",
+      "group": "respiratory",
+      "n_checked": 2811,
+      "real_rate": 0.067592,
+      "ebm_predicted": 0.076324,
+      "logistic_predicted": 0.0746,
+      "own_rate_on_learn_rows": 0.075056
+     }
+    }
+   }
+  ],
+  "weighted_error": {
+   "ebm": 0.0061,
+   "logistic": 0.0054,
+   "own_rate_on_learn_rows": 0.0057
+  },
+  "noise_floor": 0.0044,
+  "summary": {
+   "text": "Average miss per group: 0.54 points for plain logistic regression, 0.61 for EBM and 0.57 for each group's own rate on the rows the models learned from. Chance alone would give about 0.44, so no method is clearly better; the brief shows logistic regression, the simplest of the three.",
+   "facts": {
+    "logistic": 0.54,
+    "ebm": 0.61,
+    "own": 0.5700000000000001,
+    "noise": 0.44
+   }
+  },
+  "scope": {
+   "text": "Per group only, never per patient. Checked on the 20,992 patients the model never saw, from the same period as the ones it learned from; it has not been tested on a later period.",
+   "facts": {
+    "n": 20992
+   }
+  }
+ },
+ "settings": {
+  "false_alarms_per_catch": 0.2,
+  "act_cap": null,
+  "status": "unverified guess",
+  "lines": [
+   {
+    "text": "False alarms accepted per genuine association: 0.2 (one false alarm per 5 real catches). This is an unverified guess, not yet confirmed by a chairman.",
+    "facts": {
+     "k": 0.2,
+     "per": 5.0
+    }
+   },
+   {
+    "text": "No limit on the number of Act items: every item that passes all the checks is on Act, strongest first. Chosen by the project owner; the answer above still sets which items pass.",
+    "facts": {}
+   },
+   {
+    "text": "False alarms per catch is a group figure: among all findings at least this strong. It is not one finding's own chance, and the weakest finding of a group is the likeliest to be the false one.",
+    "facts": {}
+   },
+   {
+    "text": "Of the 11 findings at least as strong as the weakest item on the Act list, expect at most about 0.01 to be a chance link.",
+    "facts": {
+     "m": 11,
+     "most": 0.01,
+     "floor": 0.01
+    }
+   }
+  ]
+ },
+ "data_notes": [
+  {
+   "text": "The table has no admission dates, so there is no control chart. The order of the rows is not used as a stand-in for time.",
+   "facts": {}
+  },
+  {
+   "text": "Admitting specialty is missing for 48.1 out of 100 patients.",
+   "facts": {
+    "m": 0.48074257213496635
+   }
+  },
+  {
+   "text": "Payer is missing for 43.5 out of 100 patients.",
+   "facts": {
+    "m": 0.4346676575250454
+   }
+  },
+  {
+   "text": "Race is missing for 2.7 out of 100 patients.",
+   "facts": {
+    "m": 0.0274105726494505
+   }
+  },
+  {
+   "text": "Body weight was left out: missing for 96.9 out of 100 stays.",
+   "facts": {
+    "m": 0.9686
+   }
+  },
+  {
+   "text": "\"After adjusting for third factors\" means these columns were taken into account: age, race, admission source, discharge type, main diagnosis, admitting specialty, days in hospital, sex. Only columns in this table can be taken into account; a cause that is not a column cannot be ruled out.",
+   "facts": {
+    "names": [
+     "age",
+     "race",
+     "admission source",
+     "discharge type",
+     "main diagnosis",
+     "admitting specialty",
+     "days in hospital",
+     "sex"
+    ]
+   }
+  },
+  {
+   "text": "There is no ward or unit column, so this page covers every department in the table together.",
+   "facts": {}
+  }
+ ],
+ "privacy": "Totals and rates only. No row and no per-patient score leaves the engine.",
+ "sources": {
+  "decision_version": "0.2",
+  "ml_version": "0.2"
+ },
+ "number_check": {
+  "sentences": 78,
+  "copied_as_written": 12,
+  "failed": [],
+  "page": {
+   "html": [],
+   "md": []
+  },
+  "result": "Pass"
+ }
+}

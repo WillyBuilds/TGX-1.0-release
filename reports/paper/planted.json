@@ -1,0 +1,751 @@
+{
+ "part": "planted_drivers",
+ "tables": 16,
+ "sets": [
+  "cares_surgery",
+  "crash2",
+  "danish_acute",
+  "ed_electrolytes",
+  "ist",
+  "maternity_ke_ug",
+  "mi_complications",
+  "rhc"
+ ],
+ "strength_odds_ratio": {
+  "strong": 2.0,
+  "medium": 1.5,
+  "weak": 1.2
+ },
+ "methods": {
+  "p < 0.05": {
+   "found": {
+    "strong": {
+     "found": 31,
+     "planted": 32
+    },
+    "medium": {
+     "found": 28,
+     "planted": 32
+    },
+    "weak": {
+     "found": 23,
+     "planted": 32
+    }
+   },
+   "items_trusted": 164,
+   "items_that_involve_a_true_driver": 82,
+   "no_effect_columns": 404,
+   "no_effect_columns_trusted": 82
+  },
+  "corrected": {
+   "found": {
+    "strong": {
+     "found": 30,
+     "planted": 32
+    },
+    "medium": {
+     "found": 26,
+     "planted": 32
+    },
+    "weak": {
+     "found": 20,
+     "planted": 32
+    }
+   },
+   "items_trusted": 132,
+   "items_that_involve_a_true_driver": 76,
+   "no_effect_columns": 404,
+   "no_effect_columns_trusted": 56
+  },
+  "top 3 by the model": {
+   "found": {
+    "strong": {
+     "found": 26,
+     "planted": 32
+    },
+    "medium": {
+     "found": 16,
+     "planted": 32
+    },
+    "weak": {
+     "found": 3,
+     "planted": 32
+    }
+   },
+   "items_trusted": 48,
+   "items_that_involve_a_true_driver": 45,
+   "no_effect_columns": 404,
+   "no_effect_columns_trusted": 3
+  },
+  "TGX grade A or B": {
+   "found": {
+    "strong": {
+     "found": 25,
+     "planted": 32
+    },
+    "medium": {
+     "found": 21,
+     "planted": 32
+    },
+    "weak": {
+     "found": 8,
+     "planted": 32
+    }
+   },
+   "items_trusted": 57,
+   "items_that_involve_a_true_driver": 56,
+   "no_effect_columns": 404,
+   "no_effect_columns_trusted": 1
+  },
+  "TGX Act list": {
+   "found": {
+    "strong": {
+     "found": 23,
+     "planted": 32
+    },
+    "medium": {
+     "found": 17,
+     "planted": 32
+    },
+    "weak": {
+     "found": 1,
+     "planted": 32
+    }
+   },
+   "items_trusted": 42,
+   "items_that_involve_a_true_driver": 41,
+   "no_effect_columns": 404,
+   "no_effect_columns_trusted": 1
+  }
+ },
+ "per_table": [
+  {
+   "set": "cares_surgery",
+   "replicate": 0,
+   "rows": 90785,
+   "outcome_rate": 0.1505,
+   "true_drivers": {
+    "Anemia_category": {
+     "strength": "strong",
+     "grade": "A",
+     "on_act": true
+    },
+    "RCRI_score": {
+     "strength": "strong",
+     "grade": "B",
+     "on_act": false
+    },
+    "ASAcategorybinned": {
+     "strength": "medium",
+     "grade": "A",
+     "on_act": true
+    },
+    "SurgRiskCategory": {
+     "strength": "medium",
+     "grade": "A",
+     "on_act": true
+    },
+    "PreopEGFRMDRD": {
+     "strength": "weak",
+     "grade": "B",
+     "on_act": false
+    },
+    "PriorityCategory": {
+     "strength": "weak",
+     "grade": "B",
+     "on_act": false
+    }
+   },
+   "act_items_with_no_true_driver": []
+  },
+  {
+   "set": "cares_surgery",
+   "replicate": 1,
+   "rows": 90785,
+   "outcome_rate": 0.1502,
+   "true_drivers": {
+    "GradeofKidneydisease": {
+     "strength": "strong",
+     "grade": "A",
+     "on_act": true
+    },
+    "AnaestypeCategory": {
+     "strength": "strong",
+     "grade": "A",
+     "on_act": true
+    },
+    "Anemia_category": {
+     "strength": "medium",
+     "grade": "A",
+     "on_act": true
+    },
+    "ASAcategorybinned": {
+     "strength": "medium",
+     "grade": "A",
+     "on_act": true
+    },
+    "Preoptransfusionwithin30days": {
+     "strength": "weak",
+     "grade": "C",
+     "on_act": false
+    },
+    "AGE": {
+     "strength": "weak",
+     "grade": "C",
+     "on_act": false
+    }
+   },
+   "act_items_with_no_true_driver": []
+  },
+  {
+   "set": "crash2",
+   "replicate": 0,
+   "rows": 20207,
+   "outcome_rate": 0.1494,
+   "true_drivers": {
+    "injurytime": {
+     "strength": "strong",
+     "grade": "A",
+     "on_act": true
+    },
+    "injurytype": {
+     "strength": "strong",
+     "grade": "A",
+     "on_act": true
+    },
+    "gcs": {
+     "strength": "medium",
+     "grade": "B",
+     "on_act": false
+    },
+    "age": {
+     "strength": "medium",
+     "grade": "A",
+     "on_act": true
+    },
+    "cc": {
+     "strength": "weak",
+     "grade": "B",
+     "on_act": false
+    },
+    "hr": {
+     "strength": "weak",
+     "grade": "C",
+     "on_act": false
+    }
+   },
+   "act_items_with_no_true_driver": []
+  },
+  {
+   "set": "crash2",
+   "replicate": 1,
+   "rows": 20207,
+   "outcome_rate": 0.1438,
+   "true_drivers": {
+    "cc": {
+     "strength": "strong",
+     "grade": "A",
+     "on_act": true
+    },
+    "gcseye": {
+     "strength": "strong",
+     "grade": "C",
+     "on_act": false
+    },
+    "gcsverbal": {
+     "strength": "medium",
+     "grade": "C",
+     "on_act": false
+    },
+    "injurytype": {
+     "strength": "medium",
+     "grade": "A",
+     "on_act": true
+    },
+    "age": {
+     "strength": "weak",
+     "grade": "C",
+     "on_act": false
+    },
+    "injurytime": {
+     "strength": "weak",
+     "grade": "B",
+     "on_act": false
+    }
+   },
+   "act_items_with_no_true_driver": []
+  },
+  {
+   "set": "danish_acute",
+   "replicate": 0,
+   "rows": 6249,
+   "outcome_rate": 0.1463,
+   "true_drivers": {
+    "gcs": {
+     "strength": "strong",
+     "grade": "C",
+     "on_act": false
+    },
+    "sex": {
+     "strength": "strong",
+     "grade": "A",
+     "on_act": true
+    },
+    "k": {
+     "strength": "medium",
+     "grade": "C",
+     "on_act": false
+    },
+    "pulse": {
+     "strength": "medium",
+     "grade": "A",
+     "on_act": true
+    },
+    "na": {
+     "strength": "weak",
+     "grade": "C",
+     "on_act": false
+    },
+    "hb": {
+     "strength": "weak",
+     "grade": "C",
+     "on_act": false
+    }
+   },
+   "act_items_with_no_true_driver": []
+  },
+  {
+   "set": "danish_acute",
+   "replicate": 1,
+   "rows": 6249,
+   "outcome_rate": 0.1541,
+   "true_drivers": {
+    "na": {
+     "strength": "strong",
+     "grade": "A",
+     "on_act": true
+    },
+    "sex": {
+     "strength": "strong",
+     "grade": "A",
+     "on_act": true
+    },
+    "crea": {
+     "strength": "medium",
+     "grade": "A",
+     "on_act": true
+    },
+    "hb": {
+     "strength": "medium",
+     "grade": "C",
+     "on_act": false
+    },
+    "triage": {
+     "strength": "weak",
+     "grade": "C",
+     "on_act": false
+    },
+    "sbp": {
+     "strength": "weak",
+     "grade": "C",
+     "on_act": false
+    }
+   },
+   "act_items_with_no_true_driver": []
+  },
+  {
+   "set": "ed_electrolytes",
+   "replicate": 0,
+   "rows": 62991,
+   "outcome_rate": 0.1488,
+   "true_drivers": {
+    "free_calcium": {
+     "strength": "strong",
+     "grade": "C",
+     "on_act": false
+    },
+    "department": {
+     "strength": "strong",
+     "grade": "A",
+     "on_act": true
+    },
+    "age": {
+     "strength": "medium",
+     "grade": "B",
+     "on_act": false
+    },
+    "sodium": {
+     "strength": "medium",
+     "grade": "A",
+     "on_act": true
+    },
+    "phosphate": {
+     "strength": "weak",
+     "grade": "C",
+     "on_act": false
+    },
+    "other_conditions": {
+     "strength": "weak",
+     "grade": "C",
+     "on_act": false
+    }
+   },
+   "act_items_with_no_true_driver": []
+  },
+  {
+   "set": "ed_electrolytes",
+   "replicate": 1,
+   "rows": 62991,
+   "outcome_rate": 0.1508,
+   "true_drivers": {
+    "albumin": {
+     "strength": "strong",
+     "grade": "A",
+     "on_act": true
+    },
+    "magnesium": {
+     "strength": "strong",
+     "grade": "C",
+     "on_act": false
+    },
+    "main_condition_chapter": {
+     "strength": "medium",
+     "grade": "A",
+     "on_act": true
+    },
+    "calcium": {
+     "strength": "medium",
+     "grade": "C",
+     "on_act": false
+    },
+    "glucose": {
+     "strength": "weak",
+     "grade": "C",
+     "on_act": false
+    },
+    "department": {
+     "strength": "weak",
+     "grade": "A",
+     "on_act": true
+    }
+   },
+   "act_items_with_no_true_driver": []
+  },
+  {
+   "set": "ist",
+   "replicate": 0,
+   "rows": 19435,
+   "outcome_rate": 0.1514,
+   "true_drivers": {
+    "RSLEEP": {
+     "strength": "strong",
+     "grade": "A",
+     "on_act": true
+    },
+    "RDELAY": {
+     "strength": "strong",
+     "grade": "A",
+     "on_act": true
+    },
+    "RDEF7": {
+     "strength": "medium",
+     "grade": "C",
+     "on_act": false
+    },
+    "RCT": {
+     "strength": "medium",
+     "grade": "A",
+     "on_act": true
+    },
+    "RASP3": {
+     "strength": "weak",
+     "grade": "C",
+     "on_act": false
+    },
+    "RXASP": {
+     "strength": "weak",
+     "grade": "B",
+     "on_act": false
+    }
+   },
+   "act_items_with_no_true_driver": []
+  },
+  {
+   "set": "ist",
+   "replicate": 1,
+   "rows": 19435,
+   "outcome_rate": 0.1489,
+   "true_drivers": {
+    "RATRIAL": {
+     "strength": "strong",
+     "grade": "A",
+     "on_act": true
+    },
+    "RDEF6": {
+     "strength": "strong",
+     "grade": "A",
+     "on_act": true
+    },
+    "RXHEP": {
+     "strength": "medium",
+     "grade": "B",
+     "on_act": false
+    },
+    "RDEF1": {
+     "strength": "medium",
+     "grade": "A",
+     "on_act": true
+    },
+    "RDEF7": {
+     "strength": "weak",
+     "grade": "C",
+     "on_act": false
+    },
+    "RCONSC": {
+     "strength": "weak",
+     "grade": "C",
+     "on_act": false
+    }
+   },
+   "act_items_with_no_true_driver": []
+  },
+  {
+   "set": "maternity_ke_ug",
+   "replicate": 0,
+   "rows": 48642,
+   "outcome_rate": 0.1497,
+   "true_drivers": {
+    "birth_weight": {
+     "strength": "strong",
+     "grade": "A",
+     "on_act": true
+    },
+    "mother_age": {
+     "strength": "strong",
+     "grade": "A",
+     "on_act": true
+    },
+    "quarter": {
+     "strength": "medium",
+     "grade": "A",
+     "on_act": true
+    },
+    "country": {
+     "strength": "medium",
+     "grade": "A",
+     "on_act": true
+    },
+    "referred_in": {
+     "strength": "weak",
+     "grade": "C",
+     "on_act": false
+    },
+    "sex": {
+     "strength": "weak",
+     "grade": "B",
+     "on_act": false
+    }
+   },
+   "act_items_with_no_true_driver": []
+  },
+  {
+   "set": "maternity_ke_ug",
+   "replicate": 1,
+   "rows": 48642,
+   "outcome_rate": 0.1504,
+   "true_drivers": {
+    "mother_age": {
+     "strength": "strong",
+     "grade": "A",
+     "on_act": true
+    },
+    "sex": {
+     "strength": "strong",
+     "grade": "A",
+     "on_act": true
+    },
+    "delivery": {
+     "strength": "medium",
+     "grade": "A",
+     "on_act": true
+    },
+    "country": {
+     "strength": "medium",
+     "grade": "A",
+     "on_act": true
+    },
+    "facility": {
+     "strength": "weak",
+     "grade": "C",
+     "on_act": false
+    },
+    "referred_in": {
+     "strength": "weak",
+     "grade": "C",
+     "on_act": false
+    }
+   },
+   "act_items_with_no_true_driver": []
+  },
+  {
+   "set": "mi_complications",
+   "replicate": 0,
+   "rows": 1700,
+   "outcome_rate": 0.1535,
+   "true_drivers": {
+    "B_BLOK_S_n": {
+     "strength": "strong",
+     "grade": "?",
+     "on_act": false
+    },
+    "STENOK_AN": {
+     "strength": "strong",
+     "grade": "A",
+     "on_act": true
+    },
+    "TIME_B_S": {
+     "strength": "medium",
+     "grade": "C",
+     "on_act": false
+    },
+    "L_BLOOD": {
+     "strength": "medium",
+     "grade": "C",
+     "on_act": false
+    },
+    "DLIT_AG": {
+     "strength": "weak",
+     "grade": "C",
+     "on_act": false
+    },
+    "S_AD_ORIT": {
+     "strength": "weak",
+     "grade": "C",
+     "on_act": false
+    }
+   },
+   "act_items_with_no_true_driver": []
+  },
+  {
+   "set": "mi_complications",
+   "replicate": 1,
+   "rows": 1700,
+   "outcome_rate": 0.1512,
+   "true_drivers": {
+    "DLIT_AG": {
+     "strength": "strong",
+     "grade": "C",
+     "on_act": false
+    },
+    "AGE": {
+     "strength": "strong",
+     "grade": "C",
+     "on_act": false
+    },
+    "ALT_BLOOD": {
+     "strength": "medium",
+     "grade": "C",
+     "on_act": false
+    },
+    "ASP_S_n": {
+     "strength": "medium",
+     "grade": "C",
+     "on_act": false
+    },
+    "inf_im": {
+     "strength": "weak",
+     "grade": "C",
+     "on_act": false
+    },
+    "endocr_01": {
+     "strength": "weak",
+     "grade": "C",
+     "on_act": false
+    }
+   },
+   "act_items_with_no_true_driver": []
+  },
+  {
+   "set": "rhc",
+   "replicate": 0,
+   "rows": 5735,
+   "outcome_rate": 0.1575,
+   "true_drivers": {
+    "age": {
+     "strength": "strong",
+     "grade": "A",
+     "on_act": true
+    },
+    "aps1": {
+     "strength": "strong",
+     "grade": "A",
+     "on_act": true
+    },
+    "meanbp1": {
+     "strength": "medium",
+     "grade": "A",
+     "on_act": true
+    },
+    "malighx": {
+     "strength": "medium",
+     "grade": "?",
+     "on_act": false
+    },
+    "surv2md1": {
+     "strength": "weak",
+     "grade": "C",
+     "on_act": false
+    },
+    "sex": {
+     "strength": "weak",
+     "grade": "B",
+     "on_act": false
+    }
+   },
+   "act_items_with_no_true_driver": []
+  },
+  {
+   "set": "rhc",
+   "replicate": 1,
+   "rows": 5735,
+   "outcome_rate": 0.1452,
+   "true_drivers": {
+    "malighx": {
+     "strength": "strong",
+     "grade": "A",
+     "on_act": false
+    },
+    "alb1": {
+     "strength": "strong",
+     "grade": "A",
+     "on_act": true
+    },
+    "wtkilo1": {
+     "strength": "medium",
+     "grade": "A",
+     "on_act": false
+    },
+    "hrt1": {
+     "strength": "medium",
+     "grade": "C",
+     "on_act": false
+    },
+    "paco21": {
+     "strength": "weak",
+     "grade": "C",
+     "on_act": false
+    },
+    "neuro": {
+     "strength": "weak",
+     "grade": "C",
+     "on_act": false
+    }
+   },
+   "act_items_with_no_true_driver": [
+    "ca"
+   ]
+  }
+ ],
+ "shuffled_at_a_or_b": 0,
+ "shuffled_checked": 48
+}

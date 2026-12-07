@@ -1,0 +1,40 @@
+# Style tools for TGX. One tool, ruff, does both jobs:
+#   ruff format .     writes every Python file in one style (the formatter)
+#   ruff check .      looks for mistakes such as unused imports or names that are never defined (the linter)
+# Both run on GitHub on every push (job "lint" in .github/workflows/tests.yml).
+
+[tool.ruff]
+line-length = 120
+target-version = "py313"
+extend-exclude = [
+    "datasets/_cache",           # downloaded open data, never committed
+    "tests/hidden_kit/outside",  # the 15 trick tables of the paper: written by an author who never saw the
+                                 # engine, and kept exactly as that author wrote them
+]
+
+[tool.ruff.lint]
+select = [
+    "E", "W",  # basic style
+    "F",       # mistakes: unused imports, unknown names, unused variables
+    "I",       # imports in one order
+    "B",       # likely bugs
+    "UP",      # outdated Python
+    "SIM",     # needlessly complicated code
+]
+ignore = [
+    "E501",  # long lines: the formatter wraps what can be wrapped; long sentences of a report stay in one piece
+    "B905",  # zip() without strict=: adding it would make a run stop where it now goes on, which is a change in
+             # what the code does, not in its style
+]
+
+[tool.ruff.lint.isort]
+known-first-party = [
+    "adjusted_baseline", "attack_kit", "brief", "chart_kit", "common", "decision", "evidence", "judge", "known_at_start",
+    "make_hospital", "ml_explore", "open_sets", "outside_check", "outside_kit", "outside_tricks", "pipeline",
+    "planted", "prepare", "qfinder_compare", "scorecard", "stability",
+]
+
+[tool.ruff.lint.per-file-ignores]
+# The order in which lightgbm, interpret and scikit-learn are loaded stays exactly as it was when the committed
+# results were produced.
+"engine/ml_explore.py" = ["I001"]
