@@ -24,7 +24,7 @@ fonttools==4.68.0  # matplotlib
 formulaic==1.2.2  # statsmodels
 graphviz==0.21  # causal-learn
 highspy==1.16.0  # cvxpy
-iniconfig==2.3.0  # pytest
+iniconfig==2.3.1  # pytest
 interface_meta==2.0.1  # formulaic
 Jinja2==3.1.6  # osqp
 joblib==1.6.0  # scikit-learn
