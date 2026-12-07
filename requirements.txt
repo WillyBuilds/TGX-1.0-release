@@ -46,7 +46,7 @@ pycparser==3.0  # cffi
 pydot==4.0.1  # causal-learn
 Pygments==2.21.0  # pytest
 pyparsing==3.1.1  # matplotlib
-python-dateutil==2.9.0.post0  # pandas
+python-dateutil==4.0.0  # pandas
 qdldl==0.1.9.post1  # cvxpy
 scs==3.3.2  # cvxpy
 setuptools==84.2.1  # osqp (68.1.2 has known security problems)
